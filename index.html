@@ -715,6 +715,11 @@ tbody tr:hover td{background:var(--bg3)}
 .goal-act button:hover{color:var(--t1);border-color:var(--bd3)}
 .only-mob{display:none}
 
+.pl-total th.pl-gh{text-align:center;border-bottom:1px solid var(--bd);border-left:1px solid var(--bd)}
+.pl-total td:nth-child(2),.pl-total td:nth-child(6),.pl-total td:nth-child(10){border-left:1px solid var(--bd)}
+.pl-total tr.pl-sub td{background:var(--bg3)}
+.rank-table.pl-total tbody tr td.pc-hi{background:var(--green-bg)}.rank-table.pl-total tbody tr td.pc-lo{background:var(--red-bg)}
+
 .sched-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .sched-note{font-size:13px;color:var(--t2);background:var(--amber-bg);border-radius:var(--r2);padding:9px 12px;margin-bottom:10px}.sched-note a{color:var(--tag-deep);font-weight:600}
 .sched-add{margin-left:auto;font:inherit;font-size:12px;padding:4px 8px;border:1px dashed var(--bd2);border-radius:8px;background:var(--bg);color:var(--t2)}
@@ -887,7 +892,7 @@ tbody tr:hover td{background:var(--bg3)}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 13.11</div>
+    <div class="sb-tag">Sales OS · версія 16.11</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Аналітика</div>
@@ -2899,7 +2904,29 @@ function renderPlanProgress(){
   const sort=S.planSort||'plan';
   const score=r=>{const ps=[r.dptPace,r.accPace].filter(Boolean);return ps.length?Math.min(...ps.map(x=>x.pace)):9;};
   const rows=[...pr.rows].sort(sort==='lag'?(a,b)=>score(a)-score(b):(a,b)=>(b.dpt+b.acc)-(a.dpt+a.acc));
-  const bar=`<div class="pl-sorts"><span>Продавці</span><div class="pills" style="margin:0"><button class="pill${sort==='plan'?' on':''}" onclick="S.planSort='plan';render()">За планом</button><button class="pill${sort==='lag'?' on':''}" onclick="S.planSort='lag';render()">Хто відстає</button></div></div>`;
+  const view=S.planView||'cards';
+  const bar=`<div class="pl-sorts"><span>Продавці</span><div class="pills" style="margin:0"><button class="pill${view==='table'?' on':''}" onclick="S.planView='table';render()">Загалом</button><button class="pill${view==='cards'&&sort==='plan'?' on':''}" onclick="S.planView='cards';S.planSort='plan';render()">За планом</button><button class="pill${view==='cards'&&sort==='lag'?' on':''}" onclick="S.planView='cards';S.planSort='lag';render()">Хто відстає</button></div></div>`;
+  if(view==='table'){
+    // Загалом: один рядок на продавця — план, факт, % і прогноз по обох бізнесах
+    const ts=S.planTSort||'total';
+    const tot=r=>(r.dpt||0)+(r.acc||0),fact=r=>(r.dptFact||0)+(r.accFact||0);
+    const key={total:r=>tot(r)?fact(r)/tot(r):0,dpt:r=>r.dptPace?r.dptPace.pct:0,acc:r=>r.accPace?r.accPace.pct:0,plan:r=>tot(r)}[ts];
+    const list=[...pr.rows].sort((a,b)=>key(b)-key(a));
+    const k=pr.dD?pr.dD/pr.N:null;
+    const pcell=(pc,plan)=>pc?`<td class="r ${planCls(pc.pct*plan,plan,pc.expected/plan)}"><b>${planPct(pc.pct)}</b></td><td class="r num pl-dim">${planPct(pc.forecast/plan)}</td>`:'<td class="r pc-zero">—</td><td></td>';
+    const line=(name,r,bench)=>{const T=tot(r),F=r.dptFact!=null||r.accFact!=null?fact(r):null;
+      return`<tr${bench?' class="pl-sub"':''}><td class="nm">${name}</td>
+        <td class="r num">${r.dptFact!=null?fmt(r.dptFact):'—'}</td><td class="r num pl-dim">${fmt(r.dpt)}</td>${pcell(r.dptPace,r.dpt)}
+        <td class="r num">${r.accFact!=null?fmt(r.accFact):'—'}</td><td class="r num pl-dim">${fmt(r.acc)}</td>${pcell(r.accPace,r.acc)}
+        <td class="r ${F!=null&&T&&k?planCls(F,T,k):'pc-zero'}"><b>${F!=null&&T?planPct(F/T):'—'}</b></td></tr>`;};
+    const th=(id,l)=>`<th class="r" style="cursor:pointer" onclick="S.planTSort='${id}';render()">${l}${ts===id?' ▾':''}</th>`;
+    const storeRow=line('Магазин',{dpt:+p.dpt||0,acc:+p.acc||0,dptFact:pr.storeDptFact,accFact:pr.storeAccFact,dptPace:pr.dptPace,accPace:pr.accPace},true);
+    return store+bar+`<section class="card"><div style="overflow-x:auto"><table class="rank-table pl-table pl-total"><thead>
+      <tr><th rowspan="2">Продавець</th><th colspan="4" class="pl-gh">ДПТ</th><th colspan="4" class="pl-gh">АСС+Home</th>${th('total','Разом')}</tr>
+      <tr><th class="r">Факт, ₴</th>${th('plan','План, ₴')}${th('dpt','%')}<th class="r">Прогноз</th><th class="r">Факт, ₴</th><th class="r">План, ₴</th>${th('acc','%')}<th class="r">Прогноз</th><th></th></tr></thead>
+      <tbody>${storeRow}${list.map(r=>line(esc(_sh(r.full)),r,false)).join('')}</tbody></table></div>
+      <p class="q-meta" style="margin:10px 18px 14px">${k?`Зараз за темпом треба ${planPct(k)} (${pr.dD} з ${pr.N} днів). Колір — порівняно з темпом. Прогноз — яким буде виконання на кінець місяця, якщо продавати так само. Натисни на заголовок «%», «План» чи «Разом», щоб відсортувати.`:'Факт з’явиться після звіту продажів за цей місяць.'}</p></section>`;
+  }
   return store+bar+`<div class="pl-cards">${rows.map(r=>planCardHTML(r,pr)).join('')}</div>`;
 }
 
