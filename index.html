@@ -717,6 +717,16 @@ tbody tr:hover td{background:var(--bg3)}
 .goal-act button:hover{color:var(--t1);border-color:var(--bd3)}
 .only-mob{display:none}
 
+.kp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:4px 18px 18px}
+.kp-tile{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kp-tile.pc-hi{background:var(--hm-hi);color:var(--hm-hi-t)}.kp-tile.pc-ok{background:var(--hm-ok);color:var(--hm-ok-t)}.kp-tile.pc-avg{background:var(--hm-avg);color:var(--hm-avg-t)}.kp-tile.pc-lo{background:var(--hm-lo);color:var(--hm-lo-t)}.kp-tile.pc-vlo{background:var(--hm-vlo);color:var(--hm-vlo-t)}
+.kp-tile span{font-size:12px;font-weight:600}.kp-tile b{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}.kp-tile small{font-size:11px;opacity:.85}
+.kp-table th{font-size:11px;white-space:normal;line-height:1.25;min-width:56px}
+.kp-table th.kp-g{color:var(--t1);border-left:2px solid var(--bd2)}
+.kp-table th.kp-q,.kp-table td.qty{min-width:34px;color:var(--t3);font-weight:500}
+.kp-nm{color:var(--t1);font-weight:600;text-decoration:none;white-space:nowrap}.kp-nm:hover{color:var(--tag-deep)}
+.kp-rk{color:var(--t2);font-weight:700}
+
 .ip-wrap{position:fixed;inset:0;background:rgba(10,12,16,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
 .ip-box{background:var(--bg2);border-radius:var(--r3);padding:16px;max-width:min(860px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
 .ip-box img{width:100%;height:auto;border-radius:10px;border:1px solid var(--bd)}
@@ -924,13 +934,14 @@ td.pc-zero{color:var(--t3)}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 19.11</div>
+    <div class="sb-tag">Sales OS · версія 21.11</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Аналітика</div>
     <button class="ni active" data-v="overview" onclick="go('overview')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Огляд<kbd>1</kbd></button>
     <button class="ni" data-v="sellers" onclick="go('sellers')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.76 2.24-5 5-5s5 2.24 5 5"/><circle cx="12" cy="5.5" r="1.8"/><path d="M15 12.5c0-1.66-1.12-2.8-2.6-3"/></svg>Продавці<kbd>2</kbd></button>
     <button class="ni" data-v="categories" onclick="go('categories')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Категорії<kbd>3</kbd></button>
+    <button class="ni" data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI продавців</button>
     <button class="ni" data-v="structure" onclick="go('structure')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="3" rx="1"/><rect x="2" y="9" width="7" height="3" rx="1"/><rect x="10" y="9" width="4" height="3" rx="1"/></svg>Структура продажів</button>
     <button class="ni" data-v="matrix" onclick="go('matrix')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5"/><path d="M1.5 6h13M1.5 10.3h13M6 1.5v13M10.3 1.5v13"/></svg>Матриця<kbd>7</kbd></button>
     <button class="ni" data-v="quality" onclick="go('quality')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12h2"/></svg>Якість продажів<kbd>9</kbd></button>
@@ -1014,6 +1025,7 @@ td.pc-zero{color:var(--t3)}
       <button data-v="overview" onclick="go('overview')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Огляд</button>
       <button data-v="sellers" onclick="go('sellers')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.76 2.24-5 5-5s5 2.24 5 5"/><circle cx="12" cy="5.5" r="1.8"/><path d="M15 12.5c0-1.66-1.12-2.8-2.6-3"/></svg>Продавці</button>
       <button data-v="categories" onclick="go('categories')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Категорії</button>
+      <button data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI продавців</button>
       <button data-v="structure" onclick="go('structure')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="3" rx="1"/><rect x="2" y="9" width="7" height="3" rx="1"/><rect x="10" y="9" width="4" height="3" rx="1"/></svg>Структура продажів</button>
       <button data-v="matrix" onclick="go('matrix')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5"/><path d="M1.5 6h13M1.5 10.3h13M6 1.5v13M10.3 1.5v13"/></svg>Матриця</button>
       <button data-v="quality" onclick="go('quality')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12h2"/></svg>Якість продажів</button>
@@ -3028,6 +3040,7 @@ const kfmt=n=>n==null?'—':n>=10000?Math.round(n/1000)+'к':n>=1000?(Math.round
 
 function teamImages(){
   const imgs=[];
+  try{const u=drawKpi();if(u)imgs.push({name:'kpi.png',title:'KPI продавців',url:u});}catch(e){console.error(e);}
   try{const u=drawStructure('all');if(u)imgs.push({name:'struktura.png',title:'Структура продажів',url:u});}catch(e){console.error(e);}
   const qv=S.accData&&S.accData.groups?accSelect(S.accData,S.accPeriod):null;
   const tv=S.accTop&&S.accTop.kind==='acc2'?accSelect(S.accTop):null;
@@ -3326,11 +3339,14 @@ function sellerCardData(name){
   if(!D)return null;
   const a=acc&&acc.sellers&&acc.sellers.find(x=>x.name===name),st=acc&&acc.store;
   const strong=[],weak=[];
-  if(a&&st){
+  // KPI — головне: зона росту з грошима, сильні KPI
+  kpiWeak(D.K,name,3).forEach(w=>weak.push({t:`${w.d.short}: ${kpiVal(w.d,w.v)} (маг. ${kpiVal(w.d,w.ref)})`,m:w.c.uah?`−${_n0(w.c.uah)} ₴`:''}));
+  kpiStrong(D.K,name,3).forEach(w=>strong.push({t:`${w.d.short}: ${kpiVal(w.d,w.v)} (маг. ${kpiVal(w.d,w.ref)})`,d:9}));
+  if(a&&st&&weak.length<2){
     FB_SNAP_KEYS.forEach(k=>{const v=a[k],t=st[k];if(v==null||t==null||!(t>0))return;
       if(k!=='acc_pct'){const g=accGroups(acc).find(g=>k.startsWith(g.id+'_'));if(!g||(a[g.base]||0)<3)return;}
       if(v>=t*1.15&&v-t>=.04)strong.push({t:`${fbLbl(k)} ${_p0(v)} (маг. ${_p0(t)})`,d:v/t});});
-    accReserve(acc).filter(r=>r.s.name===name).slice(0,3).forEach(r=>weak.push({t:`${fbLbl(r.k)} ${_p0(r.sp)} (маг. ${_p0(r.tp)})`,m:`−${_n0(r.missed*fbPrice(_slug(r.k),curMain()))} ₴`}));
+    accReserve(acc).filter(r=>r.s.name===name).slice(0,3-weak.length).forEach(r=>weak.push({t:`${fbLbl(r.k)} ${_p0(r.sp)} (маг. ${_p0(r.tp)})`,m:`−${_n0(r.missed*fbPrice(_slug(r.k),curMain()))} ₴`}));
   }
   const s=(S.sellers||[]).find(x=>x.name===name);
   if(s&&s.aspVs<-.15&&weak.length<3)weak.push({t:`Середній чек ${_n0(s.asp)} ₴`,m:`${Math.round(s.aspVs*100)}% до сер.`});
@@ -3345,7 +3361,8 @@ function drawSellerCard(name){
   const C=sellerCardData(name);if(!C)return null;
   const {D,pr,x}=C,F=CV_F(),S2=2,W=820,pad=32;
   const cats=x?Object.entries(x.cats).filter(([,c])=>c.qty>0).sort((p,q)=>q[1].uah-p[1].uah).slice(0,6):[];
-  const H=pad+70+(x?130:0)+40+Math.max(C.strong.length,C.weak.length,1)*34+(D.ex.delta.length?48+D.ex.delta.length*30:0)+(cats.length?48+Math.ceil(cats.length/2)*34:0)+(D.ex.top.length?56:0)+pad+10;
+  const kr=D.kpi&&D.kpi.row,kd=kr?D.K.defs.filter(d=>kr.v[d.k]!=null):[];
+  const H=pad+70+(x?130:0)+(kd.length?52+Math.ceil(kd.length/3)*62:0)+40+Math.max(C.strong.length,C.weak.length,1)*34+(D.ex.delta.length?48+D.ex.delta.length*30:0)+(cats.length?48+Math.ceil(cats.length/2)*34:0)+(D.ex.top.length?56:0)+pad+10;
   const cv=document.createElement('canvas');cv.width=W*S2;cv.height=H*S2;const g=cv.getContext('2d');g.scale(S2,S2);
   g.fillStyle='#fff';g.fillRect(0,0,W,H);
   g.fillStyle='#3DDC84';g.fillRect(0,0,W,6);
@@ -3366,6 +3383,17 @@ function drawSellerCard(name){
       y+=64;};
     bar('ДПТ',x.dpt,x.dptFact,x.dptPace);bar('АСС+Home',x.acc,x.accFact,x.accPace);
     y+=2;
+  }
+  // KPI плитками
+  if(kd.length){
+    cvText(g,`📊 KPI${kr.rank?` · бал ${kpiScoreT(kr.score)} · ${kr.rank} місце з ${D.K.ranked}`:''}`,pad,y+12,`800 15px ${F}`,TC.t1);y+=32;
+    const tw=(W-pad*2-20)/3;
+    kd.forEach((d,i)=>{const X=pad+(i%3)*(tw+10),Y=y+Math.floor(i/3)*62,T=TC[kr.t[d.k]]||TC.avg;
+      g.fillStyle=T[0];rr(g,X,Y,tw,54,12);g.fill();
+      cvText(g,d.short,X+12,Y+15,`600 12px ${F}`,T[1],tw-24);
+      cvText(g,kpiVal(d,kr.v[d.k]),X+12,Y+37,`800 20px ${F}`,T[1]);
+      cvText(g,d.kind==='pace'?`${Math.round((kr.v[d.k+'_pct']||0)*100)}% плану`:`маг. ${kpiVal(d,D.K.store[d.k])}`,X+tw-12,Y+38,`600 12px ${F}`,T[1],0,'right');});
+    y+=Math.ceil(kd.length/3)*62+20;
   }
   // сильне / зона росту
   const colW=(W-pad*2-20)/2;
@@ -3424,6 +3452,48 @@ function fbCardOpen(n,btn){
   imgPreview(`Картка: ${n}`,url,`kartka-${n.replace(/[^\wа-яіїєґ]+/gi,'-')}.png`,t);
   fbMark(n);
 }
+
+// ═══ KPI ПРОДАВЦІВ (UI) ═══
+const kpiNow=()=>kpiTable(accNow(),planPrFor(planDefaultMonth()));
+const KPI_TD={hi:'pc-hi',ok:'pc-ok',avg:'pc-avg',lo:'pc-lo',vlo:'pc-vlo'};
+// групи колонок як у таблиці KPI компанії
+function kpiCols(K){
+  const out=[];
+  K.defs.forEach(d=>{let g=out.find(x=>x.grp===d.grp);if(!g){g={grp:d.grp,items:[]};out.push(g);}g.items.push(d);});
+  return out;
+}
+function renderKpi(){
+  const K=kpiNow();
+  if(!K.rows.length)return`<div class="empty">Для KPI потрібні звіти АСС («якість» і «верхній рівень») і, для виконання плану, план на місяць у «Плани продажу».</div>`;
+  const G=kpiCols(K);
+  // мій магазин проти середнього магазину А
+  const tiles=K.defs.filter(d=>d.kind==='pct'&&K.store[d.k]!=null).map(d=>{const v=K.store[d.k],ref=K.avg[d.k];const t=ref?kpiTone(v/ref):'avg';
+    return`<div class="kp-tile ${KPI_TD[t]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>сер. маг. А ${kpiVal(d,ref)}</small></div>`;}).join('')
+    +K.defs.filter(d=>d.kind==='pace').map(d=>{const v=K.store[d.k];return`<div class="kp-tile ${KPI_TD[kpiTone(v)]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>${Math.round((K.store[d.k+'_pct']||0)*100)}% плану · до графіка</small></div>`;}).join('');
+  const head1=`<tr><th rowspan="2" style="text-align:left">Продавець</th><th rowspan="2">Бал</th><th rowspan="2">Місце</th>${G.map(g=>`<th class="kp-g" colspan="${g.items.reduce((a,d)=>a+(d.base&&d.base!=='core_qty'?2:1),0)}">${esc(g.grp)}</th>`).join('')}</tr>`;
+  const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':d.k==='acc_pct'?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
+  const bench=(lbl,V)=>`<tr class="bench"><td>${lbl}</td><td></td><td></td>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${V[d.base]!=null?fmt(V[d.base]):''}</td>`:'')+`<td>${d.kind==='pace'?(V===K.store?kpiVal(d,V[d.k]):''):kpiVal(d,V[d.k])}</td>`).join('')).join('')}</tr>`;
+  const sc=s=>s==null?'':s>=3.8?'pc-hi':s>=3.3?'pc-ok':s>=2.8?'pc-avg':s>=2.3?'pc-lo':'pc-vlo';
+  const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller='${r.name}';go('sellers');return false">${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk">${r.rank||'—'}</td>
+    ${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${r.v[d.base]!=null?r.v[d.base]:''}</td>`:'')+(r.v[d.k]==null?'<td class="pc-zero">·</td>':`<td class="${KPI_TD[r.t[d.k]]}" title="${esc(d.label)}">${kpiVal(d,r.v[d.k])}</td>`)).join('')).join('')}</tr>`).join('');
+  return`<section class="card"><div class="card-h"><span class="card-t">Мій магазин проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div><div class="kp-tiles">${tiles}</div></section>
+    <section class="card"><div class="card-h"><span class="card-t">KPI продавців</span><button class="pill" onclick="kpiImgOpen()">🖼 Картинка для чату</button></div>
+    <div style="overflow-x:auto"><table class="pen-table kp-table"><thead>${head1}${head2}</thead><tbody>${bench('Магазин',K.store)}${Object.keys(K.avg).length?bench('Середній маг. А',K.avg):''}${body}</tbody></table></div>
+    <p class="q-meta" style="margin:10px 18px 14px">Колір — порівняно з магазином (план — з графіком на сьогодні). Бал — середнє по KPI: 5 — набагато вище магазину, 4 — вище, 3 — на рівні, 2 — нижче, 1 — сильно нижче. Це орієнтовний бал Sales OS, не офіційна формула компанії. Проникнення рахується, якщо продано від 2 шт техніки.</p></section>`;
+}
+function drawKpi(){
+  const K=kpiNow();if(!K.rows.length)return null;
+  const G=kpiCols(K),cols=[{t:'Продавець',w:150},{t:'Бал',w:52,al:'center'},{t:'Місце',w:56,al:'center'}],groups=[{t:'',span:3}];
+  G.forEach(g=>{let n=0;g.items.forEach(d=>{if(d.base&&d.base!=='core_qty'){cols.push({t:'шт',w:40,al:'center'});n++;}cols.push({t:d.kind==='pace'?'Вик. плану':d.k==='acc_pct'?'Частка':d.k==='chem_core'?'ПХ до контуру':'Проникн.',w:78,al:'center'});n++;});groups.push({t:g.grp,span:n});});
+  const line=(r,V,bench)=>G.flatMap(g=>g.items.flatMap(d=>[...(d.base&&d.base!=='core_qty'?[{t:V[d.base]!=null?String(V[d.base]):''}]:[]),
+    bench?{t:d.kind==='pace'&&V!==K.store?'':kpiVal(d,V[d.k])}:(V[d.k]==null?{t:'·',tone:'zero'}:{t:kpiVal(d,V[d.k]),tone:r.t[d.k]})]));
+  const st=s=>s==null?null:s>=3.8?'hi':s>=3.3?'ok':s>=2.8?'avg':s>=2.3?'lo':'vlo';
+  const rows=[{bench:true,c:[{t:'Магазин'},{t:''},{t:''},...line(null,K.store,true)]}];
+  if(Object.keys(K.avg).length)rows.push({bench:true,c:[{t:'Середній маг. А'},{t:''},{t:''},...line(null,K.avg,true)]});
+  K.rows.forEach(r=>rows.push({c:[{t:r.name,b:true},{t:kpiScoreT(r.score),tone:st(r.score)},{t:r.rank?String(r.rank):'—'},...line(r,r.v,false)]}));
+  return drawTable({title:'KPI продавців',sub:`${S.period||''} · колір — порівняно з магазином, план — з графіком на сьогодні`,groups,cols,rows});
+}
+function kpiImgOpen(){const u=drawKpi();if(u)imgPreview('KPI продавців',u,'kpi.png','');}
 
 // ═══ ЗВОРОТНИЙ ЗВ'ЯЗОК ПРОДАВЦЯМ ═══
 function renderFeedback(){
@@ -3590,6 +3660,83 @@ const FB_TIPS={
 const FB_UNITS={sm:'смартфонів',lt:'ноутбуків',tv:'телевізорів',tab:'планшетів',wm:'пральних машин',dw:'посудомийок',fr:'холодильників',cm:'кавомашин',vpt:'одиниць великої техніки',gl:'ігрових ноутбуків'};
 const _slug=k=>String(k).replace(/^[a-z]+_/,'').replace(/\d+$/,'');
 const _pair=(l,g)=>/ для /i.test(l)?l.toLowerCase():`${l.toLowerCase()} ${g.to}`;
+// ═══ KPI ПРОДАВЦІВ — ті самі показники, за якими оцінюють магазин ═══
+const KPI_DEFS=[
+  {k:'pl_dpt',grp:'Виторг ДПТ',label:'Виконання плану ДПТ',short:'План ДПТ',kind:'pace',tip:'тримай темп щодня: подивись, яких категорій плану бракує, і пропонуй їх першими'},
+  {k:'pl_acc',grp:'АСС + Home',label:'Виконання плану АСС+Home',short:'План АСС+Home',kind:'pace',tip:'до кожної техніки збирай комплект — техніка + 2 аксесуари'},
+  {k:'acc_pct',grp:'АСС + Home',label:'Частка АСС+Home у виторгу',short:'Частка АСС',kind:'pct',tip:'пропонуй аксесуари не наприкінці, а поки клієнт ще обирає техніку'},
+  {k:'chem_core',grp:'Побутова хімія',label:'Побутова хімія до основного контуру',short:'ПХ до контуру',kind:'pct',base:'core_qty',min:5,asp:'chem_asp',unit:'шт ПХ',tip:'до кожної ключової покупки — засіб для догляду або чистки, клади в кошик одразу'},
+  {k:'sm_basket',grp:'Смартфон',label:'Проникнення АСС до смартфонів',short:'Смартфони',kind:'pct',base:'sm_qty',asp:'sm_basket_asp',unit:'аксесуарів',tip:'чохол і скло — поки клієнт тримає телефон у руках, зарядку питай окремо'},
+  {k:'lt_basket',grp:'Ноутбук',label:'Проникнення АСС до ноутбуків',short:'Ноутбуки',kind:'pct',base:'lt_qty',asp:'lt_basket_asp',unit:'аксесуарів',tip:'мишку і сумку дай потримати, поки клієнт дивиться ноутбук'},
+  {k:'vpt_basket',grp:'ВП техніка',label:'Побутова хімія до великої техніки',short:'ПХ до ВПТ',kind:'pct',base:'vpt_qty',asp:'vpt_basket_asp',unit:'шт ПХ',tip:'до пральної чи посудомийки засіб — у кошик при оформленні, «щоб не їхати окремо»'},
+  {k:'tab_basket',grp:'Планшет',label:'Проникнення АСС до планшетів',short:'Планшети',kind:'pct',base:'tab_qty',asp:'tab_basket_asp',unit:'аксесуарів',tip:'чохол-книжка і скло до кожного планшета, для дитини — обов’язково'},
+  {k:'tv_basket',grp:'Телевізор',label:'Проникнення АСС до телевізорів',short:'Телевізори',kind:'pct',base:'tv_qty',asp:'tv_basket_asp',unit:'аксесуарів',tip:'питай, де стоятиме телевізор: на стіні — кріплення, на тумбі — кабель і чистка'},
+];
+const KPI_PTS={hi:5,ok:4,avg:3,lo:2,vlo:1};
+const kpiTone=r=>r==null?null:r>=1.15?'hi':r>=1?'ok':r>=.85?'avg':r>=.6?'lo':'vlo';
+const kpiMark=t=>t==='hi'||t==='ok'?'✅':t==='avg'?'🟡':t?'🔴':'';
+// Значення KPI магазину і кожного продавця. acc — об'єднаний АСС (якість + верхній рівень), pr — виконання плану
+function kpiTable(acc,pr){
+  const st=(acc&&acc.store)||{},avg=(acc&&acc.avg)||{};
+  const defs=KPI_DEFS.filter(d=>d.kind==='pace'?!!(pr&&(d.k==='pl_dpt'?pr.dptPace:pr.accPace)):st[d.k]!=null);
+  const names=new Set([...((acc&&acc.sellers)||[]).map(s=>s.name),...((pr&&pr.rows)||[]).map(r=>r.name)]);
+  const storeV={},avgV={};
+  defs.forEach(d=>{
+    if(d.kind==='pace'){const p=d.k==='pl_dpt'?pr.dptPace:pr.accPace;storeV[d.k]=p?p.pace:null;storeV[d.k+'_pct']=p?p.pct:null;}
+    else{storeV[d.k]=st[d.k];avgV[d.k]=avg[d.k]??null;if(d.base){storeV[d.base]=st[d.base];avgV[d.base]=avg[d.base]??null;}}
+  });
+  const rows=[...names].map(n=>{
+    const a=((acc&&acc.sellers)||[]).find(x=>x.name===n)||{},x=((pr&&pr.rows)||[]).find(r=>r.name===n);
+    const v={},t={},cells={};
+    defs.forEach(d=>{
+      let val=null,ref=null,ok=true;
+      if(d.kind==='pace'){const p=x&&(d.k==='pl_dpt'?x.dptPace:x.accPace);val=p?p.pace:null;ref=1;if(p)v[d.k+'_pct']=p.pct;}
+      else{val=a[d.k]??null;ref=storeV[d.k];if(d.base){v[d.base]=a[d.base]||0;ok=(a[d.base]||0)>=(d.min||2);}}
+      if(!ok||val==null)return;
+      v[d.k]=val;t[d.k]=kpiTone(ref>0?val/ref:(val>0?2:1));
+      // скільки недодано в гривнях / до графіка плану
+      if(d.kind==='pct'&&ref>val&&d.base){const miss=(ref-val)*(a[d.base]||0),price=st[d.asp]||a[d.asp]||0;cells[d.k]={miss,uah:miss*price};}
+      if(d.kind==='pace'&&x){const p=d.k==='pl_dpt'?x.dptPace:x.accPace,plan=d.k==='pl_dpt'?x.dpt:x.acc,fact=d.k==='pl_dpt'?x.dptFact:x.accFact;
+        if(p&&p.expected>fact)cells[d.k]={uah:p.expected-fact};}
+    });
+    const pts=Object.values(t).map(z=>KPI_PTS[z]).filter(Boolean);
+    return{name:n,full:a.full||(x&&x.full)||n,v,t,cells,n:pts.length,score:pts.length?pts.reduce((p,q)=>p+q,0)/pts.length:null};
+  }).filter(r=>r.n>0);
+  const ranked=rows.filter(r=>r.n>=Math.min(4,defs.length)).sort((p,q)=>q.score-p.score);
+  ranked.forEach((r,i)=>r.rank=i+1);
+  rows.sort((p,q)=>(p.rank||99)-(q.rank||99)||q.score-p.score);
+  return{defs,store:storeV,avg:avgV,rows,ranked:ranked.length};
+}
+const kpiVal=(d,v)=>v==null?'—':d.kind==='pace'?`${v>=1?'+':'−'}${Math.abs(Math.round((v-1)*100))}%`:Math.round(v*100)+'%';
+const kpiScoreT=s=>s==null?'—':s.toFixed(1).replace('.',',');
+// Рядки KPI для тексту фідбеку
+function kpiLines(K,name){
+  const r=K&&K.rows.find(x=>x.name===name);if(!r)return null;
+  const L=K.defs.filter(d=>r.v[d.k]!=null).map(d=>{
+    const t=r.t[d.k];
+    if(d.kind==='pace')return`${kpiMark(t)} ${d.short}: ${Math.round((r.v[d.k+'_pct']||0)*100)}% виконано, ${kpiVal(d,r.v[d.k])} до графіка`;
+    return`${kpiMark(t)} ${d.short}: ${kpiVal(d,r.v[d.k])} (магазин ${kpiVal(d,K.store[d.k])})${d.base&&d.base!=='core_qty'?`, ${r.v[d.base]} шт техніки`:''}`;
+  });
+  return{head:`📊 Твої KPI${r.rank?` — бал ${kpiScoreT(r.score)} · ${r.rank} місце з ${K.ranked}`:''}`,lines:L,row:r};
+}
+// Слабкі KPI з грошима — для «Що підтягнути»
+function kpiWeak(K,name,limit){
+  const r=K&&K.rows.find(x=>x.name===name);if(!r)return[];
+  return K.defs.filter(d=>r.t[d.k]==='lo'||r.t[d.k]==='vlo').map(d=>({d,t:r.t[d.k],v:r.v[d.k],ref:d.kind==='pace'?1:K.store[d.k],c:r.cells[d.k]||{},base:d.base?r.v[d.base]:null}))
+    .sort((p,q)=>((q.c.uah||0)-(p.c.uah||0))).slice(0,limit||3);
+}
+function kpiStrong(K,name,limit){
+  const r=K&&K.rows.find(x=>x.name===name);if(!r)return[];
+  return K.defs.filter(d=>r.t[d.k]==='hi').map(d=>({d,v:r.v[d.k],ref:d.kind==='pace'?1:K.store[d.k]}))
+    .sort((p,q)=>(q.v/(q.ref||1))-(p.v/(p.ref||1))).slice(0,limit||3);
+}
+function kpiFixText(w){
+  const d=w.d;
+  if(d.kind==='pace')return`${d.label}: ${kpiVal(d,w.v)} до графіка${w.c.uah?` — це ${_n0(w.c.uah)} ₴ відставання`:''}. Порада: ${d.tip}.`;
+  const m=w.c.miss>=.5?` Це ~${Math.round(w.c.miss)} ${d.unit}${w.c.uah?` ≈ ${_n0(w.c.uah)} ₴`:''}, які ти не доклав у чек.`:'';
+  return`${d.label}: ${kpiVal(d,w.v)} при ${kpiVal(d,w.ref)} по магазину${w.base?` (${w.base} шт${d.base==='core_qty'?' основного контуру':' техніки'})`:''}.${m} Порада: ${d.tip}.`;
+}
+
 function sellerFbData(name,main,acc,goals,pr,snap){
   const s=main&&main.sellers&&main.sellers.find(x=>x.name===name);
   const a=acc&&acc.sellers&&acc.sellers.find(x=>x.name===name);
@@ -3597,7 +3744,9 @@ function sellerFbData(name,main,acc,goals,pr,snap){
   if(!s&&!a&&!px)return'';
   const full=(s||a||px).full||name,first=full.split(/\s+/)[1]||full;
   const good=[],fix=[];
-  // що добре
+  const K=kpiTable(acc,pr),kpi=kpiLines(K,name);
+  // що добре: спершу KPI, де продавець сильно вище магазину
+  kpiStrong(K,name,2).forEach(w=>good.push(w.d.kind==='pace'?`${w.d.label}: ${kpiVal(w.d,w.v)} до графіка`:`${w.d.label}: ${kpiVal(w.d,w.v)} при ${kpiVal(w.d,w.ref)} по магазину`));
   if(s&&s.revVs>.05)good.push(`виторг ${_n0(s.revenue)} ₴ — на ${Math.round(s.revVs*100)}% вище за середнього продавця`);
   if(s&&s.aspVs>.1)good.push(`середній чек ${_n0(s.asp)} ₴ — вище за середній на ${Math.round(s.aspVs*100)}%`);
   if(a&&acc.store){
@@ -3610,8 +3759,11 @@ function sellerFbData(name,main,acc,goals,pr,snap){
   if(s&&!good.length){const c=(s.cats||[]).filter(c=>c.rev>0&&c.revVs>.2).sort((x,y)=>y.revVs-x.revVs)[0];if(c)good.push(`${c.cat.toLowerCase()}: ${_pS(c.revVs)} до середнього продавця`);}
   // що підтягнути
   let goal=null;
-  if(a&&acc.store){
-    accReserve(acc).filter(r=>r.s.name===name).slice(0,2).forEach(r=>{
+  const kw=kpiWeak(K,name,2);
+  kw.forEach(w=>{fix.push(kpiFixText(w));
+    if(!goal&&w.d.base&&w.d.base!=='core_qty'){const n=Math.max(1,Math.ceil((w.ref||0)*10));goal=`з наступних 10 покупок (${w.d.grp.toLowerCase()}) допродати хоча б ${n} аксесуарів`;}});
+  if(a&&acc.store&&fix.length<2){
+    accReserve(acc).filter(r=>r.s.name===name).slice(0,2-fix.length).forEach(r=>{
       const sl=_slug(r.k);
       const uah=r.missed*fbPrice(sl,main),mi=Math.round(r.missed);
       fix.push(`${_pair(r.label,r.g)}: ${_p0(r.sp)} при ${_p0(r.tp)} по магазину (${r.base} ${FB_UNITS[r.g.id]||'шт техніки'}). ${mi>=1?`Це ~${mi} шт ≈ ${_n0(uah)} ₴, які ти не доклав у чек. `:''}Порада: ${FB_TIPS[sl]||FB_TIPS.basket}.`);
@@ -3630,13 +3782,14 @@ function sellerFbData(name,main,acc,goals,pr,snap){
   const my=(goals||[]).filter(g=>g.seller===name&&g.status!=='done'&&g.status!=='dropped');
   const pl=planLines(pr,name);
   const ex=fbExtras(name,main,acc,pr,snap);
-  return{name,full,first,good,fix,goal,my,pl,ex};
+  return{name,full,first,good:good.slice(0,3),fix,goal,my,pl,ex,kpi,K};
 }
 function sellerFeedback(name,main,acc,goals,pr,snap){
   const D=sellerFbData(name,main,acc,goals,pr,snap);if(!D)return'';
-  const{first,good,fix,goal,my,pl,ex}=D;
+  const{first,good,fix,goal,my,pl,ex,kpi}=D;
   // текст
   const L=[`${first}, привіт! Коротко про твої результати${main&&main.period?` за ${main.period}`:''}.`];
+  if(kpi&&kpi.lines.length){L.push('');L.push(kpi.head+':');kpi.lines.forEach(x=>L.push(x));}
   if(good.length){L.push('');L.push('👍 Що виходить добре:');good.slice(0,3).forEach(x=>L.push('• '+x));}
   if(!good.length&&fix.length){L.push('');L.push('Дякую за роботу. Є кілька моментів, де можна швидко додати:');}
   if(ex.delta.length){L.push('');L.push(`📈 З минулого разу (${ex.since}):`);ex.delta.forEach(d=>L.push(`• ${d.label}: ${d.fromT} → ${d.toT} ${d.mark}`));}
@@ -3930,7 +4083,7 @@ function accForMonth(raw,month){
   const ps=raw.periods.filter(p=>{const r=periodRange(p.key);return r&&monthKeyOf(r.to)===month;});
   return ps.length?accSelect(raw,ps[ps.length-1].key):null;
 }
-const ARCH_Q=['acc_pct','sm_cover','sm_glass','sm_charge','sm_hear','lt_mouse','lt_bag','tv_mount','vpt_basket'];
+const ARCH_Q=['acc_pct','chem_core','sm_basket','lt_basket','tab_basket','tv_basket','vpt_basket','sm_cover','sm_glass','sm_charge','sm_hear','lt_mouse','lt_bag','tv_mount'];
 // Знімок місяця: факт і план магазину та кожного продавця. Будується з останнього звіту продажів цього місяця.
 function archiveEntry({main,top,qual,plan}){
   const r=main&&periodRange(main.period);
@@ -3948,14 +4101,14 @@ function archiveEntry({main,top,qual,plan}){
     if(!dpt&&!acc)return;
     const pl=pr&&pr.rows.find(x=>x.name===s.name);
     const cats={};if(pl)Object.entries(pl.cats).forEach(([c,v])=>{if(v.qty>0)cats[c]=[v.factQty||0,v.qty,Math.round(v.factUah||0),Math.round(v.uah)];});
-    const qq={...qv(q),...(t?{acc_pct:Math.round((t.acc_pct||0)*1000)/1000}:{})};
+    const qq={...qv(q),...(t?{acc_pct:Math.round((t.acc_pct||0)*1000)/1000,...(t.chem_core!=null?{chem_core:Math.round(t.chem_core*1000)/1000}:{})}:{})};
     sellers[s.name]={full:s.full,dpt:Math.round(dpt),acc:acc==null?null:Math.round(acc),dptPlan:pl?Math.round(pl.dpt):null,accPlan:pl?Math.round(pl.acc):null,cats,q:qq};
   });
   const sc={};if(pr)Object.entries(pr.catsStore).forEach(([c,v])=>{if(v.qty>0)sc[c]=[v.factQty||0,v.qty,Math.round(v.factUah||0),Math.round(v.uah)];});
   const storeAcc=accMain?_tot(storeAccOf(main)):(top&&top.store?top.store.acc_fact||0:null);
   return{month,period:main.period,days,N,full:days>=N,at:new Date().toISOString(),
     store:{dpt:Math.round(_tot(storeDptOf(main))),acc:storeAcc==null?null:Math.round(storeAcc),dptPlan:p?+p.dpt:null,accPlan:p?+p.acc:null,cats:sc,
-      q:{...qv(qual&&qual.store),...(top&&top.store?{acc_pct:Math.round((top.store.acc_pct||0)*1000)/1000}:{})}},
+      q:{...qv(qual&&qual.store),...(top&&top.store?{acc_pct:Math.round((top.store.acc_pct||0)*1000)/1000,...(top.store.chem_core!=null?{chem_core:Math.round(top.store.chem_core*1000)/1000}:{})}:{})}},
     sellers};
 }
 // Новіший/повніший знімок замінює старий
@@ -4553,7 +4706,7 @@ function clearFileData(){
 
 function render(){
   renderKPI();
-  const titles={overview:'Огляд магазину',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях'};
+  const titles={overview:'Огляд магазину',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях'};
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
@@ -4566,6 +4719,7 @@ function render(){
   else if(S.view==='sellers')el.innerHTML=renderSellers();
   else if(S.view==='categories')el.innerHTML=renderCategories();
   else if(S.view==='structure')el.innerHTML=renderStructure();
+  else if(S.view==='kpi')el.innerHTML=renderKpi();
   else if(S.view==='plan')el.innerHTML=renderPlan();
   else if(S.view==='rhythm')el.innerHTML=renderRhythm();
   else if(S.view==='focus')el.innerHTML=renderFocus();
