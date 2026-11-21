@@ -729,7 +729,7 @@ tbody tr:hover td{background:var(--bg3)}
 
 .ip-wrap{position:fixed;inset:0;background:rgba(10,12,16,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
 .ip-box{background:var(--bg2);border-radius:var(--r3);padding:16px;max-width:min(860px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
-.ip-box img{width:100%;height:auto;border-radius:10px;border:1px solid var(--bd)}
+.ip-box img{width:100%;max-width:520px;align-self:center;height:auto;border-radius:10px;border:1px solid var(--bd)}
 .ip-h{display:flex;justify-content:space-between;align-items:center}
 
 .st-card{padding:16px 0 0}
@@ -934,7 +934,7 @@ td.pc-zero{color:var(--t3)}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 21.11</div>
+    <div class="sb-tag">Sales OS · версія 21.11-2</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Аналітика</div>
@@ -3433,23 +3433,97 @@ function drawSellerCard(name){
   return cv.toDataURL('image/png');
 }
 // Перегляд картинки з кнопками
-function imgPreview(title,url,fname,text){
+function imgPreview(title,url,fname,text,variants){
   document.getElementById('imgPrev')?.remove();
   const d=document.createElement('div');d.id='imgPrev';d.className='ip-wrap';
   d.innerHTML=`<div class="ip-box"><div class="ip-h"><b>${esc(title)}</b><button class="pill" onclick="document.getElementById('imgPrev').remove()">✕</button></div>
-    <img src="${url}" alt="${esc(title)}">
+    ${variants?`<div class="pills" style="margin:0">${variants.map((v,i)=>`<button class="pill${i?'':' on'}" data-vi="${i}">${v.l}</button>`).join('')}</div>`:''}
+    <img src="${url}" alt="${esc(title)}" id="ipImg">
     <div class="fb-act">${syncCfg()?`<button class="btn-tag" id="ipSend">Надіслати мені в Telegram</button>`:''}${navigator.canShare?`<button class="pill" id="ipShare">Поділитися</button>`:''}<a class="pill" href="${url}" download="${fname}">Завантажити</a></div></div>`;
   d.addEventListener('click',e=>{if(e.target===d)d.remove();});
   document.body.appendChild(d);
+  if(variants)d.querySelectorAll('[data-vi]').forEach(b=>b.onclick=()=>{const v=variants[+b.dataset.vi];url=v.url;fname=v.f;
+    document.getElementById('ipImg').src=url;const a=d.querySelector('a[download]');a.href=url;a.download=fname;
+    d.querySelectorAll('[data-vi]').forEach(z=>z.classList.toggle('on',z===b));});
   const b=document.getElementById('ipSend');if(b)b.onclick=async()=>{b.disabled=true;b.textContent='Надсилаю…';
     try{await cloudReq('/api/teamfb',{method:'POST',body:JSON.stringify({text:text||'',images:[{name:fname,data:url.split(',')[1]}]})});toast('Надіслано — перешли продавцю','ok');}catch(e){toast('Не вдалося: '+e.message,'err');}
     b.disabled=false;b.textContent='Надіслати мені в Telegram';};
   const sh=document.getElementById('ipShare');if(sh)sh.onclick=async()=>{const f=new File([await (await fetch(url)).blob()],fname,{type:'image/png'});const data={files:[f],text:text||''};try{if(!navigator.canShare(data))delete data.files;await navigator.share(data);}catch(e){}};
 }
+// ═══ КОРОТКА КАРТКА ПРОДАВЦЯ (вертикальна, для Telegram) ═══
+const KPI_ICO={pl_dpt:'🏠',pl_acc:'🎧',acc_pct:'🛍',chem_core:'🧴',sm_basket:'📱',lt_basket:'💻',vpt_basket:'🫧',tab_basket:'📲',tv_basket:'📺'};
+function cvWrap(x,t,maxW,font){x.font=font;const ws=String(t).split(' '),L=[];let cur='';
+  ws.forEach(w=>{const n=cur?cur+' '+w:w;if(x.measureText(n).width>maxW&&cur){L.push(cur);cur=w;}else cur=n;});if(cur)L.push(cur);return L;}
+function cvRing(x,cx,cy,r,lw,pct,exp,color){
+  x.lineCap='round';x.lineWidth=lw;x.strokeStyle='#E8EAED';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+  const a0=-Math.PI/2;x.strokeStyle=color;x.beginPath();x.arc(cx,cy,r,a0,a0+Math.PI*2*Math.max(.001,Math.min(1,pct)));x.stroke();
+  if(exp!=null){const a=a0+Math.PI*2*Math.min(1,exp);x.lineCap='butt';x.lineWidth=4;x.strokeStyle='#16171B';x.beginPath();
+    x.moveTo(cx+Math.cos(a)*(r-lw/2-6),cy+Math.sin(a)*(r-lw/2-6));x.lineTo(cx+Math.cos(a)*(r+lw/2+6),cy+Math.sin(a)*(r+lw/2+6));x.stroke();}
+  x.lineCap='butt';
+}
+const scoreCol=s=>s==null?'#9AA0AA':s>=3.8?'#22A55B':s>=3.3?'#5CC27A':s>=2.8?'#E0A42C':s>=2.3?'#EE8455':'#E5603C';
+const paceCol=p=>!p?'#C7CBD1':p.pace>=1?'#22A55B':p.pace>=.9?'#E0A42C':'#E5603C';
+function drawSellerShort(name){
+  const acc=accNow(),pr=planPrFor(planDefaultMonth()),D=sellerFbData(name,curMain(),acc,G_GOALS,pr,FB_SNAP[name]);
+  if(!D)return null;
+  const F=CV_F(),W=1080,pad=56,kr=D.kpi&&D.kpi.row,x=pr&&pr.rows.find(r=>r.name===name);
+  const kd=kr?D.K.defs.filter(d=>d.kind!=='pace'&&kr.v[d.k]!=null):[];
+  const hasPlan=!!(x&&(x.dpt||x.acc));
+  const praise=kpiStrong(D.K,name,2);
+  const actLines=D.action?cvWrap(document.createElement('canvas').getContext('2d'),D.action.text,W-pad*2-150,`800 44px ${F}`):[];
+  const H=300+(D.action?150+actLines.length*54+40:0)+(hasPlan?330:0)+(kd.length?70+Math.ceil(kd.length/4)*190:0)+(praise.length?130:0)+50;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#F4F5F7';g.fillRect(0,0,W,H);
+  // шапка
+  g.fillStyle='#16171B';g.fillRect(0,0,W,270);
+  const first=(D.full.split(/\s+/)[1]||D.full),last=D.full.split(/\s+/)[0];
+  cvText(g,first,pad,92,`800 64px ${F}`,'#FFFFFF',W-pad*2-260);
+  cvText(g,last,pad,158,`600 36px ${F}`,'#B9BEC7',W-pad*2-260);
+  cvText(g,S.period||'',pad,218,`500 28px ${F}`,'#8A909B');
+  if(kr&&kr.score!=null){const cx=W-pad-110,cy=135;cvRing(g,cx,cy,92,18,kr.score/5,null,scoreCol(kr.score));
+    cvText(g,kpiScoreT(kr.score),cx,cy-8,`800 54px ${F}`,'#FFFFFF',0,'center');cvText(g,'бал KPI',cx,cy+38,`600 22px ${F}`,'#B9BEC7',0,'center');
+    if(kr.rank){g.fillStyle=scoreCol(kr.score);rr(g,cx-88,cy+108,176,46,23);g.fill();cvText(g,`${kr.rank} місце з ${D.K.ranked}`,cx,cy+132,`800 24px ${F}`,'#FFFFFF',0,'center');}}
+  let y=310;
+  // головна дія
+  if(D.action){const bh=140+actLines.length*54;
+    g.fillStyle=D.action.good?'#DDF5E3':'#FFF0C9';rr(g,pad-8,y,W-pad*2+16,bh,32);g.fill();
+    cvText(g,D.action.ico,pad+30,y+bh/2,`80px ${F}`,'#000');
+    cvText(g,D.action.good?'ТАК ТРИМАТИ':'ГОЛОВНЕ НА ТИЖДЕНЬ',pad+140,y+44,`800 24px ${F}`,D.action.good?'#1E6B33':'#8F5C00');
+    actLines.forEach((l,i)=>cvText(g,l,pad+140,y+92+i*54,`800 44px ${F}`,'#16171B'));
+    cvText(g,D.action.sub,pad+140,y+92+actLines.length*54+4,`700 30px ${F}`,D.action.good?'#1E6B33':'#B4520F',W-pad*2-160);
+    y+=bh+40;}
+  // план
+  if(hasPlan){
+    const ring=(cx,lbl,plan,fact,p)=>{if(!plan)return;cvRing(g,cx,y+120,100,26,p?p.pct:0,p?p.expected/plan:null,paceCol(p));
+      cvText(g,p?planPct(p.pct):'—',cx,y+112,`800 52px ${F}`,'#16171B',0,'center');
+      cvText(g,p?`треба ${planPct(p.expected/plan)}`:'план',cx,y+156,`600 22px ${F}`,'#6B7280',0,'center');
+      cvText(g,lbl,cx,y+262,`800 30px ${F}`,'#16171B',0,'center');
+      cvText(g,`${fact!=null?fmtK(fact)+' / ':''}${fmtK(plan)} ₴`,cx,y+298,`600 24px ${F}`,'#6B7280',0,'center');};
+    const both=x.dpt&&x.acc;
+    ring(both?W/4+20:W/2,'План ДПТ',x.dpt,x.dptFact,x.dptPace);
+    if(x.acc)ring(both?W*3/4-20:W/2,'План АСС+Home',x.acc,x.accFact,x.accPace);
+    y+=330;}
+  // KPI плитки з іконками
+  if(kd.length){
+    cvText(g,'Твої KPI проти магазину',pad,y+24,`800 30px ${F}`,'#16171B');y+=62;
+    const cw=(W-pad*2-36)/4;
+    kd.forEach((d,i)=>{const X=pad+(i%4)*(cw+12),Y=y+Math.floor(i/4)*190,T=TC[kr.t[d.k]]||TC.avg;
+      g.fillStyle=T[0];rr(g,X,Y,cw,176,24);g.fill();
+      cvText(g,KPI_ICO[d.k]||'•',X+cw/2,Y+38,`40px ${F}`,'#000',0,'center');
+      cvText(g,kpiVal(d,kr.v[d.k]),X+cw/2,Y+90,`800 40px ${F}`,T[1],0,'center');
+      cvText(g,d.short,X+cw/2,Y+128,`700 21px ${F}`,T[1],cw-16,'center');
+      cvText(g,`маг. ${kpiVal(d,D.K.store[d.k])}`,X+cw/2,Y+154,`500 19px ${F}`,T[1],cw-16,'center');});
+    y+=Math.ceil(kd.length/4)*190;}
+  // похвала
+  if(praise.length){y+=20;g.fillStyle='#FFFFFF';rr(g,pad-8,y,W-pad*2+16,96,28);g.fill();
+    cvText(g,'👏',pad+18,y+48,`48px ${F}`,'#000');
+    cvText(g,'Молодець: '+praise.map(w=>`${w.d.short} ${kpiVal(w.d,w.v)}`).join(', '),pad+88,y+49,`700 30px ${F}`,'#1E6B33',W-pad*2-110);}
+  return cv.toDataURL('image/png');
+}
 function fbCardOpen(n,btn){
-  const url=drawSellerCard(n);if(!url){toast('Немає даних по продавцю','warn');return;}
-  const t=btn?fbText(btn):'';
-  imgPreview(`Картка: ${n}`,url,`kartka-${n.replace(/[^\wа-яіїєґ]+/gi,'-')}.png`,t);
+  const short=drawSellerShort(n),full=drawSellerCard(n);if(!short&&!full){toast('Немає даних по продавцю','warn');return;}
+  const t=btn?fbText(btn):'',fn=n.replace(/[^\wа-яіїєґ]+/gi,'-');
+  imgPreview(`Картка: ${n}`,short||full,`kartka-${fn}.png`,t,full&&short?[{l:'Коротка',url:short,f:`kartka-${fn}.png`},{l:'Детальна',url:full,f:`kartka-detalno-${fn}.png`}]:null);
   fbMark(n);
 }
 
@@ -3737,6 +3811,24 @@ function kpiFixText(w){
   return`${d.label}: ${kpiVal(d,w.v)} при ${kpiVal(d,w.ref)} по магазину${w.base?` (${w.base} шт${d.base==='core_qty'?' основного контуру':' техніки'})`:''}.${m} Порада: ${d.tip}.`;
 }
 
+// Головна дія на тиждень: один крок, який дає найбільше грошей
+const KPI_ACT={sm_basket:['📱','Чохол і скло — до кожного смартфона'],lt_basket:['💻','Мишка і сумка — до кожного ноутбука'],tab_basket:['📲','Чохол-книжка і скло — до кожного планшета'],
+  tv_basket:['📺','Кріплення або кабель — до кожного телевізора'],vpt_basket:['🫧','Засіб у кошик — до кожної пральної та посудомийки'],chem_core:['🧴','Побутова хімія — до кожної ключової покупки'],
+  acc_pct:['🛍','Комплект: техніка + 2 аксесуари'],pl_dpt:['🏠','Доганяємо план ДПТ'],pl_acc:['🎧','Доганяємо план АСС+Home']};
+function fbAction(K,name,pr){
+  const w=kpiWeak(K,name,4).filter(x=>x.d.kind!=='pace'||x.c.uah>0)[0];
+  if(w){
+    const [ico,t]=KPI_ACT[w.d.k]||['🎯',w.d.label];
+    let sub='';
+    if(w.d.kind==='pace'){const x=pr&&pr.rows.find(r=>r.name===name),p=x&&(w.d.k==='pl_dpt'?x.dptPace:x.accPace);sub=p&&p.left>0?`по ${_n0(p.perDay)} ₴ щодня до кінця місяця`:`відставання ${_n0(w.c.uah)} ₴`;}
+    else{const n=Math.max(1,Math.round(w.c.miss||0)),u=w.d.unit==='аксесуарів'?(n%10===1&&n%100!==11?'аксесуар':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'аксесуари':'аксесуарів'):w.d.unit;sub=`ще ~${n} ${u}${w.c.uah?` = +${_n0(w.c.uah)} ₴ у твій чек`:''}`;}
+    return{ico,text:t,sub,k:w.d.k,good:false};
+  }
+  const s=kpiStrong(K,name,1)[0];
+  if(s)return{ico:'🔥',text:`Тримай темп: ${s.d.short.toLowerCase()} ${kpiVal(s.d,s.v)}`,sub:`це вище за магазин (${kpiVal(s.d,s.ref)}) — так і далі`,k:s.d.k,good:true};
+  return null;
+}
+
 function sellerFbData(name,main,acc,goals,pr,snap){
   const s=main&&main.sellers&&main.sellers.find(x=>x.name===name);
   const a=acc&&acc.sellers&&acc.sellers.find(x=>x.name===name);
@@ -3782,13 +3874,14 @@ function sellerFbData(name,main,acc,goals,pr,snap){
   const my=(goals||[]).filter(g=>g.seller===name&&g.status!=='done'&&g.status!=='dropped');
   const pl=planLines(pr,name);
   const ex=fbExtras(name,main,acc,pr,snap);
-  return{name,full,first,good:good.slice(0,3),fix,goal,my,pl,ex,kpi,K};
+  return{name,full,first,good:good.slice(0,3),fix,goal,my,pl,ex,kpi,K,action:fbAction(K,name,pr)};
 }
 function sellerFeedback(name,main,acc,goals,pr,snap){
   const D=sellerFbData(name,main,acc,goals,pr,snap);if(!D)return'';
-  const{first,good,fix,goal,my,pl,ex,kpi}=D;
+  const{first,good,fix,goal,my,pl,ex,kpi,action}=D;
   // текст
   const L=[`${first}, привіт! Коротко про твої результати${main&&main.period?` за ${main.period}`:''}.`];
+  if(action){L.push('');L.push(`🎯 Головне на тиждень: ${action.text}`);L.push(`   ${action.sub}`);}
   if(kpi&&kpi.lines.length){L.push('');L.push(kpi.head+':');kpi.lines.forEach(x=>L.push(x));}
   if(good.length){L.push('');L.push('👍 Що виходить добре:');good.slice(0,3).forEach(x=>L.push('• '+x));}
   if(!good.length&&fix.length){L.push('');L.push('Дякую за роботу. Є кілька моментів, де можна швидко додати:');}
