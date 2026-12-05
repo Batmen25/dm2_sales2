@@ -1053,6 +1053,13 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 @media(min-width:769px){#month-sheet{align-items:center}#month-sheet .m-modal-box{border-radius:16px;max-width:480px}}
 @media(max-width:768px){.arch-banner{padding:12px 14px}.arch-banner .ab-act{width:100%}.arch-banner .ab-act .btn-tag{flex:1;justify-content:center}}
 @media print{.arch-banner .ab-act{display:none}}
+
+/* сортування таблиці категорій */
+.cat-table th.sortable{white-space:nowrap}
+.cat-table th.sortable:hover{color:var(--t1)}
+.cat-table th.on{color:var(--t1)}
+.sortable .ar.off{color:var(--t3);opacity:.45;font-size:.9em}
+.cat-table th.sortable:hover .ar.off{opacity:.9}
 </style>
 </head>
 <body>
@@ -1061,7 +1068,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.13</div>
+    <div class="sb-tag">Sales OS · версія 5.14</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -2073,10 +2080,29 @@ function renderSellers(){
     </div>`;
 }
 
+// Сортування таблиці категорій: Виторг/Штук — від більшого, повторне натискання — навпаки
+const CAT_SORT={cat:c=>c.cat,rev:c=>c.rev,revVs:c=>c.revVs,units:c=>c.units,unitsVs:c=>c.unitsVs,aspVs:c=>c.aspVs};
+function catSortBy(col){
+  if(S.catSort===col)S.catDir=-(S.catDir||1);
+  else{S.catSort=col;S.catDir=col==='cat'?1:-1;}
+  render();
+}
+function catSorted(list){
+  const col=CAT_SORT[S.catSort]?S.catSort:'revVs',dir=S.catSort?(S.catDir||1):1,f=CAT_SORT[col];
+  return[...list].sort((a,b)=>{
+    const x=f(a),y=f(b);
+    if(col==='cat')return dir*String(x).localeCompare(String(y),'uk');
+    const nx=x==null||!isFinite(x),ny=y==null||!isFinite(y);
+    if(nx||ny)return nx-ny;
+    return dir*(x-y)||a.cat.localeCompare(b.cat,'uk');
+  });
+}
 function renderCategories(){
   const allCats=S.cats.length?S.cats:buildCatIndex(S.sellers);
   if(!allCats.length)return`<div class="empty">Завантажте звіт (.xlsx) для аналізу категорій</div>`;
-  const cats=allCats.filter(c=>bizMatch(c.biz));
+  const sc=catSorted((S.storeCats||[]).filter(c=>bizMatch(c.biz)));
+  const ord=new Map(sc.map((c,i)=>[c.cat,i]));
+  const cats=allCats.filter(c=>bizMatch(c.biz)).sort((a,b)=>(ord.has(a.cat)?ord.get(a.cat):1e9)-(ord.has(b.cat)?ord.get(b.cat):1e9)||a.cat.localeCompare(b.cat,'uk'));
   const bizPills=BIZ_PILLS.map(([b,l])=>`
     <button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter='${b}';S.selCat=null;render()">${l}</button>`).join('');
   window._CNAMES=cats.map(c=>c.cat);
@@ -2088,10 +2114,11 @@ function renderCategories(){
       </div>
       <div class="li-sub">${c.sellers.length} продавців · ${c.sellers.reduce((a,s)=>a+(s.units||0),0)} шт</div>
     </div>`).join('');
-  const sc=(S.storeCats||[]).filter(c=>bizMatch(c.biz));
-  let detail=sc.length?`<section class="card"><div class="card-h"><span class="card-t">Магазин по категоріях проти середнього магазину</span><span class="panel-note">натисни категорію зліва, щоб побачити продавців</span></div>
-    <div style="overflow-x:auto"><table class="rank-table"><thead><tr><th>Категорія</th><th class="r">Виторг</th><th class="r">До сер. маг.</th><th class="r">Штук</th><th class="r">Шт до сер. маг.</th><th class="r">Сер. чек до сер. маг.</th></tr></thead><tbody>
-    ${[...sc].sort((a,b)=>a.revVs-b.revVs).map(c=>`<tr onclick="S.selCat='${c.cat.replace(/'/g,"\\'")}';render()"><td class="nm">${esc(c.cat)}</td><td class="r num">${fmt(c.rev)} ₴</td><td class="r">${dvTxt(c.revVs)}</td><td class="r num">${fmt(c.units)}</td><td class="r">${dvTxt(c.unitsVs)}</td><td class="r">${dvTxt(c.aspVs)}</td></tr>`).join('')}
+  const cs=S.catSort&&CAT_SORT[S.catSort]?S.catSort:'revVs',cd=S.catSort?(S.catDir||1):1;
+  const th=(col,label,cls='')=>{const on=cs===col;return`<th class="sortable ${cls}${on?' on':''}" onclick="catSortBy('${col}')" aria-sort="${on?(cd<0?'descending':'ascending'):'none'}">${label}<span class="ar${on?'':' off'}">${on?(cd<0?'↓':'↑'):'↕'}</span></th>`;};
+  let detail=sc.length?`<section class="card"><div class="card-h"><span class="card-t">Магазин по категоріях проти середнього магазину</span><span class="panel-note">натисни заголовок колонки — сортування; категорію — продавці</span></div>
+    <div style="overflow-x:auto"><table class="rank-table cat-table"><thead><tr>${th('cat','Категорія')}${th('rev','Виторг','r')}${th('revVs','До сер. маг.','r')}${th('units','Штук','r')}${th('unitsVs','Шт до сер. маг.','r')}${th('aspVs','Сер. чек до сер. маг.','r')}</tr></thead><tbody>
+    ${sc.map(c=>`<tr onclick="S.selCat='${c.cat.replace(/'/g,"\\'")}';render()"><td class="nm">${esc(c.cat)}</td><td class="r num">${fmt(c.rev)} ₴</td><td class="r">${dvTxt(c.revVs)}</td><td class="r num">${fmt(c.units)}</td><td class="r">${dvTxt(c.unitsVs)}</td><td class="r">${dvTxt(c.aspVs)}</td></tr>`).join('')}
     </tbody></table></div></section>`:`<div class="empty">← Оберіть категорію</div>`;
   if(S.selCat){
     const c=allCats.find(x=>x.cat===S.selCat);
