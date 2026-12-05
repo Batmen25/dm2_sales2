@@ -1068,7 +1068,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.14</div>
+    <div class="sb-tag">Sales OS · версія 5.15</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -2763,7 +2763,17 @@ function accStoreGap(v){
 
 // ═══ ЦІЛІ ПРОДАВЦІВ (UI) ═══
 const curMain=()=>({sellers:S.sellers,period:S.period});
-const accNow=()=>accBoth(S.accData,S.accTop);
+// Частка ДПТ у виторгу: повний виторг = факт АСС+Home ÷ частка АСС; ДПТ (зі звіту продажів) ÷ повний виторг
+function accWithDpt(acc,main){
+  if(!acc||!acc.store||!main||!main.sellers||!main.sellers.length)return acc;
+  const full=o=>o&&o.acc_fact>0&&o.acc_pct>0?o.acc_fact/o.acc_pct:null;
+  const st={...acc.store},fs=full(st),sd=_tot(storeDptOf(main));
+  if(fs&&sd>0){st.dpt_pct=sd/fs;st.dpt_rev=sd;st.rev_full=fs;}
+  const byN=new Map(main.sellers.map(s=>[s.name,s])),byF=new Map(main.sellers.map(s=>[s.full,s]));
+  const sellers=(acc.sellers||[]).map(a=>{const m=byN.get(a.name)||byF.get(a.full),f=full(a);if(!m||!f)return a;const d=_tot(dptCatsOf(m));return{...a,dpt_pct:d/f,dpt_rev:d,rev_full:f};});
+  return{...acc,store:st,sellers};
+}
+const accNow=()=>accWithDpt(accBoth(S.accData,S.accTop),{sellers:S.sellers,storeCats:S.storeCats});
 function allSellerNames(){
   const m=new Map();
   (S.sellers||[]).filter(x=>x.revenue>0).forEach(x=>m.set(x.name,x.full));
@@ -3601,7 +3611,7 @@ function imgPreview(title,url,fname,text,variants){
   const sh=document.getElementById('ipShare');if(sh)sh.onclick=async()=>{const f=new File([await (await fetch(url)).blob()],fname,{type:'image/png'});const data={files:[f],text:text||''};try{if(!navigator.canShare(data))delete data.files;await navigator.share(data);}catch(e){}};
 }
 // ═══ КОРОТКА КАРТКА ПРОДАВЦЯ (вертикальна, для Telegram) ═══
-const KPI_ICO={pl_dpt:'🏠',pl_acc:'🎧',acc_pct:'🛍',chem_core:'🧴',sm_basket:'📱',lt_basket:'💻',vpt_basket:'🫧',tab_basket:'📲',tv_basket:'📺'};
+const KPI_ICO={pl_dpt:'🏠',dpt_pct:'🧹',pl_acc:'🎧',acc_pct:'🛍',chem_core:'🧴',sm_basket:'📱',lt_basket:'💻',vpt_basket:'🫧',tab_basket:'📲',tv_basket:'📺'};
 function cvWrap(x,t,maxW,font){x.font=font;const ws=String(t).split(' '),L=[];let cur='';
   ws.forEach(w=>{const n=cur?cur+' '+w:w;if(x.measureText(n).width>maxW&&cur){L.push(cur);cur=w;}else cur=n;});if(cur)L.push(cur);return L;}
 function cvRing(x,cx,cy,r,lw,pct,exp,color){
@@ -3692,10 +3702,10 @@ function renderKpi(){
   const G=kpiCols(K);
   // мій магазин проти середнього магазину А
   const tiles=K.defs.filter(d=>d.kind==='pct'&&K.store[d.k]!=null).map(d=>{const v=K.store[d.k],ref=K.avg[d.k];const t=ref?kpiTone(v/ref):'avg';
-    return`<div class="kp-tile ${KPI_TD[t]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>сер. маг. А ${kpiVal(d,ref)}</small></div>`;}).join('')
+    return`<div class="kp-tile ${KPI_TD[t]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>${kpiStoreSub(K,d,ref)}</small></div>`;}).join('')
     +K.defs.filter(d=>d.kind==='pace').map(d=>{const v=K.store[d.k];return`<div class="kp-tile ${KPI_TD[kpiTone(v)]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>${Math.round((K.store[d.k+'_pct']||0)*100)}% плану · до графіка</small></div>`;}).join('');
   const head1=`<tr><th rowspan="2" style="text-align:left">Продавець</th><th rowspan="2">Бал</th><th rowspan="2">Місце</th>${G.map(g=>`<th class="kp-g" colspan="${g.items.reduce((a,d)=>a+(d.base&&d.base!=='core_qty'?2:1),0)}">${esc(g.grp)}</th>`).join('')}</tr>`;
-  const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':d.k==='acc_pct'?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
+  const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
   const bench=(lbl,V)=>`<tr class="bench"><td>${lbl}</td><td></td><td></td>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${V[d.base]!=null?fmt(V[d.base]):''}</td>`:'')+`<td>${d.kind==='pace'?(V===K.store?kpiVal(d,V[d.k]):''):kpiVal(d,V[d.k])}</td>`).join('')).join('')}</tr>`;
   const sc=s=>s==null?'':s>=3.8?'pc-hi':s>=3.3?'pc-ok':s>=2.8?'pc-avg':s>=2.3?'pc-lo':'pc-vlo';
   const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller='${r.name}';go('sellers');return false">${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk">${r.rank||'—'}</td>
@@ -3708,7 +3718,7 @@ function renderKpi(){
 function drawKpi(){
   const K=kpiNow();if(!K.rows.length)return null;
   const G=kpiCols(K),cols=[{t:'Продавець',w:150},{t:'Бал',w:52,al:'center'},{t:'Місце',w:56,al:'center'}],groups=[{t:'',span:3}];
-  G.forEach(g=>{let n=0;g.items.forEach(d=>{if(d.base&&d.base!=='core_qty'){cols.push({t:'шт',w:40,al:'center'});n++;}cols.push({t:d.kind==='pace'?'Вик. плану':d.k==='acc_pct'?'Частка':d.k==='chem_core'?'ПХ до контуру':'Проникн.',w:78,al:'center'});n++;});groups.push({t:g.grp,span:n});});
+  G.forEach(g=>{let n=0;g.items.forEach(d=>{if(d.base&&d.base!=='core_qty'){cols.push({t:'шт',w:40,al:'center'});n++;}cols.push({t:d.kind==='pace'?'Вик. плану':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка':d.k==='chem_core'?'ПХ до контуру':'Проникн.',w:78,al:'center'});n++;});groups.push({t:g.grp,span:n});});
   const line=(r,V,bench)=>G.flatMap(g=>g.items.flatMap(d=>[...(d.base&&d.base!=='core_qty'?[{t:V[d.base]!=null?String(V[d.base]):''}]:[]),
     bench?{t:d.kind==='pace'&&V!==K.store?'':kpiVal(d,V[d.k])}:(V[d.k]==null?{t:'·',tone:'zero'}:{t:kpiVal(d,V[d.k]),tone:r.t[d.k]})]));
   const st=s=>s==null?null:s>=3.8?'hi':s>=3.3?'ok':s>=2.8?'avg':s>=2.3?'lo':'vlo';
@@ -3772,12 +3782,18 @@ function kpiTilesHTML(items){
 }
 function sellerKpiTiles(K,kr){
   if(!kr)return'';
-  return kpiTilesHTML(K.defs.filter(d=>kr.v[d.k]!=null&&d.kind!=='pace').map(d=>({ico:KPI_ICO[d.k],label:d.short,title:d.label,cls:KPI_TD[kr.t[d.k]]||'pc-avg',val:kpiVal(d,kr.v[d.k]),
+  return kpiTilesHTML(K.defs.filter(d=>kr.v[d.k]!=null&&d.kind!=='pace').map(d=>({ico:KPI_ICO[d.k],label:d.short,title:d.hint||d.label,cls:KPI_TD[kr.t[d.k]]||'pc-avg',val:kpiVal(d,kr.v[d.k]),
     sub:d.kind==='pace'?`${Math.round((kr.v[d.k+'_pct']||0)*100)}% плану · до графіка`:`магазин ${kpiVal(d,K.store[d.k])}`})));
+}
+// Підпис плитки магазину: середній магазин А, а для частки ДПТ — з чого вона порахована
+function kpiStoreSub(K,d,ref){
+  if(ref!=null)return`сер. маг. А ${kpiVal(d,ref)}`;
+  if(d.k==='dpt_pct'&&K.store.rev_full)return`від ${fmtM(K.store.rev_full)} ₴ виторгу`;
+  return'';
 }
 function storeKpiTiles(K){
   const t=K.defs.filter(d=>d.kind==='pct'&&K.store[d.k]!=null).map(d=>{const v=K.store[d.k],ref=K.avg[d.k];
-    return{ico:KPI_ICO[d.k],label:d.short,title:d.label,cls:ref?KPI_TD[kpiTone(v/ref)]:'pc-avg',val:kpiVal(d,v),sub:ref!=null?`сер. маг. А ${kpiVal(d,ref)}`:''};});
+    return{ico:KPI_ICO[d.k],label:d.short,title:d.hint||d.label,cls:ref?KPI_TD[kpiTone(v/ref)]:'pc-avg',val:kpiVal(d,v),sub:kpiStoreSub(K,d,ref)};});
   return t.length?kpiTilesHTML(t):'';
 }
 function actionBoxHTML(a){
@@ -4226,6 +4242,7 @@ const _pair=(l,g)=>/ для /i.test(l)?l.toLowerCase():`${l.toLowerCase()} ${g.t
 // ═══ KPI ПРОДАВЦІВ — ті самі показники, за якими оцінюють магазин ═══
 const KPI_DEFS=[
   {k:'pl_dpt',grp:'Виторг ДПТ',label:'Виконання плану ДПТ',short:'План ДПТ',kind:'pace',tip:'тримай темп щодня: подивись, яких категорій плану бракує, і пропонуй їх першими'},
+  {k:'dpt_pct',grp:'Виторг ДПТ',label:'Частка ДПТ у виторгу',hint:'Виторг ДПТ ÷ повний виторг. Повний виторг = факт АСС+Home ÷ частка АСС',short:'Частка ДПТ',kind:'pct',info:true,tip:'починай розмову з техніки ДПТ: пилосос, кавомашина, мультипіч — і пропонуй її до основної покупки'},
   {k:'pl_acc',grp:'АСС + Home',label:'Виконання плану АСС+Home',short:'План АСС+Home',kind:'pace',tip:'до кожної техніки збирай комплект — техніка + 2 аксесуари'},
   {k:'acc_pct',grp:'АСС + Home',label:'Частка АСС+Home у виторгу',short:'Частка АСС',kind:'pct',tip:'пропонуй аксесуари не наприкінці, а поки клієнт ще обирає техніку'},
   {k:'chem_core',grp:'Побутова хімія',label:'Побутова хімія до основного контуру',short:'ПХ до контуру',kind:'pct',base:'core_qty',min:5,asp:'chem_asp',unit:'шт ПХ',tip:'до кожної ключової покупки — засіб для догляду або чистки, клади в кошик одразу'},
@@ -4236,6 +4253,8 @@ const KPI_DEFS=[
   {k:'tv_basket',grp:'Телевізор',label:'Проникнення АСС до телевізорів',short:'Телевізори',kind:'pct',base:'tv_qty',asp:'tv_basket_asp',unit:'аксесуарів',tip:'питай, де стоятиме телевізор: на стіні — кріплення, на тумбі — кабель і чистка'},
 ];
 const KPI_PTS={hi:5,ok:4,avg:3,lo:2,vlo:1};
+// Довідкові показники: показуємо і фарбуємо, але в бал KPI і «що підтягнути» не входять
+const KPI_INFO=new Set(KPI_DEFS.filter(d=>d.info).map(d=>d.k));
 const kpiTone=r=>r==null?null:r>=1.15?'hi':r>=1?'ok':r>=.85?'avg':r>=.6?'lo':'vlo';
 const kpiMark=t=>t==='hi'||t==='ok'?'✅':t==='avg'?'🟡':t?'🔴':'';
 // Значення KPI магазину і кожного продавця. acc — об'єднаний АСС (якість + верхній рівень), pr — виконання плану
@@ -4248,6 +4267,7 @@ function kpiTable(acc,pr){
     if(d.kind==='pace'){const p=d.k==='pl_dpt'?pr.dptPace:pr.accPace;storeV[d.k]=p?p.pace:null;storeV[d.k+'_pct']=p?p.pct:null;}
     else{storeV[d.k]=st[d.k];avgV[d.k]=avg[d.k]??null;if(d.base){storeV[d.base]=st[d.base];avgV[d.base]=avg[d.base]??null;}}
   });
+  if(st.dpt_rev!=null){storeV.dpt_rev=st.dpt_rev;storeV.rev_full=st.rev_full;}
   const rows=[...names].map(n=>{
     const a=((acc&&acc.sellers)||[]).find(x=>x.name===n)||{},x=((pr&&pr.rows)||[]).find(r=>r.name===n);
     const v={},t={},cells={};
@@ -4262,7 +4282,7 @@ function kpiTable(acc,pr){
       if(d.kind==='pace'&&x){const p=d.k==='pl_dpt'?x.dptPace:x.accPace,plan=d.k==='pl_dpt'?x.dpt:x.acc,fact=d.k==='pl_dpt'?x.dptFact:x.accFact;
         if(p&&p.expected>fact)cells[d.k]={uah:p.expected-fact};}
     });
-    const pts=Object.values(t).map(z=>KPI_PTS[z]).filter(Boolean);
+    const pts=Object.entries(t).filter(([k])=>!KPI_INFO.has(k)).map(([,z])=>KPI_PTS[z]).filter(Boolean);
     return{name:n,full:a.full||(x&&x.full)||n,v,t,cells,n:pts.length,score:pts.length?pts.reduce((p,q)=>p+q,0)/pts.length:null};
   }).filter(r=>r.n>0);
   const ranked=rows.filter(r=>r.n>=Math.min(4,defs.length)).sort((p,q)=>q.score-p.score);
@@ -4285,12 +4305,12 @@ function kpiLines(K,name){
 // Слабкі KPI з грошима — для «Що підтягнути»
 function kpiWeak(K,name,limit){
   const r=K&&K.rows.find(x=>x.name===name);if(!r)return[];
-  return K.defs.filter(d=>r.t[d.k]==='lo'||r.t[d.k]==='vlo').map(d=>({d,t:r.t[d.k],v:r.v[d.k],ref:d.kind==='pace'?1:K.store[d.k],c:r.cells[d.k]||{},base:d.base?r.v[d.base]:null}))
+  return K.defs.filter(d=>!d.info&&(r.t[d.k]==='lo'||r.t[d.k]==='vlo')).map(d=>({d,t:r.t[d.k],v:r.v[d.k],ref:d.kind==='pace'?1:K.store[d.k],c:r.cells[d.k]||{},base:d.base?r.v[d.base]:null}))
     .sort((p,q)=>((q.c.uah||0)-(p.c.uah||0))).slice(0,limit||3);
 }
 function kpiStrong(K,name,limit){
   const r=K&&K.rows.find(x=>x.name===name);if(!r)return[];
-  return K.defs.filter(d=>r.t[d.k]==='hi').map(d=>({d,v:r.v[d.k],ref:d.kind==='pace'?1:K.store[d.k]}))
+  return K.defs.filter(d=>!d.info&&r.t[d.k]==='hi').map(d=>({d,v:r.v[d.k],ref:d.kind==='pace'?1:K.store[d.k]}))
     .sort((p,q)=>(q.v/(q.ref||1))-(p.v/(p.ref||1))).slice(0,limit||3);
 }
 function kpiFixText(w){
@@ -4395,7 +4415,7 @@ function sellerFeedbackShort(D,main,acc,pr){
   if(action){L.push('');L.push(`🎯 Головне на тиждень: ${action.text}`);L.push(`→ ${action.sub}`);}
   if(r){
     L.push('');L.push(`📊 KPI: бал ${kpiScoreT(r.score)}${r.rank?` · ${r.rank} місце з ${K.ranked}`:''}`);
-    const red=K.defs.filter(d=>d.kind==='pct'&&(r.t[d.k]==='lo'||r.t[d.k]==='vlo')).sort((a,b)=>((r.cells[b.k]||{}).uah||0)-((r.cells[a.k]||{}).uah||0));
+    const red=K.defs.filter(d=>d.kind==='pct'&&!d.info&&(r.t[d.k]==='lo'||r.t[d.k]==='vlo')).sort((a,b)=>((r.cells[b.k]||{}).uah||0)-((r.cells[a.k]||{}).uah||0));
     red.slice(0,3).forEach(d=>L.push(`🔴 ${d.short}: ${kpiVal(d,r.v[d.k])} (магазин ${kpiVal(d,K.store[d.k])})`));
     if(red.length>3)L.push(`…і ще ${red.length-3} нижче магазину`);
     if(!red.length)L.push('✅ Усі KPI на рівні магазину або вище');
