@@ -26,13 +26,15 @@
   --purple:#474D59;--purple-bg:#ECEEF1;--purple-bd:#CDD1D8;
   --h3:#0A7A43;--h3f:#FFFFFF;--h2:#63BD8C;--h2f:#08331E;--h1:#CDEBD9;--h1f:#0B4A2A;--h0:#F1F2F4;--h0f:#474D59;
   --n1:#F8D5D1;--n1f:#7A1E16;--n2:#E9877E;--n2f:#3E0B07;--n3:#C2352B;--n3f:#FFFFFF;
-  --sidebar:236px;--r:6px;--r2:8px;--r3:10px;--bnav:64px;
+  --sidebar:236px;--r:8px;--r2:12px;--r3:16px;--bnav:64px;
+  --st-ok:#22A55B;--st-mid:#E0A42C;--st-bad:#E5603C;--shadow:0 1px 2px rgba(21,23,28,.04),0 4px 14px rgba(21,23,28,.05);
   color-scheme:light;
   --hm-hi:#8CD98A;--hm-hi-t:#103D17;--hm-ok:#D3F0CF;--hm-ok-t:#1E5E28;--hm-avg:#F1F2F3;--hm-avg-t:#3A3F47;--hm-lo:#FBDACD;--hm-lo-t:#9A3A1C;--hm-vlo:#F7B49C;--hm-vlo-t:#7A2A0E;
 }
 [data-theme="dark"]{
   --hm-hi:rgba(92,214,120,.42);--hm-hi-t:#D9FBE0;--hm-ok:rgba(92,214,120,.18);--hm-ok-t:#A9EDB7;--hm-avg:rgba(255,255,255,.05);--hm-avg-t:#C9CDD4;--hm-lo:rgba(255,140,105,.18);--hm-lo-t:#FFB59C;--hm-vlo:rgba(255,120,85,.38);--hm-vlo-t:#FFE1D6;
   --bg0:#111215;--bg1:#16171B;--bg2:#1B1D21;--bg3:#232529;--bg4:#2F3238;
+  --st-ok:#4CD493;--st-mid:#F2B544;--st-bad:#FF7A6E;--shadow:none;
   --bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.14);--bd3:rgba(255,255,255,.24);
   --t1:#EEEFF1;--t2:#B4B9C2;--t3:#8A909B;
   --on-ink:#15171C;
@@ -717,6 +719,97 @@ tbody tr:hover td{background:var(--bg3)}
 .goal-act button:hover{color:var(--t1);border-color:var(--bd3)}
 .only-mob{display:none}
 
+/* ═══ v2: навігація-вкладки, пульт, картка продавця ═══ */
+.card{box-shadow:var(--shadow)}
+.hub-tabs{display:flex;gap:4px;padding:4px;background:var(--bg4);border-radius:12px;margin:-4px 0 18px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
+.hub-tabs::-webkit-scrollbar{display:none}
+.hub-tab{font:inherit;font-size:13px;font-weight:600;color:var(--t2);background:none;border:0;border-radius:9px;padding:7px 14px;cursor:pointer;white-space:nowrap}
+.hub-tab:hover{color:var(--t1)}
+.hub-tab.on{background:var(--bg2);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--bg4);border-radius:10px}
+.seg button{font:inherit;font-size:12px;font-weight:600;border:0;background:none;color:var(--t2);padding:6px 12px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--bg2);color:var(--t1);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.fb-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+/* кільця */
+.ring{position:relative;flex:0 0 auto}
+.ring svg{display:block}
+.ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.ring-in b{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ring-in small{font-size:11px;color:var(--t3);margin-top:3px}
+.pr-rings{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pr-one{display:flex;align-items:center;gap:14px;min-width:0}
+.pr-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pr-t>b{font-size:15px}.pr-t>small{font-size:11px;color:var(--t3);margin-top:-2px}
+.pr-t .num{font-size:13px;color:var(--t2);margin-top:6px}.pr-t .num strong{color:var(--t1)}
+.pr-s{font-size:12px;color:var(--t3)}
+/* пульт */
+.pu-strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 16px;padding:12px 18px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r3);box-shadow:var(--shadow)}
+.pu-strip div{display:flex;flex-direction:column}.pu-strip dt{font-size:11px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.pu-strip dd{margin:0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.pu-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+.pu-plan{margin-bottom:16px}
+.pu-plan .pr-rings{max-width:860px}
+.pu-col{display:flex;flex-direction:column;gap:16px;min-width:0}.pu-col>.card{margin:0}
+.pu-pad{padding:16px 18px 18px}
+.pu-empty{padding:22px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;color:var(--t2);font-size:14px}
+.td-list{display:flex;flex-direction:column}
+.td-it{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:12px 18px;border-top:1px solid var(--bd)}
+.td-it:first-child{border-top:0}
+.td-ico{font-size:20px;line-height:1.3}
+.td-tx{font-size:14px;line-height:1.5;color:var(--t1)}.td-tx a{color:inherit}
+.td-btn{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.td-it.bad .td-tx b{color:var(--red)}
+.tm-list{display:flex;flex-direction:column}
+.tm-row{display:grid;grid-template-columns:22px 34px minmax(0,1fr) auto 46px;align-items:center;gap:10px;padding:10px 18px;border:0;border-top:1px solid var(--bd);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.tm-row:first-child{border-top:0}.tm-row:hover{background:var(--bg3)}
+.tm-rk{font-weight:700;color:var(--t3);font-size:13px;text-align:center}
+.tm-nm{display:flex;flex-direction:column;min-width:0}.tm-nm b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-sub{display:flex;gap:10px;font-size:12px;color:var(--t3)}
+.tm-pl{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.tm-pl i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.tm-chip{justify-self:end}
+.tm-sc{display:inline-flex;align-items:center;justify-content:center;height:30px;border-radius:9px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.tm-sc.pc-hi,.li-sc.pc-hi{background:var(--hm-hi);color:var(--hm-hi-t)}.tm-sc.pc-ok,.li-sc.pc-ok{background:var(--hm-ok);color:var(--hm-ok-t)}.tm-sc.pc-avg,.li-sc.pc-avg{background:var(--hm-avg);color:var(--hm-avg-t)}.tm-sc.pc-lo,.li-sc.pc-lo{background:var(--hm-lo);color:var(--hm-lo-t)}.tm-sc.pc-vlo,.li-sc.pc-vlo{background:var(--hm-vlo);color:var(--hm-vlo-t)}
+.av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}
+.li-sc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;border-radius:7px;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
+/* плитки KPI з іконкою */
+.kp-tile span i{font-style:normal;margin-right:5px}
+/* головна дія */
+.act-box{display:flex;gap:14px;align-items:center;margin:0 18px 16px;padding:14px 16px;border-radius:14px;background:var(--amber-bg);border:1px solid var(--amber-bd)}
+.act-box.good{background:var(--green-bg);border-color:var(--green-bd)}
+.act-ico{font-size:34px;line-height:1}
+.act-k{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}.act-box.good .act-k{color:var(--green)}
+.act-t{font-size:17px;font-weight:800;line-height:1.3;margin:2px 0}
+.act-s{font-size:13px;font-weight:600;color:var(--t2)}
+/* картка продавця */
+.sp-hero{padding:0 0 4px}
+.sp-h{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px}
+.sp-who{display:flex;gap:14px;align-items:center;min-width:0}
+.sp-who .pname{font-size:20px;font-weight:800;line-height:1.2;margin:0}
+.sp-stats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:13px;color:var(--t3)}.sp-stats b{color:var(--t1);font-variant-numeric:tabular-nums}
+.sp-score{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.sp-score .ring-in b{font-size:24px}
+.sp-rank{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.sp-rank.pc-hi{background:var(--hm-hi);color:var(--hm-hi-t)}.sp-rank.pc-ok{background:var(--hm-ok);color:var(--hm-ok-t)}.sp-rank.pc-avg{background:var(--hm-avg);color:var(--hm-avg-t)}.sp-rank.pc-lo{background:var(--hm-lo);color:var(--hm-lo-t)}.sp-rank.pc-vlo{background:var(--hm-vlo);color:var(--hm-vlo-t)}
+.sp-sec{padding:4px 18px 14px}
+.sp-lbl{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.sp-sec .kp-tiles{padding:0}
+.sp-act{display:flex;flex-wrap:wrap;gap:8px;padding:6px 18px 16px}
+.cs-table td small.cs-b{margin-left:6px;font-size:10px;font-weight:700;color:var(--t3)}
+.cs-pl{display:inline-block;padding:2px 8px;border-radius:7px;font-weight:700;font-variant-numeric:tabular-nums}
+.cs-pl.pc-hi{background:var(--hm-hi);color:var(--hm-hi-t)}.cs-pl.pc-ok{background:var(--hm-ok);color:var(--hm-ok-t)}.cs-pl.pc-avg{background:var(--hm-avg);color:var(--hm-avg-t)}.cs-pl.pc-lo{background:var(--hm-lo);color:var(--hm-lo-t)}
+.cs-zero{margin:0;padding:10px 18px 14px;border-top:1px solid var(--bd)}
+.wk-now{font-size:11px;font-weight:800;background:var(--tag);color:var(--tag-ink);padding:1px 8px;border-radius:999px;margin-left:6px}
+.more-grid button span{display:flex;flex-direction:column;text-align:left}.more-grid button small{font-size:11px;color:var(--t3);font-weight:500}
+@media(max-width:900px){.pu-grid{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .pr-rings{grid-template-columns:1fr 1fr;gap:10px}
+  .pr-one{flex-direction:column;text-align:center;gap:8px}.pr-t{align-items:center}
+  .sp-h{padding:14px}.sp-who .pname{font-size:17px}.sp-who .av{display:none}
+  .tm-row{grid-template-columns:18px minmax(0,1fr) 44px;padding:10px 14px}.tm-row .av,.tm-row .tm-chip{display:none}
+  .act-box{margin:0 14px 14px}.act-t{font-size:15px}
+  .hub-tabs{margin:-6px 0 14px}
+  .pu-strip{gap:8px 18px;padding:10px 14px}.pu-strip dd{font-size:16px}
+}
+
 .kp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:4px 18px 18px}
 .kp-tile{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
 .kp-tile.pc-hi{background:var(--hm-hi);color:var(--hm-hi-t)}.kp-tile.pc-ok{background:var(--hm-ok);color:var(--hm-ok-t)}.kp-tile.pc-avg{background:var(--hm-avg);color:var(--hm-avg-t)}.kp-tile.pc-lo{background:var(--hm-lo);color:var(--hm-lo-t)}.kp-tile.pc-vlo{background:var(--hm-vlo);color:var(--hm-vlo-t)}
@@ -934,26 +1027,18 @@ td.pc-zero{color:var(--t3)}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 21.11-2</div>
+    <div class="sb-tag">Sales OS · версія 5.12</div>
   </div>
   <nav class="nav" aria-label="Розділи">
-    <div class="nav-group">Аналітика</div>
-    <button class="ni active" data-v="overview" onclick="go('overview')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Огляд<kbd>1</kbd></button>
-    <button class="ni" data-v="sellers" onclick="go('sellers')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.76 2.24-5 5-5s5 2.24 5 5"/><circle cx="12" cy="5.5" r="1.8"/><path d="M15 12.5c0-1.66-1.12-2.8-2.6-3"/></svg>Продавці<kbd>2</kbd></button>
-    <button class="ni" data-v="categories" onclick="go('categories')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Категорії<kbd>3</kbd></button>
-    <button class="ni" data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI продавців</button>
-    <button class="ni" data-v="structure" onclick="go('structure')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="3" rx="1"/><rect x="2" y="9" width="7" height="3" rx="1"/><rect x="10" y="9" width="4" height="3" rx="1"/></svg>Структура продажів</button>
-    <button class="ni" data-v="matrix" onclick="go('matrix')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5"/><path d="M1.5 6h13M1.5 10.3h13M6 1.5v13M10.3 1.5v13"/></svg>Матриця<kbd>7</kbd></button>
-    <button class="ni" data-v="quality" onclick="go('quality')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12h2"/></svg>Якість продажів<kbd>9</kbd></button>
-    <button class="ni" data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg>Динаміка</button>
-    <button class="ni" data-v="insights" onclick="go('insights')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5a4.5 4.5 0 0 0-2.5 8.2V11.5h5V9.7A4.5 4.5 0 0 0 8 1.5z"/><path d="M6 14h4"/></svg>Інсайти<kbd>8</kbd></button>
-    <div class="nav-group">Команда</div>
+    <div class="nav-group">Щодня</div>
+    <button class="ni active" data-v="overview" onclick="go('overview')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Огляд</button>
+    <button class="ni" data-v="sellers" onclick="go('sellers')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.76 2.24-5 5-5s5 2.24 5 5"/><circle cx="12" cy="5.5" r="1.8"/><path d="M15 12.5c0-1.66-1.12-2.8-2.6-3"/></svg>Продавці</button>
+    <button class="ni" data-v="feedback" onclick="go('feedback')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5z"/></svg>Фідбек</button>
+    <button class="ni" data-v="meetings" onclick="go('meetings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5h12v7H7l-3 2.5v-2.5H2z"/></svg>1:1 і ритм</button>
+    <div class="nav-group">Аналітика і плани</div>
+    <button class="ni" data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI і якість</button>
     <button class="ni" data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg>Плани продажу</button>
-    <button class="ni" data-v="focus" onclick="go('focus')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>Фокус дня<kbd>6</kbd></button>
-    <button class="ni" data-v="plan" onclick="go('plan')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M5.5 8l2 2 3.5-3.5"/></svg>План дій<kbd>4</kbd></button>
-    <button class="ni" data-v="rhythm" onclick="go('rhythm')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="11" rx="1.5"/><path d="M5 1v2M11 1v2M1.5 7h13"/></svg>Ритм тижня<kbd>5</kbd></button>
-    <button class="ni" data-v="feedback" onclick="go('feedback')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5z"/></svg>Зворотний зв'язок</button>
-    <button class="ni" data-v="meetings" onclick="go('meetings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5h12v7H7l-3 2.5v-2.5H2z"/></svg>Зустрічі 1:1<kbd>0</kbd></button>
+    <button class="ni" data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg>Динаміка</button>
     <span id="planBadge" style="display:none"></span>
   </nav>
   <div class="sb-foot">
@@ -1022,21 +1107,13 @@ td.pc-zero{color:var(--t3)}
   <div class="m-modal-box">
     <div class="sheet-h"><div class="sheet-t">Усі розділи</div><button class="x-btn" onclick="closeMore()" aria-label="Закрити">✕</button></div>
     <div class="more-grid">
-      <button data-v="overview" onclick="go('overview')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>Огляд</button>
-      <button data-v="sellers" onclick="go('sellers')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.76 2.24-5 5-5s5 2.24 5 5"/><circle cx="12" cy="5.5" r="1.8"/><path d="M15 12.5c0-1.66-1.12-2.8-2.6-3"/></svg>Продавці</button>
-      <button data-v="categories" onclick="go('categories')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Категорії</button>
-      <button data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI продавців</button>
-      <button data-v="structure" onclick="go('structure')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="3" rx="1"/><rect x="2" y="9" width="7" height="3" rx="1"/><rect x="10" y="9" width="4" height="3" rx="1"/></svg>Структура продажів</button>
-      <button data-v="matrix" onclick="go('matrix')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="13" height="13" rx="1.5"/><path d="M1.5 6h13M1.5 10.3h13M6 1.5v13M10.3 1.5v13"/></svg>Матриця</button>
-      <button data-v="quality" onclick="go('quality')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="1.5" width="8" height="13" rx="1.5"/><path d="M7 12h2"/></svg>Якість продажів</button>
-      <button data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg>Динаміка</button>
-      <button data-v="insights" onclick="go('insights')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.5a4.5 4.5 0 0 0-2.5 8.2V11.5h5V9.7A4.5 4.5 0 0 0 8 1.5z"/><path d="M6 14h4"/></svg>Інсайти</button>
-      <button data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg>Плани продажу</button>
-      <button data-v="focus" onclick="go('focus')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>Фокус дня</button>
-      <button data-v="plan" onclick="go('plan')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="12" rx="1.5"/><path d="M5.5 8l2 2 3.5-3.5"/></svg>План дій</button>
-      <button data-v="rhythm" onclick="go('rhythm')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="11" rx="1.5"/><path d="M5 1v2M11 1v2M1.5 7h13"/></svg>Ритм тижня</button>
-      <button data-v="feedback" onclick="go('feedback')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5z"/></svg>Зворотний зв'язок</button>
-      <button data-v="meetings" onclick="go('meetings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5h12v7H7l-3 2.5v-2.5H2z"/></svg>Зустрічі 1:1</button>
+      <button data-v="overview" onclick="go('overview')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg><span><b>Огляд</b><small>Пульт · Фокус дня · Інсайти</small></span></button>
+      <button data-v="sellers" onclick="go('sellers')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.76 2.24-5 5-5s5 2.24 5 5"/><circle cx="12" cy="5.5" r="1.8"/><path d="M15 12.5c0-1.66-1.12-2.8-2.6-3"/></svg><span><b>Продавці</b><small>Картки продавців</small></span></button>
+      <button data-v="feedback" onclick="go('feedback')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5z"/></svg><span><b>Фідбек</b><small>Особисто · Чат команди</small></span></button>
+      <button data-v="meetings" onclick="go('meetings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3.5h12v7H7l-3 2.5v-2.5H2z"/></svg><span><b>1:1 і ритм</b><small>Зустрічі · План дій · Ритм тижня</small></span></button>
+      <button data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg><span><b>KPI і якість</b><small>KPI · Якість · Структура · Категорії · Матриця</small></span></button>
+      <button data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg><span><b>Плани продажу</b><small>Виконання · Налаштування · Архів</small></span></button>
+      <button data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg><span><b>Динаміка</b><small>Зміни між звітами</small></span></button>
     </div>
     <div class="m-btn-row" style="margin-top:14px"><button class="m-btn m-btn-cancel" onclick="toggleTheme()" id="moreTheme">Темна тема</button></div>
   </div>
@@ -1769,7 +1846,7 @@ function renderKPI(){
   const el=document.getElementById('kpiRow');
   if(!el)return;
   const s=S.sellers.filter(x=>x.revenue>0);
-  if(!s.length||!['sellers','categories','matrix','insights'].includes(S.view)){el.innerHTML='';return;}
+  if(!s.length||!['categories','matrix','insights'].includes(S.view)){el.innerHTML='';return;}
   const totR=s.reduce((a,x)=>a+x.revenue,0),totU=s.reduce((a,x)=>a+x.units,0);
   const vsA=S.store&&S.store.bench?S.store.revVs:avg(s.map(x=>x.revVs));
   el.innerHTML=`<dl class="kpi-strip">
@@ -1911,16 +1988,18 @@ function renderEmptyState(){
 
 function renderSellers(){
   if(!S.sellers||!S.sellers.length) return renderEmptyState();
-  const sellers=S.sellers.filter(s=>s.revenue>0).sort((a,b)=>b.revenue-a.revenue);
+  const K=kpiNow(),rk=n=>{const r=K.rows.find(x=>x.name===n);return r&&r.rank?r.rank:99;},kr=n=>K.rows.find(x=>x.name===n);
+  const pr=planPrFor(planDefaultMonth());
+  const sellers=S.sellers.filter(s=>s.revenue>0).sort((a,b)=>rk(a.name)-rk(b.name)||b.revenue-a.revenue);
   const q=S.search.toLowerCase();
   const filtered=q?sellers.filter(s=>s.full.toLowerCase().includes(q)):sellers;
   const list=filtered.map(s=>`
     <div class="li${S.selSeller===s.name?' sel':''}" onclick="sellerClick('${s.name}')">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div class="li-name">${s.full}</div>
-        <span class="tier ${tc(s.tier)}" style="width:20px;height:20px;font-size:12px">${s.tier}</span>
+        ${kr(s.name)?`<span class="li-sc ${scoreCls(kr(s.name).score)}">${kpiScoreT(kr(s.name).score)}</span>`:''}
       </div>
-      <div class="li-sub">${fmt(s.revenue)} ₴ · ${s.units} шт</div>
+      <div class="li-sub">${(()=>{const x=pr&&pr.rows.find(r=>r.name===s.name);return x&&(x.dptPace||x.accPace)?[x.dptPace?`ДПТ ${planPct(x.dptPace.pct)}`:'',x.accPace?`АСС ${planPct(x.accPace.pct)}`:''].filter(Boolean).join(' · ')+' плану':`${fmt(s.revenue)} ₴ · ${s.units} шт`;})()}</div>
     </div>`).join('');
   const detail=S.selSeller?(()=>{
     const s=sellers.find(x=>x.name===S.selSeller);
@@ -2676,17 +2755,6 @@ async function shareSellerMessage(name){
     const w=document.getElementById('msg-modal');document.getElementById('msg-text').value=text;w.classList.remove('hidden');
   }
 }
-function sellerDetailHTML(s,sellers){
-  fillGoalStarts();
-  const my=G_GOALS.filter(g=>g.seller===s.name&&g.status==='active');
-  const Q=S.accData&&S.accData.kind==='acc2'&&S.accData.groups?S.accData:null;
-  const qa=Q&&Q.sellers.find(x=>x.name===s.name);
-  const qBlock=qa?`<section class="card"><div class="card-h"><span class="card-t">Якість допродажів · ${esc(Q.period)}</span><button class="pill" onclick="go('quality');S.qualityTab='attach';render()">Усі продавці</button></div>
-      <div style="padding:12px 14px">${accSummaryMatrix(Q,{only:s.name})}</div></section>`:'';
-  return sellerDetailCore(s,sellers)+sellerPlanHTML(s.name)+qBlock+`<section class="card"><div class="card-h"><span class="card-t">Цілі</span>
-      <div class="pills" style="margin:0"><button class="pill" onclick="openGoalModal({seller:'${s.name}'})">+ Ціль</button><button class="pill" onclick="shareSellerMessage('${s.name}')">Повідомлення продавцю</button></div></div>
-      <div style="padding:14px">${my.length?`<div class="goal-grid">${my.map(g=>goalCardHTML(g,false)).join('')}</div>`:'<div class="w-empty" style="border:0;padding:4px 2px">Цілей ще немає. Домовились на 1:1 — зафіксуй тут, і прогрес оновлюватиметься з кожним звітом.</div>'}</div></section>`;
-}
 
 
 // ═══ ПЛАНИ ПРОДАЖУ (UI) ═══
@@ -2945,7 +3013,7 @@ function renderPlanProgress(){
   const cats=Object.entries(pr.catsStore).sort((a,b)=>gOf(a[0])-gOf(b[0])||b[1].uah-a[1].uah);
   const chips=cats.map(([cat,c])=>{const cp=catPace(c,pr);return`<span class="pl-sc">${esc(cat)} <b class="num">${c.factQty!=null?c.factQty+' / ':''}${c.qty}</b> шт${planIco(cp)}</span>`;}).join('');
   const store=`<section class="card pl-store2">
-    <div class="pl-sbs">${biz('ДПТ','техніка + краса',+p.dpt,pr.storeDptFact,pr.dptPace,pr.dD)}${biz('АСС+Home','аксесуари, посуд, хімія',+p.acc,pr.storeAccFact,pr.accPace,pr.dA)}</div>
+    ${planRingsHTML({dpt:+p.dpt||0,acc:+p.acc||0,dptFact:pr.storeDptFact,accFact:pr.storeAccFact,dptPace:pr.dptPace,accPace:pr.accPace},132)}
     ${chips?`<div class="pl-scs">${chips}</div>`:''}
     <div class="pl-src">${pr.dD?`Факт: продажі ${esc(S.period)}`:'Звіту продажів за цей місяць ще немає'}${pr.dA&&!pr.accMain?` · АСС+Home зі звіту АСС`:''}</div></section>`;
   const sort=S.planSort||'plan';
@@ -3569,6 +3637,181 @@ function drawKpi(){
 }
 function kpiImgOpen(){const u=drawKpi();if(u)imgPreview('KPI продавців',u,'kpi.png','');}
 
+// ═══ НАВІГАЦІЯ: 7 розділів, старі екрани — вкладками ═══
+const fmtM=n=>n==null?'—':Math.abs(n)>=1e6?(Math.round(n/1e4)/100).toString().replace('.',',')+' млн':fmtK(n);
+const HUBS=[
+  {id:'overview',label:'Огляд',tabs:[['overview','Пульт'],['focus','Фокус дня'],['insights','Інсайти']]},
+  {id:'sellers',label:'Продавці',tabs:[['sellers','Продавці']]},
+  {id:'kpi',label:'KPI і якість',tabs:[['kpi','KPI'],['quality','Якість допродажів'],['structure','Структура'],['categories','Категорії'],['matrix','Матриця']]},
+  {id:'trends',label:'Динаміка',tabs:[['trends','Динаміка']]},
+  {id:'targets',label:'Плани продажу',tabs:[['targets','Плани']]},
+  {id:'feedback',label:'Фідбек',tabs:[['feedback','Фідбек']]},
+  {id:'meetings',label:'1:1 і ритм',tabs:[['meetings','Зустрічі 1:1'],['plan','План дій'],['rhythm','Ритм тижня']]},
+];
+const HUB_OF={};HUBS.forEach(h=>h.tabs.forEach(([v])=>HUB_OF[v]=h.id));
+function hubTabs(){
+  const h=HUBS.find(x=>x.id===HUB_OF[S.view]);
+  if(!h||h.tabs.length<2)return'';
+  return`<div class="hub-tabs" role="tablist">${h.tabs.map(([v,l])=>`<button role="tab" aria-selected="${S.view===v}" class="hub-tab${S.view===v?' on':''}" onclick="go('${v}')">${l}</button>`).join('')}</div>`;
+}
+function syncNav(){
+  const hub=HUB_OF[S.view]||S.view;
+  document.querySelectorAll('[data-v]').forEach(el=>el.classList.toggle('active',(HUB_OF[el.dataset.v]||el.dataset.v)===hub));
+  const mb=document.getElementById('bnavMore');if(mb)mb.classList.toggle('active',!PRIMARY_MOB.includes(hub));
+}
+function openSeller(n){go('sellers');if(isMobile())sellerClick(n);else{S.selSeller=n;render();}}
+
+// ═══ СПІЛЬНІ ВІЗУАЛЬНІ БЛОКИ ═══
+const paceVar=p=>!p?'var(--bd3)':p.pace>=1?'var(--st-ok)':p.pace>=.9?'var(--st-mid)':'var(--st-bad)';
+const scoreVar=s=>s==null?'var(--bd3)':s>=3.5?'var(--st-ok)':s>=2.8?'var(--st-mid)':'var(--st-bad)';
+const scoreCls=s=>s==null?'pc-avg':s>=3.8?'pc-hi':s>=3.3?'pc-ok':s>=2.8?'pc-avg':s>=2.3?'pc-lo':'pc-vlo';
+function ringSVG(p,exp,col,size,sw,inner){
+  const c0=size/2,r=(size-sw)/2-5,C=2*Math.PI*r,v=Math.max(0,Math.min(1,p||0));
+  let tick='';
+  if(exp!=null){const a=-Math.PI/2+2*Math.PI*Math.min(1,exp),i=r-sw/2-4,o=r+sw/2+4;
+    tick=`<line x1="${(c0+Math.cos(a)*i).toFixed(1)}" y1="${(c0+Math.sin(a)*i).toFixed(1)}" x2="${(c0+Math.cos(a)*o).toFixed(1)}" y2="${(c0+Math.sin(a)*o).toFixed(1)}" stroke="var(--t1)" stroke-width="3" stroke-linecap="round"/>`;}
+  return`<div class="ring" style="width:${size}px;height:${size}px"><svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true">
+    <circle cx="${c0}" cy="${c0}" r="${r}" fill="none" stroke="var(--bg4)" stroke-width="${sw}"/>
+    ${v>.004?`<circle cx="${c0}" cy="${c0}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(C*v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${c0} ${c0})"/>`:''}${tick}</svg>
+    <div class="ring-in">${inner}</div></div>`;
+}
+// Два кільця плану: ДПТ і АСС+Home
+function planRingsHTML(x,size){
+  size=size||128;
+  const one=(lbl,sub,plan,fact,p)=>plan?`<div class="pr-one">${ringSVG(p&&p.pct,p?p.expected/plan:null,paceVar(p),size,Math.round(size/9),
+      `<b>${p?planPct(p.pct):'—'}</b><small>${p?`треба ${planPct(p.expected/plan)}`:'план'}</small>`)}
+    <div class="pr-t"><b>${lbl}</b>${sub?`<small>${sub}</small>`:''}<span class="num">${fact!=null?`<strong>${fmtM(fact)}</strong> / `:''}${fmtM(plan)} ₴</span>
+      ${p?`<span class="pr-s">${p.need>0&&p.left>0?`по ${fmtK(p.perDay)} ₴/день`:'план виконано ✓'} · прогноз ${planPct(p.forecast/plan)}</span>`:'<span class="pr-s">звіту за цей місяць ще немає</span>'}</div></div>`:'';
+  return`<div class="pr-rings">${one('ДПТ','техніка + краса',x.dpt,x.dptFact,x.dptPace)}${one('АСС+Home','аксесуари, посуд, хімія',x.acc,x.accFact,x.accPace)}</div>`;
+}
+// Плитки KPI: значення, порівняння, колір
+function kpiTilesHTML(items){
+  return`<div class="kp-tiles">${items.map(t=>`<div class="kp-tile ${t.cls}" title="${esc(t.title||'')}"><span>${t.ico?`<i>${t.ico}</i>`:''}${esc(t.label)}</span><b>${t.val}</b><small>${t.sub}</small></div>`).join('')}</div>`;
+}
+function sellerKpiTiles(K,kr){
+  if(!kr)return'';
+  return kpiTilesHTML(K.defs.filter(d=>kr.v[d.k]!=null&&d.kind!=='pace').map(d=>({ico:KPI_ICO[d.k],label:d.short,title:d.label,cls:KPI_TD[kr.t[d.k]]||'pc-avg',val:kpiVal(d,kr.v[d.k]),
+    sub:d.kind==='pace'?`${Math.round((kr.v[d.k+'_pct']||0)*100)}% плану · до графіка`:`магазин ${kpiVal(d,K.store[d.k])}`})));
+}
+function storeKpiTiles(K){
+  const t=K.defs.filter(d=>d.kind==='pct'&&K.store[d.k]!=null).map(d=>{const v=K.store[d.k],ref=K.avg[d.k];
+    return{ico:KPI_ICO[d.k],label:d.short,title:d.label,cls:ref?KPI_TD[kpiTone(v/ref)]:'pc-avg',val:kpiVal(d,v),sub:ref!=null?`сер. маг. А ${kpiVal(d,ref)}`:''};});
+  return t.length?kpiTilesHTML(t):'';
+}
+function actionBoxHTML(a){
+  if(!a)return'';
+  return`<div class="act-box${a.good?' good':''}"><div class="act-ico" aria-hidden="true">${a.ico}</div><div><div class="act-k">${a.good?'Так тримати':'Головне на тиждень'}</div><div class="act-t">${esc(a.text)}</div><div class="act-s">${esc(a.sub)}</div></div></div>`;
+}
+const avatarHTML=(n,sz)=>`<span class="av" style="background:${sellerColor(n)};${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px`:''}">${mSellerInitials(n)}</span>`;
+
+// ═══ ТИЖДЕНЬ А/Б ДЛЯ ГРАФІКА 1:1 ═══
+function isoWeek(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil(((d-y)/864e5+1)/7);}
+const mWeekNow=()=>((isoWeek(new Date())+(((M_SCHED&&M_SCHED.shift)||0)))%2)?'B':'A';
+function mWeekSwap(){const sc=JSON.parse(JSON.stringify(mSched()));sc.shift=((((M_SCHED&&M_SCHED.shift)||0))+1)%2;M_SCHED={...sc,updatedAt:Date.now()};saveState();render();}
+const DAY_UK=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
+
+// ═══ ПУЛЬТ (новий Огляд) ═══
+function pulseToday(pr,K){
+  const items=[];
+  // свіжість звіту
+  const r=periodRange(S.period);
+  if(r){const days=Math.floor((Date.now()-new Date(r.to))/864e5);
+    if(days>=3)items.push({ico:'⏰',tone:'warn',html:`Останній звіт продажів закінчується <b>${new Date(r.to).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}</b> — ${days} дн. тому. Завантаж свіжий, щоб цифри були точні.`,btn:`<label class="pill on">Завантажити<input type="file" accept=".xlsx,.xls" multiple hidden onchange="handleAnyFiles(this.files);this.value=''"></label>`});}
+  // план на місяць
+  const m=planDefaultMonth(),p=P_PLANS[m];
+  if(!p||!(+p.dpt||+p.acc))items.push({ico:'📅',tone:'warn',html:`План на <b>${monthLabel(m)}</b> ще не введено — без нього немає кілець плану і темпу продавців.`,btn:`<button class="pill on" onclick="S.planMonth='${m}';S.planTab='setup';go('targets')">Ввести план</button>`});
+  // 1:1 сьогодні
+  const wk=mWeekNow(),day=DAY_UK[new Date().getDay()],who=((mSched()[wk]||{})[day]||[]);
+  if(who.length)items.push({ico:'🗓',html:`Сьогодні 1:1 (тиждень ${wk==='A'?'А':'Б'} · <a href="#" onclick="mWeekSwap();return false">не той тиждень?</a>): ${who.map(n=>`<b>${esc(n)}</b>`).join(', ')}`,
+    btn:who.map(n=>`<button class="pill" onclick="go('meetings');mOpenModal('${n}')">Повістка: ${esc(n.split(' ')[0])}</button>`).join('')});
+  // фідбек
+  const sentAt=n=>FB_SENT[n]&&(!S.fileAt||new Date(FB_SENT[n])>=new Date(S.fileAt));
+  const names=K.rows.length?K.rows.map(x=>x.name):(S.sellers||[]).filter(s=>s.revenue>0).map(s=>s.name);
+  const todo=names.filter(n=>!sentAt(n));
+  if(todo.length)items.push({ico:'📨',html:`Фідбек після останнього звіту ще не отримали <b>${todo.length} з ${names.length}</b> продавців.`,btn:`<button class="pill on" onclick="S.fbFilter='todo';go('feedback')">Відкрити фідбек</button>`});
+  // хто відстає від графіка
+  if(pr){const lag=pr.rows.filter(x=>[x.dptPace,x.accPace].some(q=>q&&q.pace<.85)).sort((a,b)=>Math.min(...[a.dptPace,a.accPace].filter(Boolean).map(q=>q.pace))-Math.min(...[b.dptPace,b.accPace].filter(Boolean).map(q=>q.pace)));
+    if(lag.length)items.push({ico:'🐢',tone:'bad',html:`Відстають від графіка плану: ${lag.slice(0,4).map(x=>`<a href="#" onclick="openSeller('${x.name}');return false"><b>${esc(x.name)}</b></a>`).join(', ')}${lag.length>4?` і ще ${lag.length-4}`:''}`,btn:`<button class="pill" onclick="S.planTab='progress';S.planView='table';go('targets')">Таблиця плану</button>`});}
+  // де команда втрачає найбільше грошей
+  if(K.rows.length){
+    const sum={};K.rows.forEach(rw=>K.defs.forEach(d=>{const c=rw.cells[d.k];if(d.kind==='pct'&&c&&c.uah>0&&(rw.t[d.k]==='lo'||rw.t[d.k]==='vlo')){const o=sum[d.k]=sum[d.k]||{d,uah:0,n:0};o.uah+=c.uah;o.n++;}}));
+    const top=Object.values(sum).sort((a,b)=>b.uah-a.uah)[0];
+    if(top&&top.uah>=1000)items.push({ico:KPI_ICO[top.d.k]||'💸',tone:'bad',html:`Найбільший резерв команди — <b>${esc(top.d.label.toLowerCase())}</b>: ${top.n} продавців нижче магазину, разом ≈ <b>${fmt(Math.round(top.uah))} ₴</b> недодано в чек.`,btn:`<button class="pill" onclick="go('kpi')">KPI</button>`});
+  }
+  if(!items.length)items.push({ico:'✅',html:'На сьогодні все під контролем: план у темпі, фідбек надіслано.',btn:''});
+  return`<section class="card"><div class="card-h"><span class="card-t">Сьогодні</span><span class="panel-note">${new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})}</span></div>
+    <div class="td-list">${items.map(i=>`<div class="td-it${i.tone?' '+i.tone:''}"><div class="td-ico" aria-hidden="true">${i.ico}</div><div class="td-tx">${i.html}</div>${i.btn?`<div class="td-btn">${i.btn}</div>`:''}</div>`).join('')}</div></section>`;
+}
+function pulseTeam(pr,K){
+  const rows=K.rows.length?K.rows:(S.sellers||[]).filter(s=>s.revenue>0).sort((a,b)=>b.revenue-a.revenue).map((s,i)=>({name:s.name,full:s.full,rank:i+1,score:null,t:{},cells:{},v:{}}));
+  const body=rows.map(r=>{
+    const x=pr&&pr.rows.find(z=>z.name===r.name),w=K.rows.length?kpiWeak(K,r.name,1)[0]:null,st=!w&&K.rows.length?kpiStrong(K,r.name,1)[0]:null;
+    const pc=(lbl,p)=>p?`<span class="tm-pl" title="${lbl}: ${planPct(p.pct)} плану, ${Math.round(p.pace*100)}% від графіка"><i style="background:${paceVar(p)}"></i>${lbl} ${planPct(p.pct)}</span>`:'';
+    const chip=w?`<span class="chip-dn">${esc(w.d.short)} ${kpiVal(w.d,w.v)}${w.c.uah?` · −${fmtK(w.c.uah)} ₴`:''}</span>`:st?`<span class="chip-up">${esc(st.d.short)} ${kpiVal(st.d,st.v)}</span>`:'';
+    return`<button class="tm-row" onclick="openSeller('${r.name}')"><span class="tm-rk">${r.rank||'—'}</span>${avatarHTML(r.name,34)}
+      <span class="tm-nm"><b>${esc(_sh(r.full))}</b><span class="tm-sub">${x?pc('ДПТ',x.dptPace)+pc('АСС',x.accPace):''}</span></span>
+      <span class="tm-chip">${chip}</span>${r.score!=null?`<span class="tm-sc ${scoreCls(r.score)}">${kpiScoreT(r.score)}</span>`:''}</button>`;}).join('');
+  return`<section class="card"><div class="card-h"><span class="card-t">Команда${K.rows.length?' за балом KPI':''}</span><button class="pill" onclick="go('kpi')">Усі KPI</button></div>
+    <div class="tm-list">${body}</div>
+    <p class="q-meta" style="margin:8px 18px 14px">${K.rows.length?'Бал — середнє по KPI проти магазину (5 — набагато вище, 1 — сильно нижче). Справа — де продавець втрачає найбільше або в чому найсильніший.':'Завантаж звіти АСС — з’явиться бал KPI.'}</p></section>`;
+}
+function renderPulse(){
+  if(!S.sellers||!S.sellers.length)return renderEmptyState();
+  const pr=planPrFor(planDefaultMonth()),K=kpiNow(),p=pr&&pr.plan;
+  const dptTot=_tot(storeDptOf(planMain())),accV=pr&&pr.storeAccFact!=null?pr.storeAccFact:(S.accTop?((accSelect(S.accTop).store||{}).acc_fact||null):null);
+  const units=S.sellers.reduce((a,s)=>a+(s.units||0),0),rev=S.sellers.reduce((a,s)=>a+(s.revenue||0),0);
+  const strip=`<dl class="pu-strip"><div><dt>ДПТ</dt><dd>${fmtM(dptTot)} ₴</dd></div>${accV!=null?`<div><dt>АСС+Home</dt><dd>${fmtM(accV)} ₴</dd></div>`:''}<div><dt>Продано</dt><dd>${fmt(units)} шт</dd></div><div><dt>Середній чек</dt><dd>${fmt(units?rev/units:0)} ₴</dd></div></dl>`;
+  const plan=p&&(+p.dpt||+p.acc)?`<section class="card pu-plan"><div class="card-h"><span class="card-t">План на ${monthLabel(p.month)}</span><button class="pill" onclick="S.planTab='progress';go('targets')">Деталі</button></div>
+      <div class="pu-pad">${planRingsHTML({dpt:+p.dpt||0,acc:+p.acc||0,dptFact:pr.storeDptFact,accFact:pr.storeAccFact,dptPace:pr.dptPace,accPace:pr.accPace},140)}</div></section>`
+    :`<section class="card pu-plan"><div class="card-h"><span class="card-t">План місяця</span></div><div class="pu-empty">Введи план магазину — тут з’являться кільця виконання і темп.<button class="btn-tag" onclick="S.planTab='setup';go('targets')">Ввести план</button></div></section>`;
+  const kpiT=K.rows.length?`<section class="card"><div class="card-h"><span class="card-t">Мої KPI проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div>${storeKpiTiles(K)}</section>`:'';
+  return strip+plan+`<div class="pu-grid"><div class="pu-col">${pulseToday(pr,K)}${kpiT}</div><div class="pu-col">${pulseTeam(pr,K)}</div></div>`;
+}
+
+// ═══ КАРТКА ПРОДАВЦЯ ═══
+function sellerCatsHTML(s){
+  const pr=planPrFor(planDefaultMonth()),x=pr&&pr.rows.find(r=>r.name===s.name);
+  const mine=(s.cats||[]).filter(c=>BIZ_GROUP[c.biz]&&bizMatch(c.biz));
+  const sTot=(s.cats||[]).filter(c=>BIZ_GROUP[c.biz]).reduce((a,c)=>a+c.rev,0);
+  const stCats=(S.storeCats||[]).filter(c=>BIZ_GROUP[c.biz]),stTot=stCats.reduce((a,c)=>a+c.rev,0);
+  const sold=mine.filter(c=>c.units>0||c.rev>0).sort((a,b)=>b.rev-a.rev);
+  const zero=mine.filter(c=>!(c.units>0||c.rev>0));
+  const k=pr&&pr.dD?pr.dD/pr.N:null;
+  const rows=sold.map(c=>{
+    const sc=stCats.find(z=>z.cat===c.cat),d=sTot&&stTot&&sc?(c.rev/sTot-sc.rev/stTot)*100:null;
+    const pc=x&&x.cats[c.cat],plan=pc&&pc.qty?`<span class="cs-pl ${k?planCls(pc.factQty,pc.qty,k):''}">${pc.factQty??c.units} / ${pc.qty}</span>`:'<span class="pc-zero">—</span>';
+    return`<tr><td>${esc(c.cat)}<small class="cs-b">${isAccBiz(c.biz)?'АСС':'ДПТ'}</small></td><td class="r num">${c.units||0}</td><td class="r num">${fmt(c.rev)}</td><td class="r">${plan}</td>
+      <td class="r">${d==null||Math.abs(d)<1?'<span class="pc-zero">≈</span>':`<span class="${d>0?'chip-up':'chip-dn'}">${d>0?'+':'−'}${Math.round(Math.abs(d))} п.п.</span>`}</td></tr>`;}).join('');
+  const pills=BIZ_PILLS.map(([b,l])=>`<button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter='${b}';render();if(isMobile()&&S.selSeller)sellerClick(S.selSeller)">${l}</button>`).join('');
+  return`<section class="card"><div class="card-h"><span class="card-t">Категорії</span><div class="pills" style="margin:0">${pills}</div></div>
+    ${sold.length?`<div style="overflow-x:auto"><table class="rank-table cs-table"><thead><tr><th>Категорія</th><th class="r">шт</th><th class="r">Виторг, ₴</th><th class="r">План, шт</th><th class="r" title="Частка категорії у виторгу продавця мінус частка в магазині">Частка vs маг.</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty" style="padding:18px">Немає продажів у вибраних категоріях</div>'}
+    ${zero.length?`<p class="q-meta cs-zero">Без продажів: ${zero.map(c=>esc(c.cat)).join(', ')}</p>`:''}</section>`;
+}
+function sellerDetailHTML(s,sellers){
+  fillGoalStarts();
+  const acc=accNow(),pr=planPrFor(planDefaultMonth()),K=kpiNow(),kr=K.rows.find(r=>r.name===s.name),x=pr&&pr.rows.find(r=>r.name===s.name);
+  const D=sellerFbData(s.name,curMain(),acc,G_GOALS,pr,FB_SNAP[s.name]);
+  const stTot=(S.sellers||[]).reduce((a,z)=>a+(z.revenue||0),0);
+  const hero=`<section class="card sp-hero"><div class="sp-h">
+      <div class="sp-who">${avatarHTML(s.name,52)}<div><div class="pname">${esc(s.full)}</div>
+        <div class="sp-stats"><span><b>${fmt(s.revenue)} ₴</b> виторг</span><span><b>${s.units}</b> шт</span><span><b>${fmt(s.asp)} ₴</b> чек</span>${stTot?`<span><b>${Math.round(s.revenue/stTot*100)}%</b> виторгу магазину</span>`:''}</div></div></div>
+      ${kr&&kr.score!=null?`<div class="sp-score">${ringSVG(kr.score/5,null,scoreVar(kr.score),104,11,`<b>${kpiScoreT(kr.score)}</b><small>бал KPI</small>`)}${kr.rank?`<span class="sp-rank ${scoreCls(kr.score)}">${kr.rank} місце з ${K.ranked}</span>`:''}</div>`:''}
+    </div>
+    ${D&&D.action?actionBoxHTML(D.action):''}
+    ${x&&(x.dpt||x.acc)?`<div class="sp-sec">${planRingsHTML(x,112)}</div>`:''}
+    ${kr?`<div class="sp-sec"><div class="sp-lbl">KPI проти магазину</div>${sellerKpiTiles(K,kr)}</div>`:''}
+    <div class="sp-act"><button class="btn-tag" onclick="fbCardOpen('${s.name}')">🖼 Картка для продавця</button><button class="pill" onclick="S.fbFilter='all';go('feedback')">Текст фідбеку</button><button class="pill" onclick="go('meetings');mOpenModal('${s.name}')">Повістка 1:1</button><button class="pill" onclick="openGoalModal({seller:'${s.name}'})">+ Ціль</button></div>
+  </section>`;
+  const Q=S.accData&&S.accData.kind==='acc2'&&S.accData.groups?S.accData:null;
+  const qa=Q&&Q.sellers.find(z=>z.name===s.name);
+  const qBlock=qa?`<section class="card"><div class="card-h"><span class="card-t">Якість допродажів · ${esc(Q.period)}</span><button class="pill" onclick="S.qualityTab='attach';go('quality')">Усі продавці</button></div>
+      <div style="padding:12px 14px;overflow-x:auto">${accSummaryMatrix(Q,{only:s.name})}</div></section>`:'';
+  const my=G_GOALS.filter(g=>g.seller===s.name&&g.status==='active');
+  const goals=`<section class="card"><div class="card-h"><span class="card-t">Цілі</span><button class="pill" onclick="openGoalModal({seller:'${s.name}'})">+ Ціль</button></div>
+      <div style="padding:14px">${my.length?`<div class="goal-grid">${my.map(g=>goalCardHTML(g,false)).join('')}</div>`:'<div class="w-empty" style="border:0;padding:4px 2px">Цілей ще немає. Домовились на 1:1 — зафіксуй тут, і прогрес оновлюватиметься з кожним звітом.</div>'}</div></section>`;
+  return hero+sellerCatsHTML(s)+qBlock+goals;
+}
+
 // ═══ ЗВОРОТНИЙ ЗВ'ЯЗОК ПРОДАВЦЯМ ═══
 function renderFeedback(){
   const names=allSellerNames();
@@ -3583,12 +3826,13 @@ function renderFeedbackPeople(names){
   const src=[S.period?`продажі ${S.period}`:'',S.accData&&S.accData.groups?`якість АСС ${S.accData.period}`:'',S.accTop?`верхній рівень АСС ${S.accTop.period}`:''].filter(Boolean).join('; ');
   const sentAt=n=>FB_SENT[n]&&(!S.fileAt||new Date(FB_SENT[n])>=new Date(Math.max(new Date(S.fileAt||0),new Date((S.accData&&S.accData.at)||0))))?FB_SENT[n]:null;
   const filter=S.fbFilter||'todo';
-  const list=names.map(([n,f])=>({n,f,text:sellerFeedback(n,curMain(),acc,G_GOALS,planPrFor(planDefaultMonth()),FB_SNAP[n]),sent:sentAt(n)})).filter(x=>x.text);
+  const list=names.map(([n,f])=>({n,f,text:sellerFeedback(n,curMain(),acc,G_GOALS,planPrFor(planDefaultMonth()),FB_SNAP[n],!!S.fbFull),sent:sentAt(n)})).filter(x=>x.text);
   const todo=list.filter(x=>!x.sent).length;
   const shown=filter==='todo'?list.filter(x=>!x.sent):list;
   const fmtD=d=>new Date(d).toLocaleDateString('uk-UA',{day:'numeric',month:'short'});
   return`<p class="q-meta">Тексти зібрані автоматично з останніх звітів (${esc(src||'—')}). Можна відредагувати прямо тут, скопіювати й надіслати продавцю в Telegram. Після нового звіту відмітки «Надіслано» скидаються.</p>
-    <div class="pills"><button class="pill${filter==='todo'?' on':''}" onclick="S.fbFilter='todo';render()">Ще не надіслано (${todo})</button><button class="pill${filter==='all'?' on':''}" onclick="S.fbFilter='all';render()">Усі (${list.length})</button></div>
+    <div class="fb-bar"><div class="pills" style="margin:0"><button class="pill${filter==='todo'?' on':''}" onclick="S.fbFilter='todo';render()">Ще не надіслано (${todo})</button><button class="pill${filter==='all'?' on':''}" onclick="S.fbFilter='all';render()">Усі (${list.length})</button></div>
+    <div class="seg"><button class="${S.fbFull?'':'on'}" onclick="S.fbFull=false;render()">Коротко</button><button class="${S.fbFull?'on':''}" onclick="S.fbFull=true;render()">Детально</button></div></div>
     ${shown.length?`<div class="fb-grid">${shown.map(x=>`<section class="fb${x.sent?' sent':''}" data-n="${esc(x.n)}">
       <div class="fb-h"><b>${esc(x.f)}</b><button class="fb-st" onclick="fbToggle('${x.n}')" title="Змінити позначку">${x.sent?`✓ Надіслано ${fmtD(x.sent)}`:'Не надіслано'}</button></div>
       <textarea class="fb-text" rows="${Math.min(22,x.text.split('\n').length+1)}">${esc(x.text)}</textarea>
@@ -3876,8 +4120,9 @@ function sellerFbData(name,main,acc,goals,pr,snap){
   const ex=fbExtras(name,main,acc,pr,snap);
   return{name,full,first,good:good.slice(0,3),fix,goal,my,pl,ex,kpi,K,action:fbAction(K,name,pr)};
 }
-function sellerFeedback(name,main,acc,goals,pr,snap){
+function sellerFeedback(name,main,acc,goals,pr,snap,full){
   const D=sellerFbData(name,main,acc,goals,pr,snap);if(!D)return'';
+  if(!full)return sellerFeedbackShort(D,main,acc,pr);
   const{first,good,fix,goal,my,pl,ex,kpi,action}=D;
   // текст
   const L=[`${first}, привіт! Коротко про твої результати${main&&main.period?` за ${main.period}`:''}.`];
@@ -3898,6 +4143,28 @@ function sellerFeedback(name,main,acc,goals,pr,snap){
   return L.join('\n');
 }
 const sellerMessage=sellerFeedback;
+// Короткий текст: одна дія, тільки червоні KPI, похвала, план одним рядком
+function sellerFeedbackShort(D,main,acc,pr){
+  const{first,ex,kpi,action,my,K}=D,r=kpi&&kpi.row;
+  const L=[`${first}, привіт! Твої результати${main&&main.period?` за ${shortP(main.period)}`:''} 👇`];
+  if(action){L.push('');L.push(`🎯 Головне на тиждень: ${action.text}`);L.push(`→ ${action.sub}`);}
+  if(r){
+    L.push('');L.push(`📊 KPI: бал ${kpiScoreT(r.score)}${r.rank?` · ${r.rank} місце з ${K.ranked}`:''}`);
+    const red=K.defs.filter(d=>d.kind==='pct'&&(r.t[d.k]==='lo'||r.t[d.k]==='vlo')).sort((a,b)=>((r.cells[b.k]||{}).uah||0)-((r.cells[a.k]||{}).uah||0));
+    red.slice(0,3).forEach(d=>L.push(`🔴 ${d.short}: ${kpiVal(d,r.v[d.k])} (магазин ${kpiVal(d,K.store[d.k])})`));
+    if(red.length>3)L.push(`…і ще ${red.length-3} нижче магазину`);
+    if(!red.length)L.push('✅ Усі KPI на рівні магазину або вище');
+  }
+  const st=kpiStrong(K,D.name,2).filter(w=>w.d.kind==='pct');
+  if(st.length)L.push(`👍 Молодець: ${st.map(w=>`${w.d.short} ${kpiVal(w.d,w.v)} (магазин ${kpiVal(w.d,w.ref)})`).join(', ')}`);
+  const x=pr&&pr.rows.find(z=>z.name===D.name);
+  if(x&&(x.dptPace||x.accPace)){const one=(l,p,plan)=>p?`${l} ${planPct(p.pct)} (треба ${planPct(p.expected/plan)}) ${planMark(p)}`:'';
+    L.push('');L.push('📅 План: '+[one('ДПТ',x.dptPace,x.dpt),one('АСС+Home',x.accPace,x.acc)].filter(Boolean).join(' · '));}
+  if(ex&&ex.delta&&ex.delta.length)L.push(`📈 З минулого разу: ${ex.delta.slice(0,2).map(d=>`${d.label} ${d.fromT} → ${d.toT} ${d.mark}`).join('; ')}`);
+  if(my&&my.length){const g=my[0],gl=goalLine(g,main,acc);L.push(`📌 Ціль: ${gl.metric.label.toLowerCase()} ${goalFmt(g.metric,g.target)}${g.deadline?` до ${g.deadline.split('-').reverse().slice(0,2).join('.')}`:''}`);}
+  L.push('');L.push('Питання — підходь, розберемо 🤝');
+  return L.join('\n');
+}
 
 // ═══ ФІДБЕК+: гривні, «було → стало», місце в команді ═══
 // Ціна аксесуара: із звіту продажів (якщо є «Аксесуари»), інакше — орієнтовна
@@ -4636,7 +4903,7 @@ function renderMeetings(){
   if(S.meetingsTab==='schedule'){
     let schedHtml='';
     ['A','B'].forEach(week=>{
-      schedHtml+=`<div class="week-group"><div class="week-lbl">🔄 Тиждень ${week}</div>`;
+      schedHtml+=`<div class="week-group"><div class="week-lbl">🔄 Тиждень ${week==='A'?'А':'Б'}${week===mWeekNow()?' <span class="wk-now">зараз</span> <a href="#" onclick="mWeekSwap();return false" style="font-weight:500">змінити</a>':''}</div>`;
       Object.entries(mSched()[week]).forEach(([day,sellers])=>{
         const isOff=M_OFF_DAYS.includes(day);
         if(isOff){
@@ -4700,8 +4967,6 @@ function closeMore(){document.getElementById('more-sheet').classList.add('hidden
 
 function go(v){
   S.view=v;S.selSeller=null;S.selCat=null;
-  document.querySelectorAll('[data-v]').forEach(el=>el.classList.toggle('active',el.dataset.v===v));
-  const mb=document.getElementById('bnavMore');if(mb)mb.classList.toggle('active',!PRIMARY_MOB.includes(v));
   closeMore();closeMobOverlay();
   render();
   window.scrollTo({top:0});
@@ -4799,7 +5064,7 @@ function clearFileData(){
 
 function render(){
   renderKPI();
-  const titles={overview:'Огляд магазину',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях'};
+  const titles={overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях'};
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
@@ -4808,7 +5073,9 @@ function render(){
   const dot=document.getElementById('dataStatusDot');if(dot)dot.style.background=n?'var(--green)':'var(--t3)';
   const el=document.getElementById('content');
   if(!el)return;
-  if(S.view==='overview')el.innerHTML=renderOverview();
+  syncNav();
+  const tabsH=hubTabs();
+  if(S.view==='overview')el.innerHTML=renderPulse();
   else if(S.view==='sellers')el.innerHTML=renderSellers();
   else if(S.view==='categories')el.innerHTML=renderCategories();
   else if(S.view==='structure')el.innerHTML=renderStructure();
@@ -4823,6 +5090,7 @@ function render(){
   else if(S.view==='trends')el.innerHTML=renderTrends();
   else if(S.view==='feedback')el.innerHTML=renderFeedback();
   else if(S.view==='targets')el.innerHTML=renderTargets();
+  if(tabsH)el.insertAdjacentHTML('afterbegin',tabsH);
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -4846,7 +5114,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMore();closeBa
 });
 
 document.addEventListener('keydown',e=>{
-  const map={'1':'overview','2':'sellers','3':'categories','4':'plan','5':'rhythm','6':'focus','7':'matrix','8':'insights','9':'quality','0':'meetings'};
+  const map={'1':'overview','2':'sellers','3':'feedback','4':'meetings','5':'kpi','6':'targets','7':'trends'};
   if(map[e.key]&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement.tagName!=='INPUT')go(map[e.key]);
 });
 
