@@ -1019,6 +1019,40 @@ td.pc-zero{color:var(--t3)}
 @media(min-width:769px){.mob-icon{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.topbar,.drop-veil{display:none!important}.tag-main{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ═══ Місяці / архів ═══ */
+button.tb-period{border:1px solid transparent;background:transparent;font-family:inherit;cursor:pointer;padding:6px 10px;margin-left:-10px;border-radius:999px;transition:background .12s,border-color .12s}
+button.tb-period:hover{background:var(--bg2);border-color:var(--bd)}
+.mo-chev{font-size:10px;color:var(--t3);margin-left:2px;display:none}
+.has-months .mo-chev{display:inline}
+.mob-logo{cursor:pointer;min-width:0}
+.mob-logo-s{display:flex;align-items:center;gap:4px}
+.mob-logo-s #mobPeriod{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.arch-mode button.tb-period{background:var(--amber-bg);border-color:var(--amber-bd);color:var(--amber);font-weight:700}
+body.arch-mode button.tb-period .dot{background:var(--amber)!important}
+body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
+.arch-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:var(--r3);background:var(--amber-bg);border:1px solid var(--amber-bd)}
+.arch-banner .ab-l{display:flex;align-items:center;gap:12px;min-width:0}
+.arch-banner .ab-ico{font-size:22px;line-height:1}
+.arch-banner b{display:block;font-size:15px;color:var(--t1)}
+.arch-banner small{display:block;font-size:12.5px;color:var(--t2);margin-top:2px}
+.arch-banner .ab-act{display:flex;gap:8px;align-items:center}
+.ab-sum{white-space:pre-wrap;font-size:14px;line-height:1.6;padding:14px 18px 18px;color:var(--t1)}
+.mo-note{font-size:13px;color:var(--t3);margin:6px 0 12px}
+.mo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 14px;margin-bottom:8px;border-radius:var(--r2);border:1px solid var(--bd2);background:var(--bg2);color:var(--t1);font-family:inherit;text-align:left;cursor:pointer}
+.mo-row:hover{border-color:var(--t3)}
+.mo-row.on{background:var(--tag);border-color:var(--tag-deep);color:var(--tag-ink)}
+.mo-row.on small{color:inherit;opacity:.75}
+.mo-l{display:flex;flex-direction:column;min-width:0}
+.mo-l b{font-size:15px;font-weight:600}
+.mo-l small{font-size:12px;color:var(--t3);margin-top:2px}
+.mo-r{flex-shrink:0;text-align:right}
+.mo-kp{font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.mo-sep{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t3);margin:14px 2px 8px}
+.mo-empty{font-size:13.5px;color:var(--t2);line-height:1.5;padding:12px 14px;border-radius:var(--r2);background:var(--bg2);border:1px dashed var(--bd2)}
+@media(min-width:769px){#month-sheet{align-items:center}#month-sheet .m-modal-box{border-radius:16px;max-width:480px}}
+@media(max-width:768px){.arch-banner{padding:12px 14px}.arch-banner .ab-act{width:100%}.arch-banner .ab-act .btn-tag{flex:1;justify-content:center}}
+@media print{.arch-banner .ab-act{display:none}}
 </style>
 </head>
 <body>
@@ -1027,7 +1061,7 @@ td.pc-zero{color:var(--t3)}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.12</div>
+    <div class="sb-tag">Sales OS · версія 5.13</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1048,9 +1082,9 @@ td.pc-zero{color:var(--t3)}
 
 <!-- ═══ MOBILE HEADER ═══ -->
 <header class="mob-header">
-  <div class="mob-logo">
+  <div class="mob-logo" onclick="openMonths()">
     <div class="mob-logo-t" id="mobName">ДМ2 Мост-2</div>
-    <div class="mob-logo-s" id="mobPeriod">Немає даних</div>
+    <div class="mob-logo-s"><span id="mobPeriod">Немає даних</span><span class="mo-chev">▾</span></div>
   </div>
   <button class="mob-icon" onclick="openBackupModal()" aria-label="Дані і синхронізація" style="position:relative"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5h7a3 3 0 0 0 .4-6 4 4 0 0 0-7.7-1A3.5 3.5 0 0 0 4.5 12.5z"/></svg><span class="sync-dot idle" id="syncDotMob" style="right:6px;top:6px"></span></button>
   <label class="mob-up">
@@ -1082,7 +1116,7 @@ td.pc-zero{color:var(--t3)}
 <main class="main">
  <div class="main-inner">
   <div class="topbar" id="topbar">
-    <div class="tb-period"><span class="dot" id="dataStatusDot"></span><span id="sbPeriod">Немає даних</span></div>
+    <button class="tb-period" onclick="openMonths()" title="Місяці: поточний і архів"><span class="dot" id="dataStatusDot"></span><span id="sbPeriod">Немає даних</span><span class="mo-chev">▾</span></button>
     <div class="tb-actions">
       <button class="sync-status" id="syncStatus" onclick="openBackupModal()" title="Дані і синхронізація"><span class="sync-dot idle" id="syncDot"></span><span id="syncLabel">Завантаження…</span></button>
       <label class="btn-tag" title="Звіт продажів або АСС — тип визначиться сам"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11V2.5M4.5 6 8 2.5 11.5 6"/><path d="M2.5 11v2.5h11V11"/></svg>Завантажити звіт<input type="file" id="fileInput" accept=".xlsx,.xls" multiple hidden></label>
@@ -1116,6 +1150,15 @@ td.pc-zero{color:var(--t3)}
       <button data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg><span><b>Динаміка</b><small>Зміни між звітами</small></span></button>
     </div>
     <div class="m-btn-row" style="margin-top:14px"><button class="m-btn m-btn-cancel" onclick="toggleTheme()" id="moreTheme">Темна тема</button></div>
+  </div>
+</div>
+
+<!-- ═══ МІСЯЦІ ═══ -->
+<div class="m-modal hidden" id="month-sheet" onclick="if(event.target===this)closeMonths()">
+  <div class="m-modal-box">
+    <div class="sheet-h"><div class="sheet-t">Місяці</div><button class="x-btn" onclick="closeMonths()" aria-label="Закрити">✕</button></div>
+    <p class="mo-note">Кожен місяць зберігається окремо. Можна завантажити звіти за новий місяць і далі дивитися підсумки минулого.</p>
+    <div id="month-list"></div>
   </div>
 </div>
 
@@ -1383,10 +1426,10 @@ function getWeekKey(){
   return `dm2_rw_${d.getFullYear()}_${wk}`;
 }
 
-function toast(msg,type='info'){
+function toast(msg,type='info',ms=3500){
   const el=document.getElementById('toast');
   el.textContent=msg;el.className='toast '+type+' show';
-  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3500);
+  clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),ms);
 }
 
 function vsBar(v,max=2){
@@ -1503,11 +1546,13 @@ function saveState(fromUser=true){
 window.addEventListener('pagehide',()=>{try{lsSet(LS_KEYS.state,{...currentState(),dirty:!!S.dirty});}catch(e){}});
 // Зберігає завантажені звіти
 function saveFileData(){
-  if(S.sellers&&S.sellers.length){
-    lsSet(LS_KEYS.file,{sellers:S.sellers,cats:S.cats,period:S.period||'',storeCats:S.storeCats||[],store:S.store||null,at:S.fileAt||null});
+  const L=_L();
+  if(L.sellers&&L.sellers.length){
+    lsSet(LS_KEYS.file,{sellers:L.sellers,cats:L.cats,period:L.period||'',storeCats:L.storeCats||[],store:L.store||null,at:L.fileAt||null});
   }
-  if(S.accData)lsSet(LS_KEYS.acc,S.accData);
-  if(S.accTop)lsSet(LS_KEYS.acctop,S.accTop);
+  if(L.accData)lsSet(LS_KEYS.acc,L.accData);
+  if(L.accTop)lsSet(LS_KEYS.acctop,L.accTop);
+  try{snapCapture();}catch(e){console.error(e);}
   lsSet(LS_KEYS.history,S.history||[]);
 }
 
@@ -1592,6 +1637,8 @@ async function pullCloud(silent){
   try{
     if(!silent)setSaveStatus('☁️ Синхронізація…');
     const d=await cloudReq('/api/data');
+    const _vm=monthSuspend();
+    try{snapCapture();}catch(e){}
     let changed=false;
     if(d.main&&d.main.sellers&&(!S.fileAt||new Date(d.main.at)>new Date(S.fileAt))){
       S.sellers=assignTiers(d.main.sellers);S.cats=d.main.cats||buildCatIndex(S.sellers);S.period=d.main.period;S.storeCats=d.main.storeCats||[];S.store=d.main.store||null;S.fileAt=d.main.at;applyPeriod(S.period);changed=true;
@@ -1603,13 +1650,16 @@ async function pullCloud(silent){
     const merged=mergeState(local,d.state);
     applyState(merged);
     saveFileData();lsSet(LS_KEYS.state,{...currentState(),dirty:false});
+    monthResume(_vm);
     const needPush=S.dirty||!d.state||(local.updatedAt||0)>(d.state.updatedAt||0)||(local.meetings||[]).length!==((d.state&&d.state.meetings)||[]).length;
     _pulling=false;
     if(needPush)await pushState();else{S.dirty=false;setSyncOk();}
     // Звіти, які були тільки на цьому пристрої, відправляємо в хмару
+    liveRun(()=>{
     if(S.sellers.length&&S.fileAt&&(!d.main||new Date(S.fileAt)>new Date(d.main.at)))cloudReq('/api/report',{method:'POST',body:JSON.stringify({type:'main',data:{sellers:S.sellers,cats:S.cats,period:S.period,storeCats:S.storeCats||[],store:S.store||null,at:S.fileAt}})}).catch(()=>{});
     if(S.accData&&S.accData.at&&(!d.acc||new Date(S.accData.at)>new Date(d.acc.at)))cloudReq('/api/report',{method:'POST',body:JSON.stringify({type:'acc',data:S.accData})}).catch(()=>{});
     if(S.accTop&&S.accTop.at&&(!d.acctop||new Date(S.accTop.at)>new Date(d.acctop.at)))cloudReq('/api/report',{method:'POST',body:JSON.stringify({type:'acctop',data:S.accTop})}).catch(()=>{});
+    });
     render();
     return true;
   }catch(e){
@@ -1678,6 +1728,7 @@ function applyData(d){
 }
 
 function loadLocal(){
+  M_SNAP=lsGet(LS_MONTHS)||{};
   applyData({file:lsGet(LS_KEYS.file),acc:lsGet(LS_KEYS.acc),acctop:lsGet(LS_KEYS.acctop),state:lsGet(LS_KEYS.state),history:lsGet(LS_KEYS.history)});
   // Звіти, завантажені до появи історії, теж потрапляють в історію
   if(S.sellers.length&&!S.history.some(e=>e.type==='main'))S.history=addToHistory(S.history,mainHistoryEntry({sellers:S.sellers,period:S.period},S.fileAt||new Date().toISOString()));
@@ -1686,6 +1737,7 @@ function loadLocal(){
   if(S.rhythmWeek!==wk){S.rhythmChecks={};S.rhythmWeek=wk;saveState();}
   setSaveStatus(syncCfg()?'☁️ Синхронізація…':(S.sellers.length||M_LOGS.length?'Дані на цьому пристрої':'Даних ще немає'));
   updateBackupHint();
+  try{snapCapture();}catch(e){console.error(e);}
   render();
   if(syncCfg())pullCloud();
 }
@@ -1696,7 +1748,7 @@ window.addEventListener('online',()=>pullCloud(true));
 // ── Резервна копія: один .json файл з усім ──
 function exportBackup(){
   const data={app:'dm2-sales-os',version:2,created:new Date().toISOString(),
-    file:lsGet(LS_KEYS.file),acc:lsGet(LS_KEYS.acc),history:S.history||[],state:currentState()};
+    file:lsGet(LS_KEYS.file),acc:lsGet(LS_KEYS.acc),acctop:lsGet(LS_KEYS.acctop),months:M_SNAP,history:S.history||[],state:currentState()};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -1718,6 +1770,8 @@ function importBackup(file){
       if(!confirm('Замінити всі дані на цьому пристрої даними з копії від '+new Date(d.created).toLocaleDateString('uk-UA')+'?'))return;
       if(d.file)lsSet(LS_KEYS.file,d.file);else localStorage.removeItem(LS_KEYS.file);
       if(d.acc)lsSet(LS_KEYS.acc,d.acc);else localStorage.removeItem(LS_KEYS.acc);
+      if(d.acctop)lsSet(LS_KEYS.acctop,d.acctop);
+      if(d.months)lsSet(LS_MONTHS,d.months);
       lsSet(LS_KEYS.state,{...(d.state||{}),updatedAt:Date.now(),dirty:true});
       lsSet(LS_KEYS.history,d.history||[]);
       toast('Дані відновлено','ok');
@@ -2690,6 +2744,7 @@ function allSellerNames(){
   return[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],'uk'));
 }
 function openGoalModal(pre={}){
+  if(archGuard('Нові цілі'))return;
   const sel=document.getElementById('g-seller');
   sel.innerHTML=allSellerNames().map(([n,f])=>`<option value="${esc(n)}">${esc(f)}</option>`).join('');
   if(pre.seller)sel.value=pre.seller;
@@ -3290,7 +3345,7 @@ function renderArchive(){
     return`<section class="card ar-card"><div class="ar-h" onclick="S.archOpen=S.archOpen==='${m}'?null:'${m}';render()">
       <div><b>${monthLabel(m)}</b><small>${e.full?'повний місяць':`дані за ${e.days} з ${e.N} днів`}</small></div>
       <div class="ar-kpis"><span>ДПТ <b class="${tn(dp,e)}">${dp!=null?dp+'%':fmtK(s.dpt)}</b></span><span>АСС+Home <b class="${tn(ap,e)}">${ap!=null?ap+'%':(s.acc==null?'—':fmtK(s.acc))}</b></span><span>Частка АСС <b>${P(s.q&&s.q.acc_pct)}</b></span></div>
-      <div class="pills" style="margin:0"><button class="pill" onclick="event.stopPropagation();archCopy('${m}')">Скопіювати підсумки</button><span class="ar-chev">${open?'▴':'▾'}</span></div></div>
+      <div class="pills" style="margin:0">${m===S.viewMonth?'<span class="wk-now">відкрито</span>':m===liveMonth()?(S.viewMonth?`<button class="pill" onclick="event.stopPropagation();monthOff()">Поточний</button>`:''):monthData(m)?`<button class="pill on" onclick="event.stopPropagation();monthOn('${m}')">Відкрити місяць</button>`:''}<button class="pill" onclick="event.stopPropagation();archCopy('${m}')">Скопіювати підсумки</button><span class="ar-chev">${open?'▴':'▾'}</span></div></div>
       ${open?`<div style="overflow-x:auto"><table class="rank-table pl-table"><thead><tr><th>Продавець</th><th class="r">ДПТ факт / план</th><th class="r">%</th><th class="r">АСС+Home</th><th class="r">%</th><th class="r">Частка АСС</th><th>Категорії</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}</section>`;}).join('');
   // продавці × місяці
   const ms=months.slice(0,6).reverse();
@@ -3765,7 +3820,7 @@ function renderPulse(){
       <div class="pu-pad">${planRingsHTML({dpt:+p.dpt||0,acc:+p.acc||0,dptFact:pr.storeDptFact,accFact:pr.storeAccFact,dptPace:pr.dptPace,accPace:pr.accPace},140)}</div></section>`
     :`<section class="card pu-plan"><div class="card-h"><span class="card-t">План місяця</span></div><div class="pu-empty">Введи план магазину — тут з’являться кільця виконання і темп.<button class="btn-tag" onclick="S.planTab='setup';go('targets')">Ввести план</button></div></section>`;
   const kpiT=K.rows.length?`<section class="card"><div class="card-h"><span class="card-t">Мої KPI проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div>${storeKpiTiles(K)}</section>`:'';
-  return strip+plan+`<div class="pu-grid"><div class="pu-col">${pulseToday(pr,K)}${kpiT}</div><div class="pu-col">${pulseTeam(pr,K)}</div></div>`;
+  return strip+plan+`<div class="pu-grid"><div class="pu-col">${S.viewMonth?archPulseCard(S.viewMonth):pulseToday(pr,K)}${kpiT}</div><div class="pu-col">${pulseTeam(pr,K)}</div></div>`;
 }
 
 // ═══ КАРТКА ПРОДАВЦЯ ═══
@@ -3812,6 +3867,169 @@ function sellerDetailHTML(s,sellers){
   return hero+sellerCatsHTML(s)+qBlock+goals;
 }
 
+// ═══ МІСЯЦІ: кожен місяць зберігається окремо, минулий можна відкрити ═══
+// Повні знімки звітів (продажі + АСС) по місяцях — на цьому пристрої. Якщо знімка нема — беремо скорочені дані з історії (вона синхронізується).
+const LS_MONTHS='dm2_months_v1',MONTHS_MAX=13;
+let M_SNAP={};
+const VIEW_KEYS=['sellers','cats','storeCats','store','period','fileAt','accData','accTop','accPeriod','planMonth','selSeller'];
+const _L=()=>S._live||S;
+function mainScore(period){const r=periodRange(period);return r?r.to-(new Date(r.from).getDate()===1?0:1e12):-Infinity;}
+const periodMonth=period=>{const r=periodRange(period);return r?monthKeyOf(r.to):null;};
+function liveMonth(){return periodMonth(_L().period);}
+const accPMonth=p=>{const r=periodRange(p.key);return r?monthKeyOf(r.to):null;};
+function accMonthEnd(a,mk){let e=-Infinity;((a&&a.periods)||[]).forEach(p=>{const r=periodRange(p.key);if(r&&monthKeyOf(r.to)===mk&&r.to>e)e=r.to;});return e;}
+// Звіт АСС, обрізаний до одного місяця (+ попередній період для стрілок «було → стало»)
+const ACC_VIEW=new Set(['key','period','month','prevKey','prevLabel','store','avg','region','prevStore','prevAvg','bench','sellers','topPeriod','topKey']);
+function accTrim(a,mk){
+  if(!a||!a.raw||!a.periods)return null;
+  const P=a.periods,idx=P.map((p,i)=>accPMonth(p)===mk?i:-1).filter(i=>i>=0);
+  if(!idx.length)return null;
+  const keep=new Set(idx);if(idx[0]>0)keep.add(idx[0]-1);
+  const ps=P.filter((p,i)=>keep.has(i)),ks=new Set(ps.map(p=>p.key));
+  const pk=o=>{const r={};Object.keys(o||{}).forEach(k=>{if(ks.has(k))r[k]=o[k];});return r;};
+  const sellers={};Object.entries(a.raw.sellers||{}).forEach(([f,by])=>{const v=pk(by);if(Object.keys(v).length)sellers[f]=v;});
+  const out={};Object.keys(a).forEach(k=>{if(!ACC_VIEW.has(k))out[k]=a[k];});
+  return{...out,periods:ps,raw:{...a.raw,store:pk(a.raw.store),avg:pk(a.raw.avg),region:pk(a.raw.region),sellers}};
+}
+function snapStore(){
+  const ks=Object.keys(M_SNAP).sort().reverse();
+  ks.slice(MONTHS_MAX).forEach(k=>delete M_SNAP[k]);
+  for(let n=Math.min(ks.length,MONTHS_MAX);n>0;n--){
+    try{localStorage.setItem(LS_MONTHS,JSON.stringify(M_SNAP));return true;}
+    catch(e){const old=Object.keys(M_SNAP).sort();if(old.length<=1)break;delete M_SNAP[old[0]];}
+  }
+  return false;
+}
+// Знімок поточних (живих) звітів у їхній місяць — найповніший звіт місяця перемагає
+function snapCapture(){
+  const L=_L();let ch=false;
+  const mk=periodMonth(L.period);
+  if(mk&&L.sellers&&L.sellers.length){
+    const o=M_SNAP[mk]||{},old=o.main;
+    const sc=mainScore(L.period),so=old?mainScore(old.period):-Infinity;
+    if(!old||sc>so||(sc===so&&String(L.fileAt||'')>String(old.at||''))){
+      o.main={sellers:L.sellers,period:L.period,storeCats:L.storeCats||[],store:L.store||null,at:L.fileAt||null};M_SNAP[mk]=o;ch=true;}
+  }
+  [['acc',L.accData],['acctop',L.accTop]].forEach(([t,a])=>{
+    if(!a||!a.periods)return;
+    [...new Set(a.periods.map(accPMonth).filter(Boolean))].forEach(m=>{
+      const o=M_SNAP[m]||{},old=o[t],e=accMonthEnd(a,m),eo=old?accMonthEnd(old,m):-Infinity;
+      if(!old||e>eo||(e===eo&&String(a.at||'')>String(old.at||''))){const tr=accTrim(a,m);if(tr){o[t]=tr;M_SNAP[m]=o;ch=true;}}
+    });
+  });
+  if(ch)snapStore();
+}
+// ── Запасний варіант: місяць з історії (скорочено: без бенчмарків по категоріях) ──
+function histMainFor(mk){
+  let best=null,bs=-Infinity;
+  (S.history||[]).forEach(e=>{if(e.type!=='main'||!e.sellers||!e.sellers.length||periodMonth(e.period)!==mk)return;
+    const sc=mainScore(e.period);if(sc>bs||(sc===bs&&e.at>best.at)){best=e;bs=sc;}});
+  return best;
+}
+function mainFromHist(e){
+  const cat=([c,v])=>({cat:c,biz:v[2]||getBiz(c),rev:v[0]||0,units:v[1]||0,bench:0,revVs:0,aspVs:null});
+  const sellers=(e.sellers||[]).map(x=>({name:x.name,full:x.full,revenue:x.revenue||0,units:x.units||0,asp:x.asp||0,revVs:x.revVs||0,unitsVs:0,aspVs:x.aspVs??null,tier:x.tier,
+    cats:[...Object.entries(x.dpt||{}),...Object.entries(x.acc||{})].map(cat)}));
+  const storeCats=[...Object.entries(e.storeDpt||{}),...Object.entries(e.storeAcc||{})].map(([c,v])=>({...cat([c,v]),unitsB:0,unitsVs:0,asp:v[1]?v[0]/v[1]:0}));
+  const t=e.totals||{};
+  return{sellers,period:e.period,storeCats,store:{rev:t.rev||0,bench:0,revVs:0,units:t.units||0,unitsVs:0,asp:t.asp||0,aspVs:0},at:e.at,compact:true};
+}
+function histAccKey(e,mk){
+  const[y,m]=mk.split('-'),yy=y.slice(-2),p2=n=>String(n).padStart(2,'0'),lb=String(e.label||'');
+  const k=lb.match(/(\d{2})\.(\d{2})[–-](\d{2})\.(\d{2})\.(\d{2})/);if(k)return`${k[1]}.${k[2]}.${k[5]} - ${k[3]}.${k[4]}.${k[5]}`;
+  const r=lb.match(/(\d+)[–-](\d+)\s*число/);
+  return r?`${p2(r[1])}.${m}.${yy} - ${p2(r[2])}.${m}.${yy}`:`01.${m}.${yy} - ${p2(new Date(+y,+m,0).getDate())}.${m}.${yy}`;
+}
+function accFromHist(type,mk){
+  const H=S.history||[],find=m=>[...H].reverse().find(e=>e.type===type&&e.period===monthLabel(m));
+  const cur=find(mk);if(!cur)return null;
+  const prev=find(monthShift(mk,-1));
+  const es=[[prev,monthShift(mk,-1)],[cur,mk]].filter(x=>x[0]);
+  const raw={store:{},avg:{},region:{},sellers:{}},periods=[];
+  es.forEach(([e,m])=>{const key=histAccKey(e,m),pi=accPeriodInfo(key);periods.push(pi);
+    raw.store[key]=e.store||{};raw.avg[key]=e.avg||{};
+    (e.sellers||[]).forEach(x=>{const{name,full,...v}=x;(raw.sellers[full||name]=raw.sellers[full||name]||{})[key]=v;});});
+  return{kind:'acc2',title:'',reportDate:'',storeName:'',groups:(cur.groups||[]).map(g=>({base:g.id+'_qty',baseAsp:g.id+'_asp',...g})),
+    hasQual:type==='acc',hasTop:type==='acctop',periods,raw,warnings:[],at:cur.at,compact:true};
+}
+function monthData(mk){
+  const sn=M_SNAP[mk]||{},hm=histMainFor(mk);
+  let main=null;
+  if(sn.main&&(!hm||mainScore(sn.main.period)>=mainScore(hm.period)))main=sn.main;else if(hm)main=mainFromHist(hm);
+  if(!main)return null;
+  const acc=t=>{const a=sn[t],h=accFromHist(t,mk);if(a&&(!h||accMonthEnd(a,mk)>=accMonthEnd(h,mk)))return a;return h||a||null;};
+  const q=acc('acc'),t=acc('acctop');
+  return{main,acc:q,top:t,compact:!!(main.compact||(q&&q.compact)||(t&&t.compact))};
+}
+function monthsList(){
+  const lm=liveMonth(),set=new Set(Object.keys(M_SNAP).filter(m=>M_SNAP[m].main));
+  (S.history||[]).forEach(e=>{if(e.type==='main'&&e.sellers&&e.sellers.length){const m=periodMonth(e.period);if(m)set.add(m);}});
+  if(lm)set.delete(lm);
+  return[...set].sort().reverse();
+}
+const accLastKey=(a,mk)=>{const ps=((a&&a.periods)||[]).filter(p=>accPMonth(p)===mk);return ps.length?ps[ps.length-1].key:null;};
+function monthOn(mk,quiet){
+  if(mk===liveMonth()){monthOff(quiet);return;}
+  const d=monthData(mk);if(!d){if(!quiet)toast('Немає даних за '+monthLabel(mk),'warn');return;}
+  if(!S._live){S._live={};VIEW_KEYS.forEach(k=>S._live[k]=S[k]);}
+  const cl=o=>o?JSON.parse(JSON.stringify(o)):o;
+  S.sellers=assignTiers(cl(d.main.sellers));S.cats=buildCatIndex(S.sellers);
+  S.storeCats=cl(d.main.storeCats)||[];S.store=cl(d.main.store)||null;S.period=d.main.period;S.fileAt=d.main.at||null;
+  S.accData=d.acc?accSelect(d.acc,accLastKey(d.acc,mk)):null;
+  S.accTop=d.top?accSelect(d.top,accLastKey(d.top,mk)):null;
+  S.accPeriod=S.accData?S.accData.key:null;S.planMonth=mk;
+  if(S.selSeller&&!S.sellers.some(x=>x.name===S.selSeller))S.selSeller=null;
+  S.viewMonth=mk;S.viewCompact=d.compact;
+  if(!quiet){closeMonths();render();window.scrollTo({top:0});}
+}
+function monthOff(quiet){
+  if(S._live){const sel=S.selSeller;VIEW_KEYS.forEach(k=>S[k]=S._live[k]);S._live=null;if(sel&&S.sellers.some(x=>x.name===sel))S.selSeller=sel;}
+  S.viewMonth=null;S.viewCompact=false;
+  if(!quiet){closeMonths();render();window.scrollTo({top:0});}
+}
+// Тимчасово повертає живі дані (для синхронізації і завантаження звітів)
+function monthSuspend(){if(!S._live)return null;const vm=S.viewMonth;monthOff(true);return vm;}
+function monthResume(vm){if(vm&&vm!==liveMonth())monthOn(vm,true);}
+function liveRun(fn){const vm=monthSuspend();try{return fn();}finally{monthResume(vm);}}
+function archGuard(what){if(!S.viewMonth)return false;toast(`${what} — тільки в поточному місяці. Ти зараз дивишся архів (${monthLabel(S.viewMonth)}).`,'warn');return true;}
+// Коротко про місяць для списку: дні звіту і виконання плану
+function monthMeta(mk){
+  const d=monthData(mk);const r=d&&periodRange(d.main.period);
+  const days=!r?'':r.kind==='month'?'повний місяць':`дані за ${new Date(r.from).getDate()}–${new Date(r.to).getDate()} число`;
+  const e=A_ARCH[mk],pc=(f,p)=>f!=null&&p?Math.round(f/p*100)+'%':null;
+  const kp=e?[e.store.dptPlan?`ДПТ ${pc(e.store.dpt,e.store.dptPlan)}`:'',e.store.accPlan&&e.store.acc!=null?`АСС ${pc(e.store.acc,e.store.accPlan)}`:''].filter(Boolean).join(' · '):'';
+  return{days,kp,compact:d&&d.compact};
+}
+function periodLabelShort(p){const r=periodRange(p);if(!r)return p||'';const a=new Date(r.from),b=new Date(r.to),f=x=>String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0');return`${f(a)}–${f(b)}.${String(b.getFullYear()).slice(-2)}`;}
+function openMonths(){
+  const lm=liveMonth(),L=_L(),list=monthsList();
+  const row=(mk,on,sub,right,act)=>`<button class="mo-row${on?' on':''}" onclick="${act}"><span class="mo-l"><b>${monthLabel(mk)}</b><small>${sub}</small></span><span class="mo-r">${right}</span></button>`;
+  const cur=lm?row(lm,!S.viewMonth,`Поточний звіт · ${esc(periodLabelShort(L.period))}`,'<span class="wk-now">зараз</span>','monthOff()'):'';
+  const arch=list.map(mk=>{const x=monthMeta(mk);return row(mk,S.viewMonth===mk,[x.days,x.compact?'скорочено':''].filter(Boolean).join(' · '),x.kp?`<span class="mo-kp">${x.kp}</span>`:'',`monthOn('${mk}')`);}).join('');
+  document.getElementById('month-list').innerHTML=cur+(arch?`<div class="mo-sep">Архів</div>${arch}`:`<p class="mo-empty">Коли завантажиш звіт за новий місяць, попередній збережеться тут. Можна буде відкрити його цілком: Пульт, продавці, KPI, плани.</p>`);
+  document.getElementById('month-sheet').classList.remove('hidden');
+}
+function closeMonths(){const e=document.getElementById('month-sheet');if(e)e.classList.add('hidden');}
+// Підпис періоду вгорі і плашка архіву
+function syncMonthUI(){
+  const L=_L(),vm=S.viewMonth;
+  const txt=vm?`Архів: ${monthLabel(vm)}`:(L.period||'Немає даних');
+  ['sbPeriod','mobPeriod'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=txt;});
+  document.body.classList.toggle('arch-mode',!!vm);
+  const has=!!(liveMonth()&&monthsList().length)||!!vm;
+  document.querySelectorAll('.tb-period,.mob-logo').forEach(e=>e.classList.toggle('has-months',has));
+}
+function archBannerHTML(){
+  if(!S.viewMonth)return'';
+  const r=periodRange(S.period),full=r&&r.kind==='month';
+  return`<div class="arch-banner"><div class="ab-l"><span class="ab-ico">📆</span><div><b>Архів: ${monthLabel(S.viewMonth)}</b><small>Звіт ${esc(periodLabelShort(S.period))}${full?'':' (місяць не повний)'} · тільки перегляд${S.viewCompact?' · скорочені дані (без бенчмарку по категоріях)':''}</small></div></div>
+    <div class="ab-act"><button class="pill" onclick="openMonths()">Інший місяць</button><button class="btn-tag" onclick="monthOff()">До поточного</button></div></div>`;
+}
+function archPulseCard(mk){
+  const e=A_ARCH[mk];if(!e)return'';
+  return`<section class="card"><div class="card-h"><span class="card-t">Підсумки: ${monthLabel(mk)}</span><button class="pill" onclick="archCopy('${mk}')">Скопіювати</button></div><div class="ab-sum">${esc(monthSummaryText(e,archPrev(mk)))}</div></section>`;
+}
+
 // ═══ ЗВОРОТНИЙ ЗВ'ЯЗОК ПРОДАВЦЯМ ═══
 function renderFeedback(){
   const names=allSellerNames();
@@ -3840,12 +4058,12 @@ function renderFeedbackPeople(names){
     </section>`).join('')}</div>`:`<div class="empty" style="padding:30px">Усім уже надіслано. Новий звіт — нові тексти.</div>`}`;
 }
 function fbText(btn){return btn.closest('.fb').querySelector('.fb-text').value;}
-function fbMark(n){FB_SENT[n]=new Date().toISOString();FB_SNAP[n]=fbSnapshot(n,accNow(),planPrFor(planDefaultMonth()));saveState();}
+function fbMark(n){if(S.viewMonth)return;FB_SENT[n]=new Date().toISOString();FB_SNAP[n]=fbSnapshot(n,accNow(),planPrFor(planDefaultMonth()));saveState();}
 function fbToggle(n){if(FB_SENT[n])delete FB_SENT[n];else{fbMark(n);}saveState();render();}
 async function fbCopy(n,btn){
   const t=fbText(btn);
   try{await navigator.clipboard.writeText(t);}catch(e){const ta=btn.closest('.fb').querySelector('.fb-text');ta.select();try{document.execCommand('copy');}catch(_){}}
-  fbMark(n);toast('Скопійовано і позначено як надіслане','ok');setTimeout(render,600);
+  fbMark(n);toast(S.viewMonth?'Скопійовано (архів: відмітка «надіслано» не ставиться)':'Скопійовано і позначено як надіслане','ok');setTimeout(render,600);
 }
 async function fbShare(n,btn){try{await navigator.share({text:fbText(btn)});fbMark(n);render();}catch(e){}}
 // ═══ СПІЛЬНА АНАЛІТИКА (сайт і бот використовують один і той самий код) ═══
@@ -4998,6 +5216,7 @@ function resetRhythm(){if(confirm('Скинути прогрес тижня?')){
 
 function handleFile(file){
   if(!file)return;
+  if(S.viewMonth)monthOff(true);
   toast('Читаємо файл...','info');
   const reader=new FileReader();
   reader.onload=ev=>{
@@ -5017,6 +5236,7 @@ function handleFile(file){
 
 function handleAccFile(file){
   if(!file)return;
+  if(S.viewMonth)monthOff(true);
   toast('Читаємо АСС файл...','info');
   const reader=new FileReader();
   reader.onload=ev=>{
@@ -5035,6 +5255,9 @@ function handleAccFile(file){
 async function handleAnyFiles(files){
   const list=[...(files||[])].filter(f=>/\.xlsx?$/i.test(f.name));
   if(!list.length){toast('Потрібен файл Excel (.xlsx або .xls)','err');return;}
+  if(S.viewMonth)monthOff(true);
+  try{snapCapture();}catch(e){}
+  const wasM=liveMonth();
   for(const f of list){
     try{
       const buf=new Uint8Array(await f.arrayBuffer());
@@ -5054,11 +5277,13 @@ async function handleAnyFiles(files){
       render();
     }catch(e){toast(`«${f.name}»: ${e.message}`,'err');}
   }
+  const nowM=liveMonth();
+  if(wasM&&nowM&&nowM>wasM)setTimeout(()=>toast(`Звіти за ${monthLabel(nowM)} завантажено. ${monthLabel(wasM)[0].toUpperCase()+monthLabel(wasM).slice(1)} — в архіві: натисни на період угорі`,'ok',8000),900);
 }
 
 function clearFileData(){
   if(!confirm('Видалити завантажені звіти з цього пристрою? Записи 1:1 і галочки залишаться.'))return;
-  localStorage.removeItem(LS_KEYS.file);localStorage.removeItem(LS_KEYS.acc);localStorage.removeItem(LS_KEYS.acctop);
+  localStorage.removeItem(LS_KEYS.file);localStorage.removeItem(LS_KEYS.acc);localStorage.removeItem(LS_KEYS.acctop);localStorage.removeItem(LS_MONTHS);
   location.reload();
 }
 
@@ -5091,6 +5316,8 @@ function render(){
   else if(S.view==='feedback')el.innerHTML=renderFeedback();
   else if(S.view==='targets')el.innerHTML=renderTargets();
   if(tabsH)el.insertAdjacentHTML('afterbegin',tabsH);
+  if(S.viewMonth)el.insertAdjacentHTML('afterbegin',archBannerHTML());
+  syncMonthUI();
 }
 
 // ═══════════════════════════════════════════════════════════════
