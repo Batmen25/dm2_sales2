@@ -1060,6 +1060,26 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .cat-table th.on{color:var(--t1)}
 .sortable .ar.off{color:var(--t3);opacity:.45;font-size:.9em}
 .cat-table th.sortable:hover .ar.off{opacity:.9}
+/* налаштування */
+.cfg-wrap{max-width:860px}
+.cfg-list{display:flex;flex-direction:column}
+.cfg-row{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--bd)}
+.cfg-row:last-child{border-bottom:none}
+.cfg-row.is-off .cfg-name b{color:var(--t3);text-decoration:line-through}
+.cfg-name{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cfg-name b{font-size:14px;font-weight:600;color:var(--t1)}
+.cfg-name small{font-size:12px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfg-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.cfg-av{position:relative;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0}
+.cfg-av input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0;padding:0}
+.cfg-add{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--bd);align-items:center}
+.cfg-add .m-input{flex:1;min-width:0}
+.cfg-note{font-size:12px;color:var(--t3);line-height:1.5;padding:0 18px 14px;margin:0}
+.cfg-chips{display:flex;flex-wrap:wrap;gap:6px;padding:14px 18px}
+.cfg-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:999px;border:1px solid var(--bd2);background:var(--bg3);font-size:13px;color:var(--t1)}
+.cfg-chip button{border:0;background:transparent;color:var(--t3);cursor:pointer;font-size:12px;padding:2px 5px;border-radius:50%}
+.cfg-chip button:hover{color:var(--red);background:var(--bg4)}
+@media(max-width:768px){.cfg-row{flex-wrap:wrap;padding:10px 14px}.cfg-acts{width:100%;justify-content:flex-start}.cfg-add{flex-wrap:wrap;padding:12px 14px}.cfg-add .m-input{flex-basis:100%}.cfg-note{padding:0 14px 12px}}
 </style>
 </head>
 <body>
@@ -1068,7 +1088,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.15</div>
+    <div class="sb-tag">Sales OS · версія 5.16</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1080,6 +1100,8 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
     <button class="ni" data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI і якість</button>
     <button class="ni" data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg>Плани продажу</button>
     <button class="ni" data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg>Динаміка</button>
+    <div class="nav-group">Сервіс</div>
+    <button class="ni" data-v="settings" onclick="go('settings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>Налаштування</button>
     <span id="planBadge" style="display:none"></span>
   </nav>
   <div class="sb-foot">
@@ -1155,6 +1177,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
       <button data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg><span><b>KPI і якість</b><small>KPI · Якість · Структура · Категорії · Матриця</small></span></button>
       <button data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg><span><b>Плани продажу</b><small>Виконання · Налаштування · Архів</small></span></button>
       <button data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg><span><b>Динаміка</b><small>Зміни між звітами</small></span></button>
+      <button data-v="settings" onclick="go('settings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg><span><b>Налаштування</b><small>Продавці · Бізнеси · Категорії АСС</small></span></button>
     </div>
     <div class="m-btn-row" style="margin-top:14px"><button class="m-btn m-btn-cancel" onclick="toggleTheme()" id="moreTheme">Темна тема</button></div>
   </div>
@@ -1175,14 +1198,6 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 // ═══════════════════════════════════════════════════════════════
 // CONSTANTS & DEFINITIONS
 // ═══════════════════════════════════════════════════════════════
-const SHORT={
-  'Зуєва Ольга Андріївна':'Зуєва О.','Кисельов Дмитро Сергійович':'Кисельов Д.',
-  'Гаврихів Роман Вадимович':'Гаврихів Р.','Пачковський Ілля Владиславович':'Пачковський І.',
-  'Фесенко Ярослав Юрійович':'Фесенко Я.','Дудник Анастасія Євгеніївна':'Дудник А.',
-  'Бугас Данило Олександрович':'Бугас Д.','Куценко Майя Сергіївна':'Куценко М.',
-  'Устинова Людмила Олександрівна':'Устинова Л.','Міщук Анастасія Володимирівна':'Міщук А.',
-  'Переяслов Микита Олегович':'Переяслов М.'
-};
 
 const ACTDEF=[
   {type:'talk',label:'Особиста бесіда',color:'var(--t1)',bg:'var(--blue-bg)'},
@@ -1376,28 +1391,27 @@ const S={
   qualityTab:'attach',accPeriod:null,accTop:null,storeCats:[],store:null,meetingsTab:'schedule',meetingSelSeller:null
 };
 
-const ACC_CATS=new Set(['Навушники','Акустична система',"Миша комп'ютерна",'Миша комп.','Гарнітура комп\'ютерна','Гарнітура комп.','Ігровий маніпулятор','Клавіатура комп\'ютерна','Клавіатура','Кріплення для телевізора','Батарея мобільна','З/пристрій для мобільного пристрою','З/пристрій для моб.','Чохол для мобільного пристрою','Чохол для моб.']);
+// Бізнеси, якими ти керуєш, і в яку частину плану вони входять: ДПТ = ДП техніка + Краса та догляд; АСС+Home = Аксесуари + Посуд + Побутова хімія.
+// Це значення за замовчуванням — їх можна змінити на сайті в розділі «Налаштування» (зберігаються і синхронізуються).
+const BIZ_DEFAULT={'ДП техніка':'dpt','Краса та догляд':'dpt','Аксесуари':'acc','Посуд':'acc','Побутова хімія':'acc'};
+// Категорії аксесуарів — потрібні лише для звітів без колонки «Бізнес»
+const ACC_CATS_DEFAULT=['Навушники','Акустична система',"Миша комп'ютерна",'Миша комп.','Гарнітура комп\'ютерна','Гарнітура комп.','Ігровий маніпулятор','Клавіатура комп\'ютерна','Клавіатура','Кріплення для телевізора','Батарея мобільна','З/пристрій для мобільного пристрою','З/пристрій для моб.','Чохол для мобільного пристрою','Чохол для моб.'];
+let CFG=null;   // налаштування: {biz,accCats,sellers:{[ім'я]:{full,color,hidden,manual}},updatedAt}
+let BIZ_GROUP={},MY_BIZ=[],ACC_CATS=new Set();
+function applySettings(){
+  const c=CFG||{};
+  BIZ_GROUP={...(c.biz||BIZ_DEFAULT)};
+  MY_BIZ=Object.keys(BIZ_GROUP);
+  ACC_CATS=new Set(c.accCats||ACC_CATS_DEFAULT);
+}
+applySettings();
 const getBiz=cat=>ACC_CATS.has(cat)?'Аксесуари':'ДП техніка';
-// Бізнеси, якими ти керуєш, і в яку частину плану вони входять: ДПТ = ДП техніка + Краса та догляд; АСС+Home = Аксесуари + Посуд + Побутова хімія
-const BIZ_GROUP={'ДП техніка':'dpt','Краса та догляд':'dpt','Аксесуари':'acc','Посуд':'acc','Побутова хімія':'acc'};
-const MY_BIZ=Object.keys(BIZ_GROUP);
+const cfgSeller=n=>(CFG&&CFG.sellers&&CFG.sellers[n])||null;
+const isHidden=n=>!!(cfgSeller(n)||{}).hidden;
 const isAccBiz=b=>BIZ_GROUP[b]==='acc';
 const bizMatch=b=>S.bizFilter==='all'||BIZ_GROUP[b]===S.bizFilter||b===S.bizFilter;
 const BIZ_PILLS=[['all','Усі'],['dpt','ДПТ'],['acc','АСС+Home']];
 
-const SELLER_MAP_REV={
-  'Зуєва О.':'Зуєва Ольга Андріївна',
-  'Кисельов Д.':'Кисельов Дмитро Сергійович',
-  'Гаврихів Р.':'Гаврихів Роман Вадимович',
-  'Пачковський І.':'Пачковський Ілля Владиславович',
-  'Фесенко Я.':'Фесенко Ярослав Юрійович',
-  'Дудник А.':'Дудник Анастасія Євгеніївна',
-  'Бугас Д.':'Бугас Данило Олександрович',
-  'Куценко М.':'Куценко Майя Сергіївна',
-  'Устинова Л.':'Устинова Людмила Олександрівна',
-  'Міщук А.':'Міщук Анастасія Володимирівна',
-  'Переяслов М.':'Переяслов Микита Олегович',
-};
 
 const fmt=n=>new Intl.NumberFormat('uk-UA').format(Math.round(n));
 const pct=n=>(n==null?'—':(n>=0?'+':'')+Math.round(n*100)+'%');
@@ -1488,7 +1502,7 @@ function parseFile(ab){
       continue;
     }
     if(!/^Прод/i.test(role)){staff.add(seller);continue;}   // заступник, директор — не продавці
-    if(!sm[seller])sm[seller]={full:seller,name:SHORT[seller]||shortName(seller),revenue:0,units:0,revB:0,unitsB:0,cats:[]};
+    if(!sm[seller])sm[seller]={full:seller,name:shortName(seller),revenue:0,units:0,revB:0,unitsB:0,cats:[]};
     const s=sm[seller];
     s.revenue+=v.rev;s.units+=v.units;s.revB+=v.revB;s.unitsB+=v.unitsB;
     if(v.rev!==0||v.revB>0)s.cats.push({cat,biz:bz,rev:v.rev,units:v.units,bench:v.revB,
@@ -1513,7 +1527,7 @@ function parseFile(ab){
 // ═══════════════════════════════════════════════════════════════
 // Усі дані зберігаються тільки в цьому браузері на цьому пристрої.
 // Щоб перенести на інший пристрій або не втратити — «Зберегти копію» / «Відновити».
-const LS_KEYS={file:'dm2_filedata_v1',acc:'dm2_accdata_v1',acctop:'dm2_acctop_v1',state:'dm2_state_v2',migrated:'dm2_cloud_migrated_v1',lastBackup:'dm2_last_backup',history:'dm2_history_v1',sync:'dm2_sync_cfg'};
+const LS_KEYS={file:'dm2_filedata_v1',acc:'dm2_accdata_v1',acctop:'dm2_acctop_v1',state:'dm2_state_v2',lastBackup:'dm2_last_backup',history:'dm2_history_v1',sync:'dm2_sync_cfg'};
 
 function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){console.warn('Не вдалося зберегти',k,e);toast('Не вдалося зберегти дані в браузері','err');return false;}}
@@ -1538,7 +1552,7 @@ function updateBackupHint(){
 // Зберігає галочки, ритм тижня і записи 1:1
 let _saveTimer=null;
 function currentState(){
-  return{checks:S.checks,rhythmChecks:S.rhythmChecks,rhythmWeek:S.rhythmWeek||getWeekKey(),meetings:M_LOGS,meetingsDone:M_DONE,goals:G_GOALS,feedbackSent:FB_SENT,fbSnap:FB_SNAP,plans:P_PLANS,coefs:P_COEFS,archive:A_ARCH,schedule:M_SCHED,deleted:M_DELETED,updatedAt:S.stateAt||0};
+  return{checks:S.checks,rhythmChecks:S.rhythmChecks,rhythmWeek:S.rhythmWeek||getWeekKey(),meetings:M_LOGS,meetingsDone:M_DONE,goals:G_GOALS,feedbackSent:FB_SENT,fbSnap:FB_SNAP,plans:P_PLANS,coefs:P_COEFS,archive:A_ARCH,schedule:M_SCHED,settings:CFG,deleted:M_DELETED,updatedAt:S.stateAt||0};
 }
 function saveState(fromUser=true){
   if(fromUser){S.stateAt=Date.now();S.dirty=true;}
@@ -1621,11 +1635,11 @@ function mergeState(a,b){
   const del=new Set(deleted),map=new Map();
   const mergeList=(x,y)=>{const map=new Map();[...(x||[]),...(y||[])].forEach(m=>{if(!m||del.has(String(m.id)))return;const k=String(m.id),o=map.get(k);if(!o||(m.updatedAt||0)>=(o.updatedAt||0))map.set(k,m);});return[...map.values()];};
   const n=(a.updatedAt||0)>=(b.updatedAt||0)?a:b;
-  return{checks:n.checks||{},rhythmChecks:n.rhythmChecks||{},rhythmWeek:n.rhythmWeek||null,meetingsDone:n.meetingsDone||{},meetings:mergeList(a.meetings,b.meetings),goals:mergeList(a.goals,b.goals),feedbackSent:{...(a.feedbackSent||{}),...(b.feedbackSent||{}),...(n.feedbackSent||{})},fbSnap:(()=>{const o={...(a.fbSnap||{})};Object.entries(b.fbSnap||{}).forEach(([k,v])=>{if(!o[k]||(v.at||'')>(o[k].at||''))o[k]=v;});return o;})(),plans:mergePlans(a.plans,b.plans),coefs:((a.coefs||{}).updatedAt||0)>=((b.coefs||{}).updatedAt||0)?(a.coefs||b.coefs||null):b.coefs,archive:mergeArchive(a.archive,b.archive),schedule:(((a.schedule||{}).updatedAt||0)>=((b.schedule||{}).updatedAt||0)?a.schedule:b.schedule)||null,deleted,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  return{checks:n.checks||{},rhythmChecks:n.rhythmChecks||{},rhythmWeek:n.rhythmWeek||null,meetingsDone:n.meetingsDone||{},meetings:mergeList(a.meetings,b.meetings),goals:mergeList(a.goals,b.goals),feedbackSent:{...(a.feedbackSent||{}),...(b.feedbackSent||{}),...(n.feedbackSent||{})},fbSnap:(()=>{const o={...(a.fbSnap||{})};Object.entries(b.fbSnap||{}).forEach(([k,v])=>{if(!o[k]||(v.at||'')>(o[k].at||''))o[k]=v;});return o;})(),plans:mergePlans(a.plans,b.plans),coefs:((a.coefs||{}).updatedAt||0)>=((b.coefs||{}).updatedAt||0)?(a.coefs||b.coefs||null):b.coefs,archive:mergeArchive(a.archive,b.archive),schedule:(((a.schedule||{}).updatedAt||0)>=((b.schedule||{}).updatedAt||0)?a.schedule:b.schedule)||null,settings:(((a.settings||{}).updatedAt||0)>=((b.settings||{}).updatedAt||0)?a.settings:b.settings)||null,deleted,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
 }
 function applyState(st){
   S.checks=st.checks||{};S.rhythmChecks=st.rhythmChecks||{};S.rhythmWeek=st.rhythmWeek||S.rhythmWeek;
-  M_LOGS=st.meetings||[];M_DONE=st.meetingsDone||{};M_DELETED=st.deleted||[];FB_SENT=st.feedbackSent||{};FB_SNAP=st.fbSnap||{};G_GOALS=st.goals||[];P_PLANS=st.plans||{};P_COEFS=st.coefs||null;A_ARCH=mergeArchive(A_ARCH,st.archive);M_SCHED=st.schedule||M_SCHED;S.stateAt=st.updatedAt||0;
+  M_LOGS=st.meetings||[];M_DONE=st.meetingsDone||{};M_DELETED=st.deleted||[];FB_SENT=st.feedbackSent||{};FB_SNAP=st.fbSnap||{};G_GOALS=st.goals||[];P_PLANS=st.plans||{};P_COEFS=st.coefs||null;A_ARCH=mergeArchive(A_ARCH,st.archive);M_SCHED=st.schedule||M_SCHED;if(st.settings&&(!CFG||(st.settings.updatedAt||0)>=(CFG.updatedAt||0))){CFG=st.settings;applySettings();}S.stateAt=st.updatedAt||0;
 }
 let _pushTimer=null,_pulling=false;
 function schedulePush(){if(!syncCfg())return;clearTimeout(_pushTimer);_pushTimer=setTimeout(pushState,1500);}
@@ -1728,6 +1742,7 @@ function applyData(d){
   P_COEFS=st.coefs||null;
   A_ARCH=st.archive||{};
   M_SCHED=st.schedule||null;
+  CFG=st.settings||null;applySettings();
   S.stateAt=st.updatedAt||0;
   S.dirty=!!st.dirty;
   if(d.file){S.period=d.file.period;S.fileAt=d.file.at||null;}
@@ -1790,40 +1805,6 @@ function importBackup(file){
 
 function openBackupModal(){document.getElementById('backup-modal').classList.remove('hidden');updateBackupHint();renderSyncBox();}
 function closeBackupModal(){document.getElementById('backup-modal').classList.add('hidden');}
-
-// ── Одноразове перенесення зі старої хмари (Supabase) ──
-// Виконується один раз: якщо там лишились записи 1:1 чи звіт — копіює їх сюди.
-// Після першого успішного запуску більше не звертається в мережу.
-async function migrateFromOldCloud(){
-  if(lsGet(LS_KEYS.migrated))return;
-  const URL_='https://xtvxgubscrxzyiploiqw.supabase.co/rest/v1/';
-  const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0dnhndWJzY3J4enlpcGxvaXF3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzMjY4MjUsImV4cCI6MjEwNzkwMjgyNX0.gWLWZILyZ7wTxtQvHi8GQe6XpQbKVWS-vxURI5Np3s0';
-  const get=async t=>{const r=await fetch(URL_+t+'?select=*',{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});if(!r.ok)throw new Error(t+' '+r.status);return r.json();};
-  try{
-    const [meetings,states,reports]=await Promise.all([get('meetings'),get('app_state'),get('sales_reports')]);
-    let moved=0;
-    if(meetings.length){
-      const ids=new Set(M_LOGS.map(l=>String(l.id)));
-      meetings.forEach(m=>{if(!ids.has(String(m.id))){M_LOGS.push({id:String(m.id),seller:m.seller,date:m.date,discuss:m.discuss,agree:m.agree,deadline:m.deadline});moved++;}});
-    }
-    states.forEach(s=>{
-      if(s.key==='checks'&&!Object.keys(S.checks).length)S.checks=s.value||{};
-      if(s.key==='meetingsDone'&&!Object.keys(M_DONE).length)M_DONE=s.value||{};
-      if(s.key==='accData'&&!S.accData&&s.value){S.accData=s.value;moved++;}
-    });
-    const rep=reports.find(r=>r.id==='latest');
-    if(rep&&rep.sellers_data&&!S.sellers.length){
-      S.sellers=assignTiers(rep.sellers_data);S.cats=rep.cats_data||buildCatIndex(S.sellers);
-      applyPeriod(rep.period||'Звіт зі старої хмари');moved++;
-    }
-    if(moved)saveState();saveFileData();
-    lsSet(LS_KEYS.migrated,true);
-    if(moved){toast('Перенесено дані зі старої хмари: '+moved,'ok');render();}
-  }catch(e){
-    console.info('Стара хмара недоступна — пропускаємо',e);
-    lsSet(LS_KEYS.migrated,true);
-  }
-}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
@@ -2716,7 +2697,7 @@ function accSelect(acc,key){
   const store=g(acc.raw.store,cur.key),avgS=g(acc.raw.avg,cur.key);
   const sellers=Object.entries(acc.raw.sellers).map(([full,by])=>{
     const v=g(by,cur.key);
-    return{name:(typeof SHORT!=='undefined'&&SHORT[full])||shortName(full),full,...v,prev:prev?g(by,prev.key):{}};
+    return{name:shortName(full),full,...v,prev:prev?g(by,prev.key):{}};
   }).filter(s=>Object.keys(s).length>4&&!(s.acc_fact!=null&&s.acc_fact<1000))   // заступник/адмін з нульовим АСС
     .sort((a,b)=>(b.acc_fact||0)-(a.acc_fact||0)||(b.sm_qty||0)-(a.sm_qty||0));
   const pick=(o,map)=>{const r={};for(const[a,b]of Object.entries(map))r[a]=o[b]??null;return r;};
@@ -3729,6 +3710,102 @@ function drawKpi(){
 }
 function kpiImgOpen(){const u=drawKpi();if(u)imgPreview('KPI продавців',u,'kpi.png','');}
 
+// ═══ НАЛАШТУВАННЯ: продавці, бізнеси, категорії аксесуарів (замість правки коду) ═══
+const LS_SKIPPED='dm2_skipped_biz';
+const shortNameOf=n=>{const p=String(n||'').trim().split(/\s+/);return p[0]+(p[1]?' '+p[1][0]+'.':'');};
+function cfgEdit(fn){
+  const c=JSON.parse(JSON.stringify(CFG||{}));
+  if(!c.biz)c.biz={...BIZ_DEFAULT};
+  if(!c.accCats)c.accCats=[...ACC_CATS_DEFAULT];
+  if(!c.sellers)c.sellers={};
+  fn(c);c.updatedAt=Date.now();
+  CFG=c;applySettings();saveState();render();
+}
+// Бізнеси, які були у звіті, але не входять у список — показуємо в Налаштуваннях, щоб додати в один клік
+function cfgNoteSkipped(list){
+  const fresh=(list||[]).filter(b=>b&&!BIZ_GROUP[b]);
+  if(!fresh.length)return;
+  const old=lsGet(LS_SKIPPED)||[];
+  lsSet(LS_SKIPPED,[...new Set([...old,...fresh])].slice(-40));
+  const nw=fresh.filter(b=>!old.includes(b));
+  if(nw.length)setTimeout(()=>toast(`У звіті є бізнес «${nw.join('», «')}» — його не враховано. Додати можна в «Налаштуваннях»`,'info',7000),1200);
+}
+function cfgSetBiz(b,g){cfgEdit(c=>{if(g)c.biz[b]=g;else delete c.biz[b];});if(g)lsSet(LS_SKIPPED,(lsGet(LS_SKIPPED)||[]).filter(x=>x!==b));}
+function cfgAddBiz(){
+  const i=document.getElementById('cfg-biz-new'),g=document.getElementById('cfg-biz-grp');
+  const b=(i&&i.value||'').replace(/\s+/g,' ').trim();
+  if(!b){toast('Впиши назву бізнесу так, як у звіті (колонка «Бізнес»)','err');return;}
+  if(BIZ_GROUP[b]){toast('Такий бізнес уже є','err');return;}
+  cfgSetBiz(b,g?g.value:'acc');toast(`Додано «${b}». Застосується до наступного завантаженого звіту продажів`,'ok',5000);
+}
+function cfgAddCat(){
+  const i=document.getElementById('cfg-cat-new');const v=(i&&i.value||'').replace(/\s+/g,' ').trim();
+  if(!v)return;if(ACC_CATS.has(v)){toast('Така категорія вже є','err');return;}
+  cfgEdit(c=>{c.accCats.push(v);});
+}
+function cfgDelCat(v){cfgEdit(c=>{c.accCats=c.accCats.filter(x=>x!==v);});}
+function cfgSellerSet(n,patch){cfgEdit(c=>{const o={...(c.sellers[n]||{}),...patch};Object.keys(o).forEach(k=>{if(o[k]==null||o[k]===false||o[k]==='')delete o[k];});if(Object.keys(o).length)c.sellers[n]=o;else delete c.sellers[n];});}
+function cfgAddSeller(){
+  const i=document.getElementById('cfg-seller-new');const full=(i&&i.value||'').replace(/\s+/g,' ').trim();
+  if(full.split(' ').length<2){toast('Впиши прізвище та ім\'я, як у звітах (наприклад: Іваненко Олена Петрівна)','err');return;}
+  const n=shortNameOf(full);
+  if(cfgSellers().some(x=>x.name===n&&!isHidden(n))){toast(`${n} уже є в списку`,'err');return;}
+  cfgSellerSet(n,{full,manual:true,hidden:null});toast(`Додано: ${n} — уже можна обрати в зустрічах 1:1 і графіку`,'ok',5000);
+}
+function cfgDelSeller(n){if(!confirm(`Видалити ${n} зі списку? Записи 1:1 залишаться.`))return;cfgEdit(c=>{delete c.sellers[n];});}
+function cfgReset(part){
+  const lbl={biz:'список бізнесів',accCats:'категорії аксесуарів'}[part];
+  if(!confirm(`Повернути ${lbl} до початкових значень?`))return;
+  cfgEdit(c=>{c[part]=part==='biz'?{...BIZ_DEFAULT}:[...ACC_CATS_DEFAULT];});
+}
+// Усі відомі продавці: з поточних звітів, звітів АСС і додані вручну
+function cfgSellers(){
+  const m=new Map();
+  const add=(n,full,src)=>{if(!n)return;const o=m.get(n)||{name:n,full:full||n,src:new Set()};if(full&&o.full===n)o.full=full;o.src.add(src);m.set(n,o);};
+  (S._allSellers||S.sellers||[]).forEach(s=>add(s.name,s.full,'sales'));
+  [S.accTop,S.accData].forEach(a=>{try{const v=a&&a.periods?accSelect(a):null;(v&&v.sellers||[]).forEach(s=>add(s.name,s.full,'acc'));}catch(e){}});
+  Object.entries((CFG&&CFG.sellers)||{}).forEach(([n,v])=>{if(v.manual)add(n,v.full,'manual');else if(m.has(n)||v.hidden)add(n,v.full,'cfg');});
+  return[...m.values()].sort((a,b)=>(isHidden(a.name)-isHidden(b.name))||a.name.localeCompare(b.name,'uk'));
+}
+function renderSettings(){
+  const D=(n,full)=>`data-n="${esc(n)}"`;
+  // ── Продавці
+  const rows=cfgSellers().map(s=>{
+    const h=isHidden(s.name),man=s.src.has('manual')&&!s.src.has('sales')&&!s.src.has('acc');
+    const src=man?'додано вручну':s.src.has('sales')?'у звіті продажів':s.src.has('acc')?'у звіті АСС':'немає у звітах';
+    const col=(cfgSeller(s.name)||{}).color||'';
+    const hex=/^#[0-9a-f]{6}$/i.test(col)?col:(/^#[0-9a-f]{6}$/i.test(SELLER_COLORS[s.name]||'')?SELLER_COLORS[s.name]:'#64748b');
+    return`<div class="cfg-row${h?' is-off':''}">
+      <label class="cfg-av" title="Колір продавця" style="background:${sellerColor(s.name)}">${esc(mSellerInitials(s.name))}<input type="color" value="${hex}" ${D(s.name)} onchange="cfgSellerSet(this.dataset.n,{color:this.value})"></label>
+      <div class="cfg-name"><b>${esc(s.name)}</b><small>${esc(s.full!==s.name?s.full:'')}${s.full!==s.name?' · ':''}${src}</small></div>
+      <div class="cfg-acts">
+        <button class="pill${h?'':' on'}" ${D(s.name)} onclick="cfgSellerSet(this.dataset.n,{hidden:${h?'null':'true'}})" title="${h?'Показувати на всіх екранах':'Сховати з усіх екранів і списку 1:1 (дані звітів не змінюються)'}">${h?'Приховано':'Показується'}</button>
+        ${man?`<button class="x-btn" ${D(s.name)} onclick="cfgDelSeller(this.dataset.n)" aria-label="Видалити">✕</button>`:''}
+      </div></div>`;}).join('')||'<div class="empty" style="padding:18px">Завантаж звіт продажів — продавці з’являться тут автоматично</div>';
+  const sellersCard=`<section class="card"><div class="card-h"><span class="card-t">Продавці</span><span class="panel-note">з’являються зі звітів самі; тут — новенькі, колір і приховування</span></div>
+    <div class="cfg-list">${rows}</div>
+    <div class="cfg-add"><input id="cfg-seller-new" class="m-input" placeholder="Новий продавець: Прізвище Ім'я По батькові" onkeydown="if(event.key==='Enter')cfgAddSeller()"><button class="btn" onclick="cfgAddSeller()">Додати</button></div>
+    <p class="cfg-note">Приховані продавці (звільнені, стажери, сусідні відділи) не показуються в таблицях, KPI і 1:1, але залишаються у звітах, тож підсумки магазину не змінюються. Колір — для аватарки в 1:1 і графіку.</p></section>`;
+  // ── Бізнеси
+  const skipped=(lsGet(LS_SKIPPED)||[]).filter(b=>!BIZ_GROUP[b]);
+  const gp=(b,g,cur)=>`<button class="pill${cur===g?' on':''}" data-b="${esc(b)}" onclick="cfgSetBiz(this.dataset.b,'${g}')">${g==='dpt'?'ДПТ':g==='acc'?'АСС+Home':'Не враховувати'}</button>`;
+  const bizRow=(b,cur)=>`<div class="cfg-row${cur?'':' is-off'}"><div class="cfg-name"><b>${esc(b)}</b>${cur?'':'<small>був у звіті, зараз не враховується</small>'}</div>
+    <div class="cfg-acts pills" style="margin:0">${gp(b,'dpt',cur)}${gp(b,'acc',cur)}<button class="pill${cur?'':' on'}" data-b="${esc(b)}" onclick="${cur?'cfgSetBiz(this.dataset.b,null)':''}">Не враховувати</button></div></div>`;
+  const bizCard=`<section class="card"><div class="card-h"><span class="card-t">Бізнеси і частини плану</span><button class="btn" onclick="cfgReset('biz')">Як було</button></div>
+    <div class="cfg-list">${MY_BIZ.map(b=>bizRow(b,BIZ_GROUP[b])).join('')}${skipped.map(b=>bizRow(b,null)).join('')}</div>
+    <div class="cfg-add"><input id="cfg-biz-new" class="m-input" placeholder="Назва бізнесу як у звіті, напр. «Розумний дім»" onkeydown="if(event.key==='Enter')cfgAddBiz()">
+      <select id="cfg-biz-grp" class="m-select" style="width:auto"><option value="acc">АСС+Home</option><option value="dpt">ДПТ</option></select><button class="btn" onclick="cfgAddBiz()">Додати</button></div>
+    <p class="cfg-note">ДПТ і АСС+Home — дві частини плану й фільтри «ДПТ / АСС+Home» на екранах. Зміна групи діє одразу; новий бізнес потрапить у дані з наступного завантаженого звіту продажів.</p></section>`;
+  // ── Категорії аксесуарів
+  const cats=[...ACC_CATS].sort((a,b)=>a.localeCompare(b,'uk'));
+  const catCard=`<section class="card"><div class="card-h"><span class="card-t">Категорії аксесуарів</span><button class="btn" onclick="cfgReset('accCats')">Як було</button></div>
+    <div class="cfg-chips">${cats.map(c=>`<span class="cfg-chip">${esc(c)}<button data-c="${esc(c)}" onclick="cfgDelCat(this.dataset.c)" aria-label="Прибрати">✕</button></span>`).join('')}</div>
+    <div class="cfg-add"><input id="cfg-cat-new" class="m-input" placeholder="Категорія товару як у звіті" onkeydown="if(event.key==='Enter')cfgAddCat()"><button class="btn" onclick="cfgAddCat()">Додати</button></div>
+    <p class="cfg-note">Потрібні, лише коли у звіті немає колонки «Бізнес»: тоді ці категорії рахуються як Аксесуари, решта — як ДП техніка.</p></section>`;
+  const sync=syncCfg()?'Налаштування синхронізуються між пристроями разом з іншими даними.':'Налаштування збережено на цьому пристрої. Підключи синхронізацію (☁️ угорі), щоб бачити їх і на телефоні.';
+  return`<div class="cfg-wrap">${sellersCard}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
+}
+
 // ═══ НАВІГАЦІЯ: 7 розділів, старі екрани — вкладками ═══
 const fmtM=n=>n==null?'—':Math.abs(n)>=1e6?(Math.round(n/1e4)/100).toString().replace('.',',')+' млн':fmtK(n);
 const HUBS=[
@@ -3739,6 +3816,7 @@ const HUBS=[
   {id:'targets',label:'Плани продажу',tabs:[['targets','Плани']]},
   {id:'feedback',label:'Фідбек',tabs:[['feedback','Фідбек']]},
   {id:'meetings',label:'1:1 і ритм',tabs:[['meetings','Зустрічі 1:1'],['plan','План дій'],['rhythm','Ритм тижня']]},
+  {id:'settings',label:'Налаштування',tabs:[['settings','Налаштування']]},
 ];
 const HUB_OF={};HUBS.forEach(h=>h.tabs.forEach(([v])=>HUB_OF[v]=h.id));
 function hubTabs(){
@@ -5047,16 +5125,22 @@ const M_SCHEDULE_DEFAULT={
   B:{'Пн':[],'Вт':['Куценко М.','Синицина Г.'],'Ср':[],'Чт':[],'Пт':['Соболєв А.','Кравцова А.'],'Сб':[],'Нд':['Кисельов Д.']}
 };
 let M_SCHED=null;
-const mSched=()=>M_SCHED&&M_SCHED.A?M_SCHED:M_SCHEDULE_DEFAULT;
+const mSched=()=>{
+  const sc=M_SCHED&&M_SCHED.A?M_SCHED:M_SCHEDULE_DEFAULT;
+  if(!CFG||!CFG.sellers)return sc;
+  const f=d=>Object.fromEntries(Object.entries(d||{}).map(([k,v])=>[k,(v||[]).filter(n=>!isHidden(n))]));   // приховані продавці не показуються в графіку
+  return{...sc,A:f(sc.A),B:f(sc.B)};
+};
 // Команда = продавці з останніх звітів (продажі + АСС); якщо звітів немає — з графіка
 function teamNames(){
   const set=new Set();
   (S.sellers||[]).forEach(s=>set.add(s.name));
   [S.accTop,S.accData].forEach(a=>{try{const v=a&&a.periods?accSelect(a):null;(v&&v.sellers||[]).forEach(s=>set.add(s.name));}catch(e){}});
   if(!set.size)['A','B'].forEach(w=>Object.values(mSched()[w]).flat().forEach(n=>set.add(n)));
-  return[...set].sort((a,b)=>a.localeCompare(b,'uk'));
+  Object.entries((CFG&&CFG.sellers)||{}).forEach(([n,v])=>{if(v.manual)set.add(n);});
+  return[...set].filter(n=>!isHidden(n)).sort((a,b)=>a.localeCompare(b,'uk'));
 }
-const sellerColor=n=>SELLER_COLORS[n]||(()=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h},55%,42%)`;})();
+const sellerColor=n=>(cfgSeller(n)||{}).color||SELLER_COLORS[n]||(()=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))%360;return`hsl(${h},55%,42%)`;})();
 function mSchedEdit(week,day,name,add){
   const sc=JSON.parse(JSON.stringify(mSched()));
   const L=sc[week][day]=sc[week][day]||[];
@@ -5268,7 +5352,8 @@ function handleFile(file){
   const reader=new FileReader();
   reader.onload=ev=>{
     try{
-      const{sellers,cats,period,storeCats,store}=parseFile(new Uint8Array(ev.target.result));
+      const{sellers,cats,period,storeCats,store,skippedBiz}=parseFile(new Uint8Array(ev.target.result));
+      cfgNoteSkipped(skippedBiz);
       if(!sellers.length){toast('Не знайдено даних.','err');return;}
       S.sellers=sellers;S.cats=cats;S.storeCats=storeCats||[];S.store=store||null;S.period=period||file.name.replace(/\.(xlsx|xls)$/i,'');
       const displayPeriod=period||file.name.replace(/\.(xlsx|xls)$/i,'');
@@ -5319,6 +5404,7 @@ async function handleAnyFiles(files){
       if(!m.sellers.length){toast(`«${f.name}»: у звіті немає продавців. Сформуй його з опцією «Показати продавців»`,'err');continue;}
       S.sellers=m.sellers;S.cats=m.cats;S.storeCats=m.storeCats||[];S.store=m.store||null;S.period=m.period||f.name.replace(/\.(xlsx|xls)$/i,'');
       applyPeriod(S.period);
+      cfgNoteSkipped(m.skippedBiz);
       afterReport('main');
       toast('Звіт продажів завантажено','ok');
       render();
@@ -5335,12 +5421,19 @@ function clearFileData(){
 }
 
 function render(){
+  const raw=S.sellers;
+  if(raw&&raw.some(x=>isHidden(x.name)))S.sellers=raw.filter(x=>!isHidden(x.name));
+  S._allSellers=raw;
+  try{renderInner();}finally{S.sellers=raw;}
+}
+function renderInner(){
   renderKPI();
-  const titles={overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях'};
+  const titles={overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях',settings:'Налаштування'};
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
-  if(sub)sub.textContent=S.view==='meetings'||S.view==='rhythm'?'Записи й галочки синхронізуються між пристроями'
+  if(sub)sub.textContent=S.view==='settings'?'Продавці, бізнеси й категорії — змінюються тут, без правки коду'
+    :S.view==='meetings'||S.view==='rhythm'?'Записи й галочки синхронізуються між пристроями'
     :n?`Звіт ${S.period||''}, ${n} продавців`:'Завантаж звіт продажів, щоб побачити аналітику';
   const dot=document.getElementById('dataStatusDot');if(dot)dot.style.background=n?'var(--green)':'var(--t3)';
   const el=document.getElementById('content');
@@ -5362,6 +5455,7 @@ function render(){
   else if(S.view==='trends')el.innerHTML=renderTrends();
   else if(S.view==='feedback')el.innerHTML=renderFeedback();
   else if(S.view==='targets')el.innerHTML=renderTargets();
+  else if(S.view==='settings')el.innerHTML=renderSettings();
   if(tabsH)el.insertAdjacentHTML('afterbegin',tabsH);
   if(S.viewMonth)el.insertAdjacentHTML('afterbegin',archBannerHTML());
   syncMonthUI();
@@ -5402,7 +5496,6 @@ if(location.hash==='#teamfb'||new URLSearchParams(location.search).get('view')==
 render();
 loadLocal();
 archRefresh();
-migrateFromOldCloud();
 </script>
 
 <!-- ═══ MEETINGS 1:1 MODAL ═══ -->
