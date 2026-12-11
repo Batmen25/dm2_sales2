@@ -1,0 +1,13 @@
+// Налаштування Cloudflare для сайту: це статичний сайт (index.html), без коду Worker.
+// Потрібен, щоб Cloudflare збирав і гілки PR (прев'ю), а не тільки main.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dm2-sales2",
+  "compatibility_date": "2026-12-01",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  }
+}
