@@ -1090,6 +1090,64 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
   .kp-rk-m{display:inline!important}
   .kp-tile b{font-size:24px}
 }
+/* ─── Фідбек: похвала, баланс, фрази · Режим зустрічі 1:1 (5.19) ─── */
+.kd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.kd-card{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--green-bd);border-radius:var(--r3);padding:12px 14px}
+.kd-ico{font-size:34px;line-height:1}
+.kd-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.kd-tx b{font-size:15px}.kd-tx span{font-size:14px;color:var(--green);font-weight:600}.kd-tx small{font-size:12px;color:var(--t3)}
+.kd-form{display:grid;grid-template-columns:1fr 80px 1fr;gap:10px;padding:14px 18px}
+.kd-form #kd-text{grid-column:1/-1}.kd-form .btn-tag{grid-column:1/-1;justify-content:center}
+.bl-list{display:flex;flex-direction:column;gap:8px}
+.bl-row{display:grid;grid-template-columns:minmax(150px,1.1fr) 80px 80px 100px minmax(160px,2fr) 120px;gap:10px;align-items:center;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r2);padding:10px 14px}
+.bl-n{display:flex;align-items:center;gap:8px;min-width:0}.bl-n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-k,.bl-a{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bl-k small,.bl-a small{font-size:12px;color:var(--t3)}
+.bl-a span{font-size:13px;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bl-late{color:var(--red);font-weight:600}
+.bl-c{display:inline-block;width:max-content;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+.bl-c.ok{background:var(--green-bg);color:var(--green)}.bl-c.am{background:var(--amber-bg);color:var(--amber)}.bl-c.lo{background:var(--red-bg);color:var(--red)}
+.bl-dots{display:flex;gap:3px;align-items:center;min-height:20px}.bl-dots i{width:12px;height:12px;border-radius:3px;background:var(--st-ok)}
+.bl-btn{display:flex;gap:6px;justify-content:flex-end}
+.bl-warn{background:var(--amber-bg);border:1px solid var(--amber-bd);color:var(--t1);border-radius:var(--r2);padding:10px 14px;margin-bottom:8px;font-size:14px}
+.bl-warn a{color:var(--t1);font-weight:700}
+@media(max-width:768px){.bl-row{grid-template-columns:1fr 1fr 1fr;row-gap:8px}.bl-n{grid-column:1/-1}.bl-a{grid-column:1/-1}.bl-btn{grid-column:1/-1}.kd-form{grid-template-columns:1fr 80px}.kd-form #kd-big{grid-column:1/-1}}
+.ph-row{display:flex;flex-direction:column;gap:6px;padding:12px 18px;border-bottom:1px solid var(--bd)}
+.ph-row:last-child{border-bottom:0}.ph-h{display:flex;align-items:center;gap:8px}.ph-h .pill{margin-left:auto}.ph-row small{color:var(--t3);font-size:12px}
+.mr-wrap{position:fixed;inset:0;z-index:320;background:rgba(15,16,19,.55);display:flex;align-items:flex-end;justify-content:center}
+.mr-box-w{background:var(--bg1);width:100%;max-width:640px;max-height:94vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:18px 18px max(env(safe-area-inset-bottom,18px),18px)}
+@media(min-width:769px){.mr-wrap{align-items:center}.mr-box-w{border-radius:20px}}
+.mr-top{display:flex;align-items:center;gap:10px}
+.mr-who{flex:1;min-width:0;display:flex;flex-direction:column}
+.mr-sel{font:inherit;font-weight:700;font-size:16px;border:0;background:transparent;color:var(--t1);padding:0;max-width:100%}
+.mr-who small{color:var(--t3);font-size:12px}
+.mr-timer{background:#15171C;color:#3DDC84;font-weight:800;border-radius:10px;padding:5px 10px;font-variant-numeric:tabular-nums;font-size:14px}
+.mr-timer.over{color:#FFB59C}
+.mr-steps{display:flex;gap:4px;margin:14px 0 4px}
+.mr-steps button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;cursor:pointer;color:var(--t3);font:inherit;font-size:11px;line-height:1.2;padding:0}
+.mr-steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bg4);color:var(--t2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.mr-steps .done i{background:var(--tag-deep);color:#fff}.mr-steps .now i{background:var(--t1);color:var(--bg1)}.mr-steps .now{color:var(--t1);font-weight:600}
+@media(max-width:480px){.mr-steps span{display:none}}
+.mr-h{font-size:19px;margin:12px 0 6px}
+.mr-tip{background:var(--amber-bg);color:var(--t1);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.45}
+.mr-body{margin:14px 0 4px;display:flex;flex-direction:column;gap:8px}
+.mr-body .m-textarea{margin-top:4px}
+.mr-mood{display:flex;justify-content:space-between;gap:6px}
+.mr-mood button{font-size:34px;flex:1;border:1px solid var(--bd);background:var(--bg2);border-radius:14px;padding:8px 0;cursor:pointer;filter:grayscale(1);opacity:.55}
+.mr-mood button.on{filter:none;opacity:1;border-color:var(--tag-deep);background:var(--blue-bg)}
+.mr-box{background:var(--bg3);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.mr-box small{color:var(--t3);font-size:12px}
+.mr-prog{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-top:6px;flex-wrap:wrap}
+.mr-res,.mr-asks,.mr-acts{display:flex;gap:8px;flex-wrap:wrap}
+.mr-lbl{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.3px;margin-top:4px}
+.mr-chip{display:inline-block;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:600;line-height:1.35}
+.mr-chip.ok{background:var(--green-bg);color:var(--green)}.mr-chip.lo{background:var(--red-bg);color:var(--red)}.mr-chip.avg{background:var(--bg3);color:var(--t2)}
+.mr-q{font-weight:600;font-size:15px;padding:4px 0}
+.mr-ph{background:var(--blue-bg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:4px}
+.mr-ph small{color:var(--t2);font-size:12px}
+.mr-row{display:flex;gap:8px}
+.mr-done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0}
+.mr-done h3{font-size:20px}.mr-done p{color:var(--t2);max-width:460px}.mr-done .mr-acts{justify-content:center;margin-top:8px}
 </style>
 </head>
 <body>
@@ -1098,7 +1156,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.19</div>
+    <div class="sb-tag">Sales OS · версія 5.20</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1528,7 +1586,7 @@ function updateBackupHint(){
 // Зберігає галочки, ритм тижня і записи 1:1
 let _saveTimer=null;
 function currentState(){
-  return{checks:S.checks,rhythmChecks:S.rhythmChecks,rhythmWeek:S.rhythmWeek||getWeekKey(),meetings:M_LOGS,meetingsDone:M_DONE,goals:G_GOALS,feedbackSent:FB_SENT,fbSnap:FB_SNAP,plans:P_PLANS,coefs:P_COEFS,archive:A_ARCH,schedule:M_SCHED,settings:CFG,deleted:M_DELETED,updatedAt:S.stateAt||0};
+  return{checks:S.checks,rhythmChecks:S.rhythmChecks,rhythmWeek:S.rhythmWeek||getWeekKey(),meetings:M_LOGS,meetingsDone:M_DONE,goals:G_GOALS,feedbackSent:FB_SENT,fbSnap:FB_SNAP,plans:P_PLANS,coefs:P_COEFS,archive:A_ARCH,schedule:M_SCHED,settings:CFG,kudos:KUDOS,deleted:M_DELETED,updatedAt:S.stateAt||0};
 }
 function saveState(fromUser=true){
   if(fromUser){S.stateAt=Date.now();S.dirty=true;}
@@ -1611,11 +1669,11 @@ function mergeState(a,b){
   const del=new Set(deleted),map=new Map();
   const mergeList=(x,y)=>{const map=new Map();[...(x||[]),...(y||[])].forEach(m=>{if(!m||del.has(String(m.id)))return;const k=String(m.id),o=map.get(k);if(!o||(m.updatedAt||0)>=(o.updatedAt||0))map.set(k,m);});return[...map.values()];};
   const n=(a.updatedAt||0)>=(b.updatedAt||0)?a:b;
-  return{checks:n.checks||{},rhythmChecks:n.rhythmChecks||{},rhythmWeek:n.rhythmWeek||null,meetingsDone:n.meetingsDone||{},meetings:mergeList(a.meetings,b.meetings),goals:mergeList(a.goals,b.goals),feedbackSent:{...(a.feedbackSent||{}),...(b.feedbackSent||{}),...(n.feedbackSent||{})},fbSnap:(()=>{const o={...(a.fbSnap||{})};Object.entries(b.fbSnap||{}).forEach(([k,v])=>{if(!o[k]||(v.at||'')>(o[k].at||''))o[k]=v;});return o;})(),plans:mergePlans(a.plans,b.plans),coefs:((a.coefs||{}).updatedAt||0)>=((b.coefs||{}).updatedAt||0)?(a.coefs||b.coefs||null):b.coefs,archive:mergeArchive(a.archive,b.archive),schedule:(((a.schedule||{}).updatedAt||0)>=((b.schedule||{}).updatedAt||0)?a.schedule:b.schedule)||null,settings:(((a.settings||{}).updatedAt||0)>=((b.settings||{}).updatedAt||0)?a.settings:b.settings)||null,deleted,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  return{checks:n.checks||{},rhythmChecks:n.rhythmChecks||{},rhythmWeek:n.rhythmWeek||null,meetingsDone:n.meetingsDone||{},meetings:mergeList(a.meetings,b.meetings),goals:mergeList(a.goals,b.goals),kudos:mergeList(a.kudos,b.kudos),feedbackSent:{...(a.feedbackSent||{}),...(b.feedbackSent||{}),...(n.feedbackSent||{})},fbSnap:(()=>{const o={...(a.fbSnap||{})};Object.entries(b.fbSnap||{}).forEach(([k,v])=>{if(!o[k]||(v.at||'')>(o[k].at||''))o[k]=v;});return o;})(),plans:mergePlans(a.plans,b.plans),coefs:((a.coefs||{}).updatedAt||0)>=((b.coefs||{}).updatedAt||0)?(a.coefs||b.coefs||null):b.coefs,archive:mergeArchive(a.archive,b.archive),schedule:(((a.schedule||{}).updatedAt||0)>=((b.schedule||{}).updatedAt||0)?a.schedule:b.schedule)||null,settings:(((a.settings||{}).updatedAt||0)>=((b.settings||{}).updatedAt||0)?a.settings:b.settings)||null,deleted,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
 }
 function applyState(st){
   S.checks=st.checks||{};S.rhythmChecks=st.rhythmChecks||{};S.rhythmWeek=st.rhythmWeek||S.rhythmWeek;
-  M_LOGS=st.meetings||[];M_DONE=st.meetingsDone||{};M_DELETED=st.deleted||[];FB_SENT=st.feedbackSent||{};FB_SNAP=st.fbSnap||{};G_GOALS=st.goals||[];P_PLANS=st.plans||{};P_COEFS=st.coefs||null;A_ARCH=mergeArchive(A_ARCH,st.archive);M_SCHED=st.schedule||M_SCHED;if(st.settings&&(!CFG||(st.settings.updatedAt||0)>=(CFG.updatedAt||0))){CFG=st.settings;applySettings();}S.stateAt=st.updatedAt||0;
+  M_LOGS=st.meetings||[];M_DONE=st.meetingsDone||{};M_DELETED=st.deleted||[];FB_SENT=st.feedbackSent||{};FB_SNAP=st.fbSnap||{};G_GOALS=st.goals||[];KUDOS=st.kudos||[];P_PLANS=st.plans||{};P_COEFS=st.coefs||null;A_ARCH=mergeArchive(A_ARCH,st.archive);M_SCHED=st.schedule||M_SCHED;if(st.settings&&(!CFG||(st.settings.updatedAt||0)>=(CFG.updatedAt||0))){CFG=st.settings;applySettings();}S.stateAt=st.updatedAt||0;
 }
 let _pushTimer=null,_pulling=false;
 function schedulePush(){if(!syncCfg())return;clearTimeout(_pushTimer);_pushTimer=setTimeout(pushState,1500);}
@@ -1712,6 +1770,7 @@ function applyData(d){
   M_DONE=st.meetingsDone||{};
   M_DELETED=st.deleted||[];
   G_GOALS=Array.isArray(st.goals)?st.goals:[];
+  KUDOS=Array.isArray(st.kudos)?st.kudos:[];
   FB_SENT=st.feedbackSent||{};
   FB_SNAP=st.fbSnap||{};
   P_PLANS=st.plans&&typeof st.plans==='object'?st.plans:{};
@@ -3309,7 +3368,7 @@ function agendaHTML(name){
   const sec=(t,arr,cls)=>arr.length?`<div class="ag-s${cls?' '+cls:''}"><div class="ag-t">${t}</div><ul>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
   const body=(a.last?sec(`🔁 Минула зустріч ${new Date(a.last.date).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})} — перевірити`,[a.last.agree||a.last.discuss||'—',...(a.last.deadline?['Дедлайн: '+a.last.deadline]:[])],'ag-last'):'<div class="ag-s"><div class="ag-t">🔁 Це перша зустріч у журналі</div></div>')
     +sec('📅 План',a.plan)+sec('👍 Що виходить',a.good)+sec('🎯 Над чим працюємо',a.weak)+sec('🎯 Цілі',a.goals)+sec('❓ Питання для розмови',a.qs);
-  return`<div class="ag"><div class="ag-h"><b>Повістка</b><div class="pills" style="margin:0"><button class="pill" onclick="agendaCopy()">Скопіювати</button><button class="pill" onclick="agendaToForm()">У «Обговорили»</button></div></div>${body}</div>`;
+  return`<div class="ag"><div class="ag-h"><b>Повістка</b><div class="pills" style="margin:0"><button class="pill on" onclick="mrStart(document.getElementById('m-f-seller').value)">▶ Режим зустрічі</button><button class="pill" onclick="agendaCopy()">Скопіювати</button><button class="pill" onclick="agendaToForm()">У «Обговорили»</button></div></div>${body}</div>`;
 }
 function agendaRefresh(){const sel=document.getElementById('m-f-seller'),box=document.getElementById('m-agenda');if(sel&&box)box.innerHTML=M_EDIT_ID?'':agendaHTML(sel.value);}
 function agendaCopy(){const n=document.getElementById('m-f-seller').value;navigator.clipboard.writeText(agendaText(n)).then(()=>toast('Повістку скопійовано','ok'),()=>toast('Не вдалося скопіювати','err'));}
@@ -3590,7 +3649,8 @@ function drawSellerShort(name){
   const hasPlan=!!(x&&(x.dpt||x.acc));
   const praise=kpiStrong(D.K,name,2);
   const actLines=D.action?cvWrap(document.createElement('canvas').getContext('2d'),D.action.text,W-pad*2-150,`800 44px ${F}`):[];
-  const H=300+(D.action?150+actLines.length*54+40:0)+(hasPlan?330:0)+(kd.length?70+Math.ceil(kd.length/4)*190:0)+(praise.length?130:0)+50;
+  const ph=D.action&&!D.action.good?phraseForSeller(name):null,phLines=ph?cvWrap(document.createElement('canvas').getContext('2d'),`«${ph.say}»`,W-pad*2-60,`600 32px ${F}`).slice(0,4):[];
+  const H=300+(D.action?150+actLines.length*54+40:0)+(ph?110+phLines.length*44:0)+(hasPlan?330:0)+(kd.length?70+Math.ceil(kd.length/4)*190:0)+(praise.length?130:0)+50;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   g.fillStyle='#F4F5F7';g.fillRect(0,0,W,H);
   // шапка
@@ -3611,6 +3671,11 @@ function drawSellerShort(name){
     actLines.forEach((l,i)=>cvText(g,l,pad+140,y+92+i*54,`800 44px ${F}`,'#16171B'));
     cvText(g,D.action.sub,pad+140,y+92+actLines.length*54+4,`700 30px ${F}`,D.action.good?'#1E6B33':'#B4520F',W-pad*2-160);
     y+=bh+40;}
+  // фраза для клієнта
+  if(ph){const bh=90+phLines.length*44;g.fillStyle='#FFFFFF';rr(g,pad-8,y-10,W-pad*2+16,bh,32);g.fill();
+    cvText(g,'💬 СПРОБУЙ СКАЗАТИ ТАК',pad+24,y+34,`800 24px ${F}`,'#0A7A43');
+    phLines.forEach((l,i)=>cvText(g,l,pad+24,y+84+i*44,`600 32px ${F}`,'#16171B'));
+    y+=bh+30;}
   // план
   if(hasPlan){
     const ring=(cx,lbl,plan,fact,p)=>{if(!plan)return;cvRing(g,cx,y+120,100,26,p?p.pct:0,p?p.expected/plan:null,paceCol(p));
@@ -3644,6 +3709,290 @@ function fbCardOpen(n,btn){
   const t=btn?fbText(btn):'',fn=n.replace(/[^\wа-яіїєґ]+/gi,'-');
   imgPreview(`Картка: ${n}`,short||full,`kartka-${fn}.png`,t,full&&short?[{l:'Коротка',url:short,f:`kartka-${fn}.png`},{l:'Детальна',url:full,f:`kartka-detalno-${fn}.png`}]:null);
   fbMark(n);
+}
+
+
+// ═══ ФРАЗИ ДО СЛАБКИХ KPI: не тільки «що», а й «як сказати клієнту» ═══
+const PHRASES={
+  sm_basket:{say:'Екран — найдорожча деталь. Давайте одразу наклеїмо скло і підберемо чохол, поки телефон новий — це 2 хвилини.',when:'до оплати, поки клієнт тримає телефон у руках',drill:'рольова гра з колегою: 5 покупців поспіль, у кожного своя відмова'},
+  lt_basket:{say:'Спробуйте мишку — з нею працювати вдвічі швидше, ніж з тачпадом. А в чому носитимете ноутбук?',when:'поки клієнт дивиться ноутбук на вітрині',drill:'дай колезі «купити» ноутбук і запропонуй комплект за 30 секунд'},
+  tab_basket:{say:'Планшет найчастіше падає з рук. Чохол-книжка і скло — і він виглядатиме як новий і через рік.',when:'одразу після вибору моделі',drill:'підготуй 2 готові комплекти на вітрині'},
+  tv_basket:{say:'Де стоятиме телевізор — на стіні чи на тумбі? Якщо на стіні, кріплення краще взяти одразу, щоб майстер повісив за один виїзд.',when:'на початку розмови, коли з’ясовуєш розмір',drill:'запам’ятай 3 кріплення під популярні діагоналі'},
+  vpt_basket:{say:'Щоб запустити перше прання одразу після встановлення — візьміть засіб, він підходить саме для цієї машини.',when:'при оформленні, поки клієнт ще біля каси',drill:'постав засоби поруч із пральними — показуй рукою'},
+  chem_core:{say:'До нової техніки — засіб для догляду, щоб вона довше була як нова. Він недорогий, а вистачить на пів року.',when:'наприкінці консультації, до оплати',drill:'вибери 2 засоби-«хіти» і знай їх ціну напам’ять'},
+  acc_pct:{say:'Щоб користуватися з першого дня, до цієї техніки зазвичай беруть ось це — показати?',when:'поки клієнт ще обирає техніку, а не на касі',drill:'правило «техніка + 2 аксесуари» для кожного покупця сьогодні'},
+  dpt_pct:{say:'А для дому що ще плануєте оновити? Зараз на це хороші умови.',when:'після основної покупки',drill:'знай 3 актуальні акції ДПТ на тиждень'},
+  pl_dpt:{say:'Давайте підберу модель, яка прослужить довше, — різниця в ціні невелика, а користі більше.',when:'коли клієнт вагається між двома моделями',drill:'вибери 3 категорії плану, де бракує штук, і підходь першим до цих вітрин'},
+  pl_acc:{say:'До цієї покупки зазвичай беруть ось це — показати, як працює?',when:'до кожної покупки техніки',drill:'кожному покупцю — хоча б одна пропозиція аксесуара'},
+};
+const PHRASE_KEYS=Object.keys(PHRASES);
+function phraseFor(k){const p=PHRASES[k];if(!p)return null;const o=((CFG&&CFG.phrases)||{})[k];return o?{...p,say:o}:p;}
+// фраза до головної дії продавця (або до найслабшого KPI)
+function phraseForSeller(name){
+  const K=kpiNow(),act=fbAction(K,name,planPrFor(planDefaultMonth()));
+  if(act&&!act.good&&phraseFor(act.k))return{k:act.k,...phraseFor(act.k)};
+  const w=kpiWeak(K,name,3).find(x=>phraseFor(x.d.k));
+  return w?{k:w.d.k,...phraseFor(w.d.k)}:null;
+}
+function fbWithPhrase(text,name){
+  const p=text&&phraseForSeller(name);if(!p)return text;
+  const L=text.split('\n'),last=L.pop();
+  return[...L,`💬 Спробуй сказати так: «${p.say}»`,'',last].join('\n').replace(/\n{3,}/g,'\n\n');
+}
+function cfgSetPhrase(k,v){v=String(v||'').trim();cfgEdit(c=>{c.phrases=c.phrases||{};if(!v||v===PHRASES[k].say)delete c.phrases[k];else c.phrases[k]=v;});toast('Фразу збережено','ok');}
+function renderPhrasesCard(){
+  const lbl=k=>{const d=KPI_DEFS.find(x=>x.k===k);return d?d.label:k;};
+  return`<section class="card"><div class="card-h"><span class="card-t">Фрази для продавців</span><span class="panel-note">потрапляють у фідбек, картку і зустріч 1:1</span></div>
+    <div class="cfg-list">${PHRASE_KEYS.map(k=>{const p=phraseFor(k),own=!!((CFG&&CFG.phrases)||{})[k];return`<div class="ph-row"><div class="ph-h"><span>${KPI_ICO[k]||'💬'}</span><b>${esc(lbl(k))}</b>${own?`<button class="pill" onclick="cfgSetPhrase(${js(k)},'')">Як було</button>`:''}</div>
+      <textarea class="fb-text" rows="2" onchange="cfgSetPhrase(${js(k)},this.value)">${esc(p.say)}</textarea><small>✅ Коли: ${esc(p.when)}</small></div>`;}).join('')}</div>
+    <p class="cfg-note">Перепиши фразу своїми словами — так, як говорять у вашому магазині. Зберігається, коли виходиш із поля.</p></section>`;
+}
+
+// ═══ ПОХВАЛА: сайт підказує, кого і за що похвалити, і малює картинку ═══
+let KUDOS=[];
+const lc1=t=>{t=String(t||'');return/^[A-ZА-ЯІЇЄҐ]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);};
+const KUDOS_ICO=['🏆','👏','🔥','💪','⭐','🤝','🚀','🎯'];
+function kudosSuggest(){
+  const acc=accNow(),pr=planPrFor(planDefaultMonth()),K=kpiNow(),out=[];
+  const team=teamNames(),fullOf=n=>(allSellerNames().find(x=>x[0]===n)||[])[1]||n;
+  // №1 у команді за KPI
+  K.defs.filter(d=>d.kind==='pct'&&!d.info).forEach(d=>{
+    const L=K.rows.filter(r=>r.v[d.k]!=null).sort((p,q)=>q.v[d.k]-p.v[d.k]);
+    if(L.length<4)return;const r=L[0];if(r.t[d.k]!=='hi'&&r.t[d.k]!=='ok')return;
+    out.push({seller:r.name,ico:'🥇',big:kpiVal(d,r.v[d.k]),label:lc1(d.label.replace(/^Проникнення АСС/,'аксесуари')),sub:`1 місце з ${L.length} · магазин ${kpiVal(d,K.store[d.k])}`,head:'найкращий результат у команді',w:3+r.v[d.k]/(K.store[d.k]||1)});
+  });
+  // досягнуті цілі
+  G_GOALS.filter(g=>g.status==='active').forEach(g=>{const x=goalLine(g,curMain(),acc);if(!x.reached)return;
+    out.push({seller:g.seller,ico:'🎯',big:goalFmt(g.metric,x.cur),label:lc1(x.metric.label),sub:`ціль ${goalFmt(g.metric,g.target)} виконана`,head:'ціль досягнута',w:5});});
+  // ріст з минулого фідбеку
+  Object.keys(FB_SNAP).forEach(n=>{try{const ex=fbExtras(n,curMain(),acc,pr,FB_SNAP[n]);
+    const d=ex.delta.filter(z=>z.good&&z.to-z.from>=.05&&!/^pl_/.test(z.k)).sort((p,q)=>(q.to-q.from)-(p.to-p.from))[0];
+    if(d)out.push({seller:n,ico:'📈',big:`${d.fromT} → ${d.toT}`,label:d.label,sub:`з ${ex.since} — +${Math.round((d.to-d.from)*100)} п.п.`,head:'помітний ріст',w:2+(d.to-d.from)*10});}catch(e){}});
+  // випереджає план
+  (pr&&pr.rows||[]).forEach(x=>[['ДПТ',x.dptPace],['АСС+Home',x.accPace]].forEach(([l,p])=>{if(p&&p.pace>=1.08)
+    out.push({seller:x.name,ico:'🚀',big:planPct(p.pct),label:`плану ${l}`,sub:`випереджає графік на ${Math.round((p.pace-1)*100)}%`,head:'попереду графіка',w:1+p.pace});}));
+  // по одному найкращому приводу на продавця; кого хвалили останні 3 дні — в кінець
+  const best=new Map();
+  out.filter(o=>team.includes(o.seller)||!team.length).sort((p,q)=>q.w-p.w).forEach(o=>{if(!best.has(o.seller))best.set(o.seller,o);});
+  const recent=n=>{const d=kudosDays(n);return d!=null&&d<3?1:0;};
+  return[...best.values()].sort((p,q)=>recent(p.seller)-recent(q.seller)||q.w-p.w).map(o=>({...o,full:fullOf(o.seller)}));
+}
+const kudosDays=n=>{const k=KUDOS.filter(x=>x.seller===n).sort((a,b)=>b.at.localeCompare(a.at))[0];return k?Math.floor((Date.now()-new Date(k.at))/864e5):null;};
+function drawKudos(o){
+  const F=CV_F(),W=1080,H=1180,g=document.createElement('canvas');g.width=W;g.height=H;const x=g.getContext('2d');
+  const gr=x.createLinearGradient(0,0,W,H);gr.addColorStop(0,'#3DDC84');gr.addColorStop(1,'#168A4E');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(W-80,120,260,0,7);x.fill();x.beginPath();x.arc(60,H-60,200,0,7);x.fill();
+  cvText(x,o.ico||'🏆',W/2,210,`190px ${F}`,'#000',0,'center');
+  const first=(o.full||o.seller).split(/\s+/)[1]||o.full||o.seller;
+  cvWrap(x,`${first}, ${o.head||'дякую!'}`.toUpperCase(),W-160,`800 40px ${F}`).slice(0,2).forEach((l,i)=>cvText(x,l,W/2,400+i*52,`800 40px ${F}`,'#EFFFF5',0,'center'));
+  let y=o.big?520:470;
+  if(o.big){const fs=o.big.length>8?120:170;cvText(x,o.big,W/2,y+fs/2,`800 ${fs}px ${F}`,'#FFFFFF',W-120,'center');y+=fs+40;}
+  cvWrap(x,o.label||'',W-160,`800 50px ${F}`).slice(0,3).forEach((l,i)=>cvText(x,l,W/2,y+i*62,`800 50px ${F}`,'#FFFFFF',0,'center'));
+  y+=Math.min(3,cvWrap(x,o.label||'',W-160,`800 50px ${F}`).length)*62+30;
+  if(o.sub){x.font=`700 34px ${F}`;const w=Math.min(W-120,x.measureText(o.sub).width+70);x.fillStyle='rgba(255,255,255,.2)';rr(x,(W-w)/2,y,w,76,38);x.fill();
+    cvText(x,o.sub,W/2,y+39,`700 34px ${F}`,'#FFFFFF',W-160,'center');y+=110;}
+  cvText(x,'ДМ2 Мост-2 · '+new Date().toLocaleDateString('uk-UA',{day:'numeric',month:'long'}),W/2,H-50,`600 26px ${F}`,'rgba(255,255,255,.75)',0,'center');
+  return g.toDataURL('image/png');
+}
+function kudosOpen(o){
+  if(!o||!o.seller)return;
+  const url=drawKudos(o),fn=o.seller.replace(/[^\wа-яіїєґ]+/gi,'-');
+  const first=(o.full||o.seller).split(/\s+/)[1]||o.seller;
+  imgPreview(`Похвала: ${o.seller}`,url,`pokhvala-${fn}.png`,`${first}, ${o.big?o.big+' — ':''}${o.label||''}! ${o.ico||'👏'} Дякую, так тримати!`.replace(/ +/g,' '));
+  if(!S.viewMonth){KUDOS.push({id:'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),seller:o.seller,at:new Date().toISOString(),text:[o.big,o.label].filter(Boolean).join(' '),updatedAt:Date.now()});saveState();}
+}
+let KUDOS_SUG=[];
+function kudosOpenIdx(i){kudosOpen(KUDOS_SUG[i]);setTimeout(render,300);}
+function kudosCustom(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const seller=v('kd-seller'),label=v('kd-text').trim();
+  if(!seller||!label){toast('Обери продавця і напиши, за що хвалиш','err');return;}
+  kudosOpen({seller,full:(allSellerNames().find(x=>x[0]===seller)||[])[1]||seller,ico:v('kd-ico')||'👏',big:v('kd-big').trim(),label,head:'дякую!',sub:''});setTimeout(render,300);
+}
+function renderKudos(){
+  KUDOS_SUG=kudosSuggest();
+  const team=teamNames(),fd=d=>d==null?'':d===0?'сьогодні':d+' дн. тому';
+  const sug=KUDOS_SUG.slice(0,9).map((o,i)=>{const d=kudosDays(o.seller);return`<div class="kd-card"><div class="kd-ico">${o.ico}</div><div class="kd-tx"><b>${esc(o.seller)}</b><span>${esc(o.big)} · ${esc(o.label)}</span><small>${esc(o.sub)}${d!=null&&d<7?` · <i>хвалили ${fd(d)}</i>`:''}</small></div><button class="btn-tag" onclick="kudosOpenIdx(${i})">🖼 Картка</button></div>`;}).join('');
+  const nobody=team.filter(n=>{const d=kudosDays(n);return d==null||d>30;});
+  return`<p class="q-meta">Похвала працює, коли вона швидка і конкретна: одна цифра і «дякую». Сайт сам знаходить приводи у звітах. Картинку — продавцю в Telegram або в чат команди.</p>
+    ${sug?`<div class="kd-grid">${sug}</div>`:'<div class="empty" style="padding:24px">У звітах поки немає явних приводів. Похвали за те, що бачиш у залі, — форма нижче.</div>'}
+    <section class="card" style="margin-top:16px"><div class="card-h"><span class="card-t">Своя похвала — за те, що бачив у залі</span></div><div class="kd-form">
+      <select id="kd-seller" class="m-select">${team.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}</select>
+      <select id="kd-ico" class="m-select">${KUDOS_ICO.map(e=>`<option>${e}</option>`).join('')}</select>
+      <input id="kd-big" class="m-input" placeholder="Цифра (необов’язково), напр. 5 шт">
+      <input id="kd-text" class="m-input" placeholder="За що: напр. зібрав комплект до кожного ноутбука">
+      <button class="btn-tag" onclick="kudosCustom()">🖼 Зробити картку</button></div></section>
+    ${nobody.length?`<p class="q-meta">Більше місяця без похвали: <b>${nobody.map(esc).join(', ')}</b>.</p>`:''}`;
+}
+
+// ═══ БАЛАНС ФІДБЕКУ: з ким давно не говорили і кого тільки критикуємо ═══
+function balanceData(){
+  const now=Date.now(),days=t=>t?Math.floor((now-new Date(t))/864e5):null;
+  const sug=kudosSuggest();
+  return teamNames().map(n=>{
+    const logs=M_LOGS.filter(l=>l.seller===n).sort((a,b)=>new Date(b.date)-new Date(a.date)),last=logs[0];
+    const k30=KUDOS.filter(k=>k.seller===n&&now-new Date(k.at)<30*864e5).length;
+    const chk=last&&last.check?new Date(last.check+'T23:59'):null;
+    const agr=last&&last.agree?{text:last.agree,late:chk&&chk<new Date()&&!last.result,check:last.check}:null;
+    const strong=(()=>{const s=sug.find(o=>o.seller===n);if(s)return`${s.label} ${s.big}`;const w=kpiStrong(kpiNow(),n,1)[0];return w?`${w.d.short} ${kpiVal(w.d,w.v)}`:null;})();
+    return{n,fb:days(FB_SENT[n]),mt:last?days(last.date):null,k30,kd:kudosDays(n),agr,strong,mood:last&&last.mood};
+  });
+}
+function renderBalance(){
+  const B=balanceData();if(!B.length)return renderEmptyState();
+  const chip=(d,ok,warn)=>d==null?'<span class="bl-c lo">ніколи</span>':`<span class="bl-c ${d<=ok?'ok':d<=warn?'am':'lo'}">${d===0?'сьогодні':d+' дн'}</span>`;
+  const MOOD=['','😣','😕','😐','🙂','😄'];
+  const rows=B.sort((a,b)=>((b.mt??999)-(a.mt??999))).map(b=>`<div class="bl-row">
+    <div class="bl-n"><div class="sched-avatar" style="background:${sellerColor(b.n)}">${mSellerInitials(b.n)}</div><b>${esc(b.n)}</b>${b.mood?`<span title="настрій на останній 1:1">${MOOD[b.mood]}</span>`:''}</div>
+    <div class="bl-k"><small>Фідбек</small>${chip(b.fb,7,14)}</div>
+    <div class="bl-k"><small>1:1</small>${chip(b.mt,10,20)}</div>
+    <div class="bl-k"><small>👏 за 30 дн</small><span class="bl-dots">${b.k30?'<i></i>'.repeat(Math.min(5,b.k30)):'<span class="bl-c lo">0</span>'}</span></div>
+    <div class="bl-a">${b.agr?`<small>Домовленість${b.agr.check?` · перевірка ${b.agr.check.split('-').reverse().slice(0,2).join('.')}`:''}</small><span class="${b.agr.late?'bl-late':''}">${esc(b.agr.text.split('\n')[0].slice(0,90))}</span>`:'<small>Домовленості немає</small>'}</div>
+    <div class="bl-btn"><button class="pill" onclick="mrStart(${js(b.n)})">▶ 1:1</button>${b.strong?`<button class="pill" onclick="S.fbTab='kudos';render()">👏</button>`:''}</div></div>`).join('');
+  const warn=B.filter(b=>(b.kd==null||b.kd>21)&&b.strong).slice(0,3).map(b=>`<div class="bl-warn">⚠️ <b>${esc(b.n)}</b>: давно без похвали. Є за що: <b>${esc(b.strong)}</b>. <a href="#" onclick="S.fbTab='kudos';render();return false">Похвалити</a></div>`).join('');
+  const late=B.filter(b=>b.mt==null||b.mt>20).map(b=>b.n);
+  return`<p class="q-meta">Хороший ритм: фідбек щотижня після звіту, 1:1 раз на 1–2 тижні, похвала частіше, ніж зауваження.</p>${warn}
+    ${late.length?`<div class="bl-warn">🗓 Давно без 1:1: <b>${late.map(esc).join(', ')}</b></div>`:''}
+    <div class="bl-list">${rows}</div>`;
+}
+
+// ═══ РЕЖИМ ЗУСТРІЧІ 1:1: 5 кроків, таймер і підказки ═══
+let MR=null,_mrTimer=null;
+const MR_STEPS=['Як ти?','Минула домовленість','Цифри','Що заважає · чим допомогти','Домовленість'];
+const MR_TIPS=[
+  'Почни з людини, а не з цифр: 1–2 хвилини. Якщо настрій 1–2 — спершу розберись із цим, цифри почекають.',
+  'Спершу спитай: «Як вийшло з домовленістю?» — нехай оцінить сам. Виконано — обов’язково похвали.',
+  'Спершу 1–2 сильні сторони, потім одна зона росту. Спитай «як думаєш, чому?» і помовч 5 секунд.',
+  'Говорить продавець, ти слухаєш (70/30). Записуй його словами, не сперечайся.',
+  'Одна дія, яку видно у звіті. Нехай продавець сформулює сам. Перевірка — на наступному 1:1.'];
+const MR_ASK=['Що заважає це робити щодня?','Що мені зробити, щоб тобі було легше?','Який клієнт цього тижня був найважчим?','Чого хочеш навчитися наступним?','Що б ти змінив у роботі магазину?'];
+function mrStart(name){
+  if(archGuard('Зустріч 1:1'))return;
+  mCloseModal();
+  const team=teamNames();name=name||team[0];if(!name){toast('Немає продавців','warn');return;}
+  const a=agendaData(name),K=kpiNow(),act=fbAction(K,name,planPrFor(planDefaultMonth()));
+  const metrics=goalMetricsFor(accNow()),mk=act&&!act.good&&metrics.find(m=>m.k===act.k)?act.k:'';
+  const d=new Date();d.setDate(d.getDate()+7);
+  MR={seller:name,step:0,t0:Date.now(),mood:0,moodNote:'',prev:'',nums:'',block:'',agree:act&&!act.good?`${act.text}`:'',metric:mk,target:'',check:d.toISOString().slice(0,10),a,act,saved:null};
+  if(mk){const cur=goalCurrent({seller:name,metric:mk},curMain(),accNow());const st=accNow()&&accNow().store&&accNow().store[mk];if(cur!=null)MR.target=Math.round(Math.min(.95,Math.max(cur+.05,st||0))*100);}
+  document.getElementById('mrWrap')?.remove();
+  const w=document.createElement('div');w.id='mrWrap';w.className='mr-wrap';document.body.appendChild(w);
+  clearInterval(_mrTimer);_mrTimer=setInterval(mrTick,1000);mrRender();
+}
+function mrTick(){const e=document.getElementById('mrTimer');if(!e||!MR){clearInterval(_mrTimer);return;}const s=Math.floor((Date.now()-MR.t0)/1000);e.textContent=`⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;e.classList.toggle('over',s>15*60);}
+function mrClose(){if(MR&&!MR.saved&&MR.step>0&&!confirm('Закрити зустріч без збереження?'))return;clearInterval(_mrTimer);MR=null;document.getElementById('mrWrap')?.remove();render();}
+function mrKeep(){if(!MR)return;const v=id=>{const e=document.getElementById(id);return e?e.value:null;};
+  [['mr-mood-note','moodNote'],['mr-nums','nums'],['mr-block','block'],['mr-agree','agree'],['mr-metric','metric'],['mr-target','target'],['mr-check','check']].forEach(([id,k])=>{const x=v(id);if(x!=null)MR[k]=x;});}
+function mrGo(i){mrKeep();MR.step=Math.max(0,Math.min(MR_STEPS.length-1,i));mrRender();}
+function mrSet(k,v){mrKeep();MR[k]=v;mrRender();}
+function mrAsk(q){mrKeep();MR.block=(MR.block?MR.block.replace(/\s+$/,'')+'\n':'')+'❓ '+q+' — ';mrRender();const t=document.getElementById('mr-block');if(t){t.focus();t.selectionStart=t.selectionEnd=t.value.length;}}
+function mrSeller(n){mrKeep();const step=MR.step,t0=MR.t0;mrStart(n);MR.step=step;MR.t0=t0;mrRender();}
+function mrRender(){
+  const w=document.getElementById('mrWrap');if(!w||!MR)return;
+  const a=MR.a,n=MR.seller,last=a.last,MOOD=['😣','😕','😐','🙂','😄'];
+  const chips=(arr,cls)=>arr.map(x=>`<span class="mr-chip ${cls}">${esc(x)}</span>`).join('');
+  let body='';
+  if(MR.saved){
+    const g=MR.saved;
+    body=`<div class="mr-done"><div style="font-size:56px">🤝</div><h3>Зустріч збережено</h3><p>${esc(g.agree||'')}</p>
+      <div class="mr-acts"><button class="btn-tag" onclick="agreeCardOpen(${js(g.id)})">🖼 Картка «Наша домовленість»</button>
+      ${MR.prev==='yes'?`<button class="pill" onclick="mrKudos()">👏 Похвалити за виконану домовленість</button>`:''}
+      <button class="pill" onclick="mrClose()">Закрити</button></div></div>`;
+  }else if(MR.step===0){
+    body=`<div class="mr-mood">${MOOD.map((e,i)=>`<button class="${MR.mood===i+1?'on':''}" onclick="mrSet('mood',${i+1})" aria-label="настрій ${i+1}">${e}</button>`).join('')}</div>
+      <textarea id="mr-mood-note" class="m-textarea" placeholder="Що нового, як справи (необов’язково)">${esc(MR.moodNote)}</textarea>`;
+  }else if(MR.step===1){
+    if(!last)body=`<div class="mr-box">Це перша зустріч у журналі. Розкажи, як проходитимуть 1:1: раз на 1–2 тижні, 15 хвилин, про розвиток продавця, а не про контроль.</div>`;
+    else{const gl=last.goalId&&G_GOALS.find(g=>g.id===last.goalId),x=gl&&goalLine(gl,curMain(),accNow());
+      body=`<div class="mr-box"><small>${new Date(last.date).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})} домовились:</small><b>${esc(last.agree||last.discuss||'—')}</b>
+        ${x?`<div class="mr-prog"><span>${esc(x.metric.label)}</span><span>${gl.start==null?'—':goalFmt(gl.metric,gl.start)} → <b>${x.cur==null?'—':goalFmt(gl.metric,x.cur)}</b> з ${goalFmt(gl.metric,gl.target)}</span></div><div class="goal-bar"><i style="width:${Math.round(Math.min(1,x.progress||0)*100)}%"></i></div>`:''}</div>
+        <div class="mr-res">${[['yes','✅ Виконано'],['part','🟡 Частково'],['no','❌ Ні']].map(([k,l])=>`<button class="pill${MR.prev===k?' on':''}" onclick="mrSet('prev','${k}')">${l}</button>`).join('')}</div>`;}
+  }else if(MR.step===2){
+    const ph=phraseForSeller(n);
+    body=`${a.good.length?`<div class="mr-lbl">👍 Що виходить</div>${chips(a.good,'ok')}`:''}
+      ${MR.act&&!MR.act.good?`<div class="mr-lbl">🎯 Головне</div><span class="mr-chip lo">${MR.act.ico} ${esc(MR.act.text)} — ${esc(MR.act.sub)}</span>`:''}
+      ${a.weak.length?`<div class="mr-lbl">Над чим працюємо</div>${chips(a.weak.slice(0,3),'avg')}`:''}
+      ${a.plan.length?`<div class="mr-lbl">📅 План</div>${chips(a.plan.slice(0,2),'avg')}`:''}
+      ${a.qs[0]?`<div class="mr-q">❓ ${esc(a.qs[0])}</div>`:''}
+      ${ph?`<div class="mr-ph"><b>💬 Фраза для клієнта:</b> «${esc(ph.say)}»<small>✅ Коли: ${esc(ph.when)} · 🎭 Тренування: ${esc(ph.drill)}</small></div>`:''}
+      <div class="mr-acts"><button class="pill" onclick="fbCardOpen(${js(n)})">🖼 Показати картку продавцю</button></div>
+      <textarea id="mr-nums" class="m-textarea" placeholder="Що сказав продавець про свої цифри">${esc(MR.nums)}</textarea>`;
+  }else if(MR.step===3){
+    body=`<div class="mr-asks">${MR_ASK.map(q=>`<button class="pill" onclick="mrAsk(${JSON.stringify(q).replace(/"/g,'&quot;')})">${esc(q)}</button>`).join('')}</div>
+      <textarea id="mr-block" class="m-textarea" style="min-height:130px" placeholder="Його словами: що заважає, чого бракує, чим допомогти">${esc(MR.block)}</textarea>`;
+  }else{
+    const ms=goalMetricsFor(accNow());
+    body=`<label class="m-form-label">🤝 Одна дія до наступної зустрічі</label><textarea id="mr-agree" class="m-textarea" placeholder="Напр.: питати «чим заряджаєте зараз?» кожного покупця смартфона">${esc(MR.agree)}</textarea>
+      <label class="m-form-label">📏 Як перевіримо (показник зі звіту, необов’язково)</label>
+      <div class="mr-row"><select id="mr-metric" class="m-select"><option value="">— без показника —</option>${ms.map(m=>`<option value="${m.k}"${m.k===MR.metric?' selected':''}>${esc(m.label)}</option>`).join('')}</select>
+        <input id="mr-target" class="m-input" inputmode="decimal" placeholder="ціль, %" value="${esc(MR.target)}" style="max-width:110px"></div>
+      <label class="m-form-label">📅 Дата перевірки</label><input id="mr-check" type="date" class="m-input" value="${esc(MR.check)}">`;
+  }
+  const s=MR.step;
+  w.innerHTML=`<div class="mr-box-w">
+    <div class="mr-top"><div class="sched-avatar" style="background:${sellerColor(n)}">${mSellerInitials(n)}</div>
+      <div class="mr-who"><select class="mr-sel" onchange="mrSeller(this.value)">${teamNames().map(t=>`<option${t===n?' selected':''}>${esc(t)}</option>`).join('')}</select><small>${a.count?`${a.count+1}-а зустріч · минула ${new Date(last.date).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})}`:'перша зустріч'}</small></div>
+      <div class="mr-timer" id="mrTimer">⏱ 00:00</div><button class="x-btn" onclick="mrClose()" aria-label="Закрити">✕</button></div>
+    ${MR.saved?'':`<div class="mr-steps">${MR_STEPS.map((t,i)=>`<button class="${i<s?'done':i===s?'now':''}" onclick="mrGo(${i})" title="${t}"><i>${i<s?'✓':i+1}</i><span>${t}</span></button>`).join('')}</div>
+    <h3 class="mr-h">${s+1}. ${MR_STEPS[s]}</h3><div class="mr-tip">💡 ${MR_TIPS[s]}</div>`}
+    <div class="mr-body">${body}</div>
+    ${MR.saved?'':`<div class="m-btn-row">${s?`<button class="m-btn m-btn-cancel" onclick="mrGo(${s-1})">← Назад</button>`:'<span></span>'}${s<MR_STEPS.length-1?`<button class="m-btn m-btn-primary" onclick="mrGo(${s+1})">Далі →</button>`:`<button class="m-btn m-btn-primary" onclick="mrSave()">Зберегти зустріч</button>`}</div>`}
+  </div>`;
+  mrTick();
+}
+function mrKudos(){const l=MR&&MR.a.last;if(!l)return;kudosOpen({seller:MR.seller,full:MR.a.full,ico:'🤝',label:'домовленість виконана: '+(l.agree||'').split('\n')[0].slice(0,70),head:'слово тримаєш',sub:''});}
+function mrSave(){
+  mrKeep();const n=MR.seller,last=MR.a.last,MOOD=['','😣','😕','😐','🙂','😄'];
+  if(!MR.agree.trim()&&!confirm('Домовленість порожня. Зберегти все одно?'))return;
+  const RES={yes:'виконано ✅',part:'частково 🟡',no:'не виконано ❌'};
+  const lines=[MR.mood?`Настрій: ${MOOD[MR.mood]}${MR.moodNote?' — '+MR.moodNote:''}`:(MR.moodNote?'Як справи: '+MR.moodNote:''),
+    last&&MR.prev?`Минула домовленість: ${RES[MR.prev]}`:'',
+    MR.act&&!MR.act.good?`Цифри: ${MR.act.text} (${MR.act.sub})`:'',MR.nums?'Про цифри: '+MR.nums:'',MR.block?'Що заважає / допомога:\n'+MR.block:''].filter(Boolean);
+  let goalId=null;const t=parseFloat(String(MR.target).replace(',','.'));
+  if(MR.metric&&isFinite(t)){const cur=goalCurrent({seller:n,metric:MR.metric},curMain(),accNow());goalId='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+    G_GOALS.push({id:goalId,seller:n,metric:MR.metric,label:goalMetric(MR.metric).label,target:t/100,start:cur??null,deadline:MR.check||'',note:MR.agree.trim(),status:'active',createdAt:new Date().toISOString(),updatedAt:Date.now()});}
+  if(last&&MR.prev){const i=M_LOGS.findIndex(l=>l.id===last.id);if(i>=0)M_LOGS[i]={...M_LOGS[i],result:MR.prev,updatedAt:Date.now()};}
+  const log={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),seller:n,date:new Date().toISOString().slice(0,10),discuss:lines.join('\n'),agree:MR.agree.trim(),
+    deadline:MR.check?'Перевірка '+MR.check.split('-').reverse().slice(0,2).join('.'):'',check:MR.check||'',mood:MR.mood||null,goalId,mins:Math.round((Date.now()-MR.t0)/60000),updatedAt:Date.now()};
+  M_LOGS.push(log);
+  const day=DAY_UK[new Date().getDay()],wk=mWeekNow();if(((mSched()[wk]||{})[day]||[]).includes(n))M_DONE[`${wk}_${day}_${n}`]=true;
+  saveState();MR.saved=log;mrRender();toast('Зустріч збережено','ok');
+}
+
+// ═══ КАРТКА «НАША ДОМОВЛЕНІСТЬ» ═══
+function drawAgreeCard(log){
+  const F=CV_F(),W=1080,pad=64,full=(allSellerNames().find(x=>x[0]===log.seller)||[])[1]||log.seller,first=full.split(/\s+/)[1]||full;
+  const g0=document.createElement('canvas').getContext('2d');
+  const act=cvWrap(g0,log.agree||'—',W-pad*2-170,`800 48px ${F}`).slice(0,5);
+  const goal=log.goalId&&G_GOALS.find(g=>g.id===log.goalId),gl=goal&&goalLine(goal,curMain(),accNow());
+  const prev=M_LOGS.filter(l=>l.seller===log.seller&&l.id!==log.id&&new Date(l.date)<=new Date(log.date)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+  const win=prev&&prev.result==='yes'?`Минулого разу домовленість виконана: «${(prev.agree||'').split('\n')[0].slice(0,50)}». Так тримати!`:null;
+  const H=300+120+act.length*60+40+(gl?230:0)+(log.check?90:0)+(win?170:0)+60;
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
+  g.fillStyle='#F4F5F7';g.fillRect(0,0,W,H);g.fillStyle='#16171B';g.fillRect(0,0,W,260);g.fillStyle='#3DDC84';g.fillRect(0,252,W,8);
+  cvText(g,'НАША ДОМОВЛЕНІСТЬ · '+new Date(log.date).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}).toUpperCase(),pad,80,`700 28px ${F}`,'#8A909B');
+  cvText(g,`${first} 🤝`,pad,165,`800 76px ${F}`,'#FFFFFF',W-pad*2);
+  let y=310;const bh=110+act.length*60;
+  g.fillStyle='#FFF0C9';rr(g,pad-16,y,W-pad*2+32,bh,32);g.fill();
+  cvText(g,'🎯',pad+30,y+bh/2,`84px ${F}`,'#000');
+  cvText(g,log.check?`РОБИМО ДО ${log.check.split('-').reverse().slice(0,2).join('.')}`:'РОБИМО ДО НАСТУПНОЇ ЗУСТРІЧІ',pad+150,y+52,`800 26px ${F}`,'#8F5C00');
+  act.forEach((l,i)=>cvText(g,l,pad+150,y+108+i*60,`800 48px ${F}`,'#16171B'));
+  y+=bh+40;
+  if(gl){g.fillStyle='#FFFFFF';rr(g,pad-16,y,W-pad*2+32,200,32);g.fill();
+    cvText(g,'📏 '+gl.metric.label,pad+14,y+50,`700 32px ${F}`,'#16171B',W-pad*2-300);
+    cvText(g,`${goal.start==null?'—':goalFmt(goal.metric,goal.start)} → ${goalFmt(goal.metric,goal.target)}`,W-pad-14,y+50,`800 36px ${F}`,'#1E6B33',0,'right');
+    cvBar(g,pad+14,y+92,W-pad*2-28,26,[[Math.min(1,gl.progress||0),'#E0A42C']]);
+    cvText(g,`Зараз ${gl.cur==null?'—':goalFmt(goal.metric,gl.cur)} · прогрес оновиться з наступним звітом`,pad+14,y+155,`600 26px ${F}`,'#6B7280',W-pad*2-28);
+    y+=230;}
+  if(log.check){cvText(g,`📅 Перевіримо разом ${new Date(log.check+'T12:00').toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}`,pad,y+30,`700 32px ${F}`,'#474D59');y+=90;}
+  if(win){g.fillStyle='#DDF5E3';rr(g,pad-16,y,W-pad*2+32,140,32);g.fill();cvText(g,'👏',pad+20,y+70,`60px ${F}`,'#000');
+    cvWrap(g,win,W-pad*2-130,`700 30px ${F}`).slice(0,3).forEach((l,i,arr)=>cvText(g,l,pad+110,y+70+(i-(arr.length-1)/2)*40,`700 30px ${F}`,'#1E6B33'));}
+  return cv.toDataURL('image/png');
+}
+function agreeCardOpen(id){
+  const log=M_LOGS.find(l=>l.id===id);if(!log){toast('Запис не знайдено','err');return;}
+  const fn=log.seller.replace(/[^\wа-яіїєґ]+/gi,'-'),full=(allSellerNames().find(x=>x[0]===log.seller)||[])[1]||log.seller;
+  imgPreview(`Домовленість: ${log.seller}`,drawAgreeCard(log),`domovlenist-${fn}.png`,`${full.split(/\s+/)[1]||full}, наша домовленість: ${log.agree||''}${log.check?` Перевіримо ${log.check.split('-').reverse().slice(0,2).join('.')}.`:''} 🤝`);
 }
 
 // ═══ KPI ПРОДАВЦІВ (UI) ═══
@@ -3781,7 +4130,7 @@ function renderSettings(){
     <div class="cfg-add"><input id="cfg-cat-new" class="m-input" placeholder="Категорія товару як у звіті" onkeydown="if(event.key==='Enter')cfgAddCat()"><button class="btn" onclick="cfgAddCat()">Додати</button></div>
     <p class="cfg-note">Потрібні, лише коли у звіті немає колонки «Бізнес»: тоді ці категорії рахуються як Аксесуари, решта — як ДП техніка.</p></section>`;
   const sync=syncCfg()?'Налаштування синхронізуються між пристроями разом з іншими даними.':'Налаштування збережено на цьому пристрої. Підключи синхронізацію (☁️ угорі), щоб бачити їх і на телефоні.';
-  return`<div class="cfg-wrap">${sellersCard}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
+  return`<div class="cfg-wrap">${sellersCard}${renderPhrasesCard()}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
 }
 
 // ═══ НАВІГАЦІЯ: 7 розділів, старі екрани — вкладками ═══
@@ -3877,7 +4226,11 @@ function pulseToday(pr,K){
   // 1:1 сьогодні
   const wk=mWeekNow(),day=DAY_UK[new Date().getDay()],who=((mSched()[wk]||{})[day]||[]);
   if(who.length)items.push({ico:'🗓',html:`Сьогодні 1:1 (тиждень ${wk==='A'?'А':'Б'} · <a href="#" onclick="mWeekSwap();return false">не той тиждень?</a>): ${who.map(n=>`<b>${esc(n)}</b>`).join(', ')}`,
-    btn:who.map(n=>`<button class="pill" onclick="go('meetings');mOpenModal(${js(n)})">Повістка: ${esc(n.split(' ')[0])}</button>`).join('')});
+    btn:who.map(n=>`<button class="pill" onclick="mrStart(${js(n)})">▶ 1:1: ${esc(n.split(' ')[0])}</button>`).join('')});
+  // давно без 1:1 і без похвали
+  try{const B=balanceData(),late=B.filter(b=>b.mt==null||b.mt>20).map(b=>b.n),sug=kudosSuggest().filter(o=>{const d=kudosDays(o.seller);return d==null||d>6;});
+    if(late.length)items.push({ico:'🕰',html:`Давно без 1:1 (понад 20 днів): ${late.slice(0,4).map(n=>`<b>${esc(n)}</b>`).join(', ')}${late.length>4?` і ще ${late.length-4}`:''}`,btn:`<button class="pill" onclick="S.fbTab='balance';go('feedback')">Баланс</button>`});
+    if(sug.length)items.push({ico:'👏',tone:'good',html:`Є кого похвалити: <b>${esc(sug[0].seller)}</b> — ${esc(sug[0].label)} ${esc(sug[0].big)}${sug.length>1?` і ще ${sug.length-1} привід${sug.length>2?'и':''}`:''}`,btn:`<button class="pill on" onclick="S.fbTab='kudos';go('feedback')">Похвалити</button>`});}catch(e){console.error(e);}
   // фідбек
   const sentAt=n=>FB_SENT[n]&&(!S.fileAt||new Date(FB_SENT[n])>=new Date(S.fileAt));
   const names=K.rows.length?K.rows.map(x=>x.name):(S.sellers||[]).filter(s=>s.revenue>0).map(s=>s.name);
@@ -4134,8 +4487,10 @@ function renderFeedback(){
   const names=allSellerNames();
   if(!names.length)return renderEmptyState();
   const ft=S.fbTab||'people';
-  const tabs=`<div class="pills" style="margin-bottom:14px"><button class="pill${ft==='people'?' on':''}" onclick="S.fbTab='people';render()">Особисто продавцям</button><button class="pill${ft==='team'?' on':''}" onclick="S.fbTab='team';render()">📣 Чат команди</button></div>`;
+  const tabs=`<div class="pills" style="margin-bottom:14px">${[['people','Особисто продавцям'],['kudos','👏 Похвала'],['balance','⚖️ Баланс'],['team','📣 Чат команди']].map(([k,l])=>`<button class="pill${ft===k?' on':''}" onclick="S.fbTab='${k}';render()">${l}</button>`).join('')}</div>`;
   if(ft==='team')return tabs+renderTeamFeedback();
+  if(ft==='kudos')return tabs+renderKudos();
+  if(ft==='balance')return tabs+renderBalance();
   return tabs+renderFeedbackPeople(names);
 }
 function renderFeedbackPeople(names){
@@ -4143,7 +4498,7 @@ function renderFeedbackPeople(names){
   const src=[S.period?`продажі ${S.period}`:'',S.accData&&S.accData.groups?`якість АСС ${S.accData.period}`:'',S.accTop?`верхній рівень АСС ${S.accTop.period}`:''].filter(Boolean).join('; ');
   const sentAt=n=>FB_SENT[n]&&(!S.fileAt||new Date(FB_SENT[n])>=new Date(Math.max(new Date(S.fileAt||0),new Date((S.accData&&S.accData.at)||0))))?FB_SENT[n]:null;
   const filter=S.fbFilter||'todo';
-  const list=names.map(([n,f])=>({n,f,text:sellerFeedback(n,curMain(),acc,G_GOALS,planPrFor(planDefaultMonth()),FB_SNAP[n],!!S.fbFull),sent:sentAt(n)})).filter(x=>x.text);
+  const list=names.map(([n,f])=>({n,f,text:fbWithPhrase(sellerFeedback(n,curMain(),acc,G_GOALS,planPrFor(planDefaultMonth()),FB_SNAP[n],!!S.fbFull),n),sent:sentAt(n)})).filter(x=>x.text);
   const todo=list.filter(x=>!x.sent).length;
   const shown=filter==='todo'?list.filter(x=>!x.sent):list;
   const fmtD=d=>new Date(d).toLocaleDateString('uk-UA',{day:'numeric',month:'short'});
@@ -4386,7 +4741,7 @@ function fbAction(K,name,pr){
     const [ico,t]=KPI_ACT[w.d.k]||['🎯',w.d.label];
     let sub='';
     if(w.d.kind==='pace'){const x=pr&&pr.rows.find(r=>r.name===name),p=x&&(w.d.k==='pl_dpt'?x.dptPace:x.accPace);sub=p&&p.left>0?`по ${_n0(p.perDay)} ₴ щодня до кінця місяця`:`відставання ${_n0(w.c.uah)} ₴`;}
-    else{const n=Math.max(1,Math.round(w.c.miss||0)),u=w.d.unit==='аксесуарів'?(n%10===1&&n%100!==11?'аксесуар':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'аксесуари':'аксесуарів'):w.d.unit;sub=`ще ~${n} ${u}${w.c.uah?` = +${_n0(w.c.uah)} ₴ у твій чек`:''}`;}
+    else{const n=Math.max(1,Math.round(w.c.miss||0)),u=!w.d.unit?null:w.d.unit==='аксесуарів'?(n%10===1&&n%100!==11?'аксесуар':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'аксесуари':'аксесуарів'):w.d.unit;sub=!u?`${kpiVal(w.d,w.v)} при ${kpiVal(w.d,w.ref)} по магазину`:`ще ~${n} ${u}${w.c.uah?` = +${_n0(w.c.uah)} ₴ у твій чек`:''}`;}
     return{ico,text:t,sub,k:w.d.k,good:false};
   }
   const s=kpiStrong(K,name,1)[0];
@@ -5207,8 +5562,8 @@ function mRenderLogEntry(log){
     </div>
     ${log.discuss?`<div class="log-section">💬 Обговорили</div><div class="log-text">${esc(log.discuss)}</div>`:''}
     ${log.agree?`<div class="log-section">🤝 Домовились</div><div class="log-text">${esc(log.agree)}</div>`:''}
-    ${log.deadline?`<div><span class="log-deadline">📅 Дедлайн: ${esc(log.deadline)}</span></div>`:''}
-    <div style="margin-top:10px"><button class="pill" onclick="openGoalModal({seller:${js(log.seller)},note:${js(log.agree||'')}})">+ Ціль із цієї зустрічі</button></div>
+    ${log.deadline?`<div><span class="log-deadline">📅 ${log.check?'':'Дедлайн: '}${esc(log.deadline)}</span>${log.result?` <span class="log-deadline">${{yes:'✅ виконано',part:'🟡 частково',no:'❌ не виконано'}[log.result]||''}</span>`:''}</div>`:''}
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${log.agree?`<button class="pill" onclick="agreeCardOpen(${js(log.id)})">🖼 Картка домовленості</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(log.seller)},note:${js(log.agree||'')}})">+ Ціль із цієї зустрічі</button></div>
   </div>`;
 }
 
@@ -5243,7 +5598,8 @@ function renderMeetings(){
           schedHtml+=`<div class="sched-person"${gone?' style="opacity:.5"':''}>
             <div class="sched-avatar" style="background:${color}">${esc(mSellerInitials(seller))}</div>
             <span class="sched-name">${esc(seller)}</span>
-            <button class="sched-log-btn" onclick="mOpenModal(${js(seller)})">Повістка і запис</button>
+            <button class="sched-log-btn" onclick="mrStart(${js(seller)})">▶ Почати 1:1</button>
+            <button class="sched-log-btn" onclick="mOpenModal(${js(seller)})">Повістка</button>
             <button class="sched-done-btn${isDone?' done':''}" onclick="mToggleDone(${js(key)},this)">✓</button>
           </div>`;
         });
@@ -5257,7 +5613,7 @@ function renderMeetings(){
     const note=(!inSched.size&&!S.schedEdit?`<div class="sched-note">Графік 1:1 ще порожній — <a href="#" onclick="S.schedEdit=true;render();return false">скласти графік</a>. Він збережеться в браузері й синхронізується між пристроями.</div>`:'')
       +(free.length?`<div class="sched-note">Без дня для 1:1: <b>${esc(free.join(', '))}</b>${S.schedEdit?'':` — <a href="#" onclick="S.schedEdit=true;render();return false">призначити</a>`}</div>`:'')
       +(gone.length&&!S.schedEdit?`<div class="sched-note">У графіку, але немає у звітах: <b>${esc(gone.join(', '))}</b> — <a href="#" onclick="S.schedEdit=true;render();return false">прибрати</a></div>`:'');
-    content=`<div class="sched-bar"><button onclick="mOpenModal()" style="padding:9px 18px;border-radius:var(--r);background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue);font-size:13px;font-weight:600;cursor:pointer">+ Новий запис 1:1</button><button class="pill${S.schedEdit?' on':''}" onclick="S.schedEdit=!S.schedEdit;render()">${S.schedEdit?'Готово':'✎ Змінити графік'}</button></div>${note}${schedHtml}`;
+    content=`<div class="sched-bar"><button class="btn-tag" onclick="mrStart()">▶ Почати зустріч 1:1</button><button onclick="mOpenModal()" style="padding:9px 18px;border-radius:var(--r);background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue);font-size:13px;font-weight:600;cursor:pointer">+ Новий запис 1:1</button><button class="pill${S.schedEdit?' on':''}" onclick="S.schedEdit=!S.schedEdit;render()">${S.schedEdit?'Готово':'✎ Змінити графік'}</button></div>${note}${schedHtml}`;
   } else {
     const sorted=[...M_LOGS].sort((a,b)=>new Date(b.date)-new Date(a.date));
     content=sorted.length?sorted.map(l=>mRenderLogEntry(l)).join(''):'<div class="empty">Ще немає записів</div>';
