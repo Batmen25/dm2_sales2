@@ -1342,42 +1342,8 @@ const WEEK_RHYTHM=[
   }
 ];
 
+// Персональні плани з іменами прибрано з відкритого коду; для всіх продавців — загальний план тижня
 const PLANS={
-  'Зуєва О.':[
-    {day:'Пн',actions:[{type:'talk',text:'Обговорити ASP Мультипіч та Кавомашина — нижче бенчмарку'},{type:'stock',text:'Перевірити залишки Philips прасок (лідер категорії)'}]},
-    {day:'Вт',actions:[{type:'train',text:'Навчання апселлу — Кавомашина та Пилосос ручний'}]},
-    {day:'Ср',actions:[{type:'test',text:'Тестова консультація — продаж пилососа вище середньої ціни'}]},
-    {day:'Чт',actions:[{type:'stock',text:'Аудит залишків — Навушники та Мультипіч'}]},
-    {day:'Пт',actions:[{type:'coaching',text:'Тренінг: підвищення ASP Мультипіч — ціль від 4407 до 5000+'}]}
-  ],
-  'Кисельов Д.':[
-    {day:'Пн',actions:[{type:'talk',text:'Кухонна машина — розібрати разом чому просідає'}]},
-    {day:'Вт',actions:[{type:'train',text:'Навчання Bosch/SEB для Кухонних машин'},{type:'stock',text:'Перевірити залишки'}]},
-    {day:'Ср',actions:[{type:'test',text:'Тестова консультація — Акустична система'}]},
-    {day:'Чт',actions:[{type:'coaching',text:'Тренінг: перенести навичку з Навушників на інші категорії'}]},
-    {day:'Пт',actions:[{type:'talk',text:'Підсумки тижня, план на наступний'}]}
-  ],
-  'Гаврихів Р.':[
-    {day:'Пн',actions:[{type:'talk',text:'Багато штук (+37%), але низький ASP 3215 — стратегія апселлу'}]},
-    {day:'Вт',actions:[{type:'train',text:'Преміальний асортимент Мультипіч (Ninja, Philips Airfryer)'}]},
-    {day:'Ср',actions:[{type:'test',text:'Тестова: продаж Philips фену замість базового'}]},
-    {day:'Чт',actions:[{type:'stock',text:'Тример — результат +231%! Тримати наявність'}]},
-    {day:'Пт',actions:[{type:'coaching',text:'Тренінг: продаж за цінністю, а не за ціною'}]}
-  ],
-  'Міщук А.':[
-    {day:'Пн',actions:[{type:'talk',text:'ПРІОРИТЕТ: виторг -58% нижче бенчмарку. Виявити причину'}]},
-    {day:'Вт',actions:[{type:'train',text:'Інтенсивне навчання: Мультипіч + Навушники + Праски'},{type:'test',text:'Тестова консультація одразу після навчання'}]},
-    {day:'Ср',actions:[{type:'coaching',text:'Практична робота в парі зі старшим продавцем'}]},
-    {day:'Чт',actions:[{type:'test',text:'Контрольна тестова — 3 різних категорії'}]},
-    {day:'Пт',actions:[{type:'talk',text:'Підсумки: що покращилось, план на наступний тиждень'}]}
-  ],
-  'Переяслов М.':[
-    {day:'Пн',actions:[{type:'talk',text:'КРИТИЧНО: виторг -64% нижче бенчмарку. Першочергова розмова'}]},
-    {day:'Вт',actions:[{type:'train',text:'Базове навчання: Мультипіч + Навушники'}]},
-    {day:'Ср',actions:[{type:'test',text:'2 тестові консультації під спостереженням'}]},
-    {day:'Чт',actions:[{type:'coaching',text:'Наставництво: тандем з Гаврихівим або Кисельовим'}]},
-    {day:'Пт',actions:[{type:'talk',text:'Якщо немає динаміки — переглянути розстановку'}]}
-  ],
   default:[
     {day:'Пн',actions:[{type:'talk',text:'Огляд показників тижня, постановка завдань'}]},
     {day:'Вт',actions:[{type:'train',text:'Навчання по слабкій категорії'}]},
@@ -1817,6 +1783,8 @@ function openBackupModal(){document.getElementById('backup-modal').classList.rem
 function closeBackupModal(){document.getElementById('backup-modal').classList.add('hidden');}
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+// Значення для onclick="...": безпечний рядок JS усередині HTML-атрибута (апостроф у прізвищі нічого не ламає)
+function js(s){return esc(JSON.stringify(String(s==null?'':s)));}
 
 // ═══════════════════════════════════════════════════════════════
 // SELLER PROFILE HTML
@@ -1824,11 +1792,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;',
 function sellerDetailCore(s,sellers){
   const filtered=(s.cats||[]).filter(c=>bizMatch(c.biz));
   const bizPills=BIZ_PILLS.map(([b,lbl])=>{
-    return `<button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter='${b}';render();if(isMobile()&&S.selSeller)sellerClick(S.selSeller)">${lbl}</button>`;
+    return `<button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter=${js(b)};render();if(isMobile()&&S.selSeller)sellerClick(S.selSeller)">${lbl}</button>`;
   }).join('');
   const cats=filtered.map(c=>`
     <div class="cat-row">
-      <div class="cat-name">${c.cat}<span style="font-size:12px;color:var(--t3);margin-left:5px">${isAccBiz(c.biz)?'АСС':'ДП'}</span></div>
+      <div class="cat-name">${esc(c.cat)}<span style="font-size:12px;color:var(--t3);margin-left:5px">${isAccBiz(c.biz)?'АСС':'ДП'}</span></div>
       <div style="flex-shrink:0;font-variant-numeric:tabular-nums;font-size:12px;color:var(--t2);white-space:nowrap">${c.units||0} шт</div>
       <div style="flex-shrink:0;min-width:90px">${vsBar(c.revVs,3)}</div>
       <div style="flex-shrink:0;min-width:90px">${vsBar(c.aspVs,3)}</div>
@@ -1847,7 +1815,7 @@ function sellerDetailCore(s,sellers){
 
   return `
     <div class="profile">
-      <div class="pname">${s.full}</div>
+      <div class="pname">${esc(s.full)}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px">
         <span class="tier ${tc(s.tier)}" style="width:auto;padding:0 10px">Тир ${s.tier}</span>
         <span style="font-size:12px;color:var(--t3);display:flex;align-items:center">#${sellers.indexOf(s)+1} рейтинг</span>
@@ -1970,7 +1938,7 @@ function renderOverview(){
   </section>`;
 
   const w=watchItems(all),g=growItems(all);
-  const wRow=(it,side)=>`<button class="w-row" onclick="sellerClick('${it.s.name}')"><span class="w-name">${esc(it.s.full||it.s.name)}</span><span class="w-why">${it.why}</span><span class="w-side">${side}</span></button>`;
+  const wRow=(it,side)=>`<button class="w-row" onclick="sellerClick(${js(it.s.name)})"><span class="w-name">${esc(it.s.full||it.s.name)}</span><span class="w-why">${it.why}</span><span class="w-side">${side}</span></button>`;
   const watch=`<div class="watch">
     <section class="panel"><div class="panel-h"><div class="panel-t"><span class="flag"></span>Потребує уваги</div><span class="panel-note">натисни, щоб відкрити картку</span></div>
       ${w.length?w.map(it=>wRow(it,`<span class="tier ${tc(it.s.tier)}">${it.s.tier}</span>`)).join(''):'<div class="w-empty">Ніхто не просів. Гарний тиждень.</div>'}
@@ -1989,9 +1957,9 @@ function renderOverview(){
   });
   const rankOf=Object.fromEntries([...all].sort((a,b)=>b.revenue-a.revenue).map((s,i)=>[s.name,i+1]));
   const maxR=Math.max(...all.map(s=>s.revenue),1);
-  const th=(col,label,cls='')=>{const on=S.sortCol===col;return `<th class="sortable ${cls}" onclick="S.sortDir=S.sortCol==='${col}'?-S.sortDir:-1;S.sortCol='${col}';render()" aria-sort="${on?(S.sortDir<0?'descending':'ascending'):'none'}">${label}${on?`<span class="ar">${S.sortDir<0?'↓':'↑'}</span>`:''}</th>`;};
-  const pills=['all','A','B','C','D'].map(t=>`<button class="pill${S.tierFilter===t?' on':''}" onclick="S.tierFilter='${t}';render()">${t==='all'?'Усі':'Тир '+t}</button>`).join('');
-  const rows=sorted.map(s=>`<tr class="${s.tier==='D'?'is-d':''}" onclick="sellerClick('${s.name}')">
+  const th=(col,label,cls='')=>{const on=S.sortCol===col;return `<th class="sortable ${cls}" onclick="S.sortDir=S.sortCol===${js(col)}?-S.sortDir:-1;S.sortCol=${js(col)};render()" aria-sort="${on?(S.sortDir<0?'descending':'ascending'):'none'}">${label}${on?`<span class="ar">${S.sortDir<0?'↓':'↑'}</span>`:''}</th>`;};
+  const pills=['all','A','B','C','D'].map(t=>`<button class="pill${S.tierFilter===t?' on':''}" onclick="S.tierFilter=${js(t)};render()">${t==='all'?'Усі':'Тир '+t}</button>`).join('');
+  const rows=sorted.map(s=>`<tr class="${s.tier==='D'?'is-d':''}" onclick="sellerClick(${js(s.name)})">
       <td class="rk">${rankOf[s.name]}</td>
       <td class="nm">${esc(s.full)}</td>
       <td><span class="tier ${tc(s.tier)}">${s.tier}</span></td>
@@ -2001,7 +1969,7 @@ function renderOverview(){
       <td class="r">${dvTxt(s.revVs)}</td>
       <td class="r">${dvTxt(s.aspVs)}</td>
     </tr>`).join('');
-  const list=sorted.map(s=>`<button class="rl-row" onclick="sellerClick('${s.name}')">
+  const list=sorted.map(s=>`<button class="rl-row" onclick="sellerClick(${js(s.name)})">
       <span class="rk">${rankOf[s.name]}</span>
       <span class="nm">${esc(s.full)}</span>
       <span class="sub">${fmt(s.revenue)} ₴ · ${fmt(s.units)} шт · чек ${fmt(s.asp)} ₴</span>
@@ -2046,7 +2014,7 @@ function renderSellers(){
   const q=S.search.toLowerCase();
   const filtered=q?sellers.filter(s=>s.full.toLowerCase().includes(q)):sellers;
   const list=filtered.map(s=>`
-    <div class="li${S.selSeller===s.name?' sel':''}" onclick="sellerClick('${s.name}')">
+    <div class="li${S.selSeller===s.name?' sel':''}" onclick="sellerClick(${js(s.name)})">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div class="li-name" title="${esc(s.full)}">${esc(_sh(s.full))}</div>
         ${kr(s.name)?`<span class="li-sc ${scoreCls(kr(s.name).score)}">${kpiScoreT(kr(s.name).score)}</span>`:''}
@@ -2095,21 +2063,21 @@ function renderCategories(){
   const ord=new Map(sc.map((c,i)=>[c.cat,i]));
   const cats=allCats.filter(c=>bizMatch(c.biz)).sort((a,b)=>(ord.has(a.cat)?ord.get(a.cat):1e9)-(ord.has(b.cat)?ord.get(b.cat):1e9)||a.cat.localeCompare(b.cat,'uk'));
   const bizPills=BIZ_PILLS.map(([b,l])=>`
-    <button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter='${b}';S.selCat=null;render()">${l}</button>`).join('');
+    <button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter=${js(b)};S.selCat=null;render()">${l}</button>`).join('');
   window._CNAMES=cats.map(c=>c.cat);
   const list=cats.map((c,_i)=>`
     <div class="li${S.selCat===c.cat?' sel':''}" onclick="selCatIdx(${_i})">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <div class="li-name">${c.cat}</div>
+        <div class="li-name">${esc(c.cat)}</div>
         <span style="font-size:12px;padding:1px 5px;border-radius:3px;${isAccBiz(c.biz)?'background:var(--purple-bg);color:var(--purple)':'background:var(--blue-bg);color:var(--blue)'}">${isAccBiz(c.biz)?'АСС':'ДП'}</span>
       </div>
       <div class="li-sub">${c.sellers.length} продавців · ${c.sellers.reduce((a,s)=>a+(s.units||0),0)} шт</div>
     </div>`).join('');
   const cs=S.catSort&&CAT_SORT[S.catSort]?S.catSort:'revVs',cd=S.catSort?(S.catDir||1):1;
-  const th=(col,label,cls='')=>{const on=cs===col;return`<th class="sortable ${cls}${on?' on':''}" onclick="catSortBy('${col}')" aria-sort="${on?(cd<0?'descending':'ascending'):'none'}">${label}<span class="ar${on?'':' off'}">${on?(cd<0?'↓':'↑'):'↕'}</span></th>`;};
+  const th=(col,label,cls='')=>{const on=cs===col;return`<th class="sortable ${cls}${on?' on':''}" onclick="catSortBy(${js(col)})" aria-sort="${on?(cd<0?'descending':'ascending'):'none'}">${label}<span class="ar${on?'':' off'}">${on?(cd<0?'↓':'↑'):'↕'}</span></th>`;};
   let detail=sc.length?`<section class="card"><div class="card-h"><span class="card-t">Магазин по категоріях проти середнього магазину</span><span class="panel-note">натисни заголовок колонки — сортування; категорію — продавці</span></div>
     <div style="overflow-x:auto"><table class="rank-table cat-table"><thead><tr>${th('cat','Категорія')}${th('rev','Виторг','r')}${th('revVs','До сер. маг.','r')}${th('units','Штук','r')}${th('unitsVs','Шт до сер. маг.','r')}${th('aspVs','Сер. чек до сер. маг.','r')}</tr></thead><tbody>
-    ${sc.map(c=>`<tr onclick="S.selCat='${c.cat.replace(/'/g,"\\'")}';render()"><td class="nm">${esc(c.cat)}</td><td class="r num">${fmt(c.rev)} ₴</td><td class="r">${dvTxt(c.revVs)}</td><td class="r num">${fmt(c.units)}</td><td class="r">${dvTxt(c.unitsVs)}</td><td class="r">${dvTxt(c.aspVs)}</td></tr>`).join('')}
+    ${sc.map(c=>`<tr onclick="S.selCat=${js(c.cat)};render()"><td class="nm">${esc(c.cat)}</td><td class="r num">${fmt(c.rev)} ₴</td><td class="r">${dvTxt(c.revVs)}</td><td class="r num">${fmt(c.units)}</td><td class="r">${dvTxt(c.unitsVs)}</td><td class="r">${dvTxt(c.aspVs)}</td></tr>`).join('')}
     </tbody></table></div></section>`:`<div class="empty">← Оберіть категорію</div>`;
   if(S.selCat){
     const c=allCats.find(x=>x.cat===S.selCat);
@@ -2158,7 +2126,7 @@ function renderCategories(){
 function renderPlan(){
   const sellers=S.sellers.filter(s=>s.revenue>0).sort((a,b)=>b.revenue-a.revenue);
   const list=sellers.map(s=>`
-    <div class="li${S.selSeller===s.name?' sel':''}" onclick="planSelClick('${s.name}')">
+    <div class="li${S.selSeller===s.name?' sel':''}" onclick="planSelClick(${js(s.name)})">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <div class="li-name" title="${esc(s.full)}">${esc(_sh(s.full))}</div>
         <span class="tier ${tc(s.tier)}" style="width:20px;height:20px;font-size:12px">${s.tier}</span>
@@ -2175,9 +2143,9 @@ function renderPlan(){
     const days=plan.map((day,di)=>{
       const items=day.actions.map((a,ai)=>{
         const k=`${S.selSeller}-${di}-${ai}`,dn=!!S.checks[k],ad=adef(a.type);
-        return `<div class="action${dn?' done':''}" onclick="toggleCheck('${k}')">
+        return `<div class="action${dn?' done':''}" onclick="toggleCheck(${js(k)})">
           <div class="chk${dn?' on':''}">${dn?'✓':''}</div>
-          <div><span class="abadge" style="background:${ad.bg};color:${ad.color}">${ad.label}</span><div class="atxt">${a.text}</div></div>
+          <div><span class="abadge" style="background:${ad.bg};color:${ad.color}">${ad.label}</span><div class="atxt">${esc(a.text)}</div></div>
         </div>`;
       }).join('');
       const dc=day.actions.filter((_,ai)=>S.checks[`${S.selSeller}-${di}-${ai}`]).length;
@@ -2228,14 +2196,14 @@ function renderRhythm(){
         <div class="rday-s-title">${sec.title}</div>
         ${sec.tasks.map(task=>{
           const dn=!!S.rhythmChecks[task.id];
-          return `<div class="rtask${dn?' done':''}" onclick="toggleRhythm('${task.id}')">
+          return `<div class="rtask${dn?' done':''}" onclick="toggleRhythm(${js(task.id)})">
             <div class="chk${dn?' on':''}">${dn?'✓':''}</div>
-            <div class="rtask-txt">${task.text}</div>
+            <div class="rtask-txt">${esc(task.text)}</div>
           </div>`;
         }).join('')}
       </div>`).join('');
     const ex=day.example?`<div class="rexample">${day.example}</div>`:'';
-    const note=day.note?`<div class="rnote"><div class="rnote-icon">👉</div><div class="rnote-txt">${day.note}</div></div>`:'';
+    const note=day.note?`<div class="rnote"><div class="rnote-icon">👉</div><div class="rnote-txt">${esc(day.note)}</div></div>`:'';
     return `<div class="rday${isToday?' today':''}">
       <div class="rday-head" onclick="S.rhythmOpen[${di}]=!S.rhythmOpen[${di}];render()" style="cursor:pointer">
         <div class="rday-icon">${day.icon}</div>
@@ -2313,7 +2281,7 @@ function renderFocus(){
       <div class="card">
         ${topC.length?topC.map((c,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--bd)">
           <div style="font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums;min-width:18px">${i+1}</div>
-          <div style="flex:1;font-size:12px;font-weight:500">${c.cat}</div>
+          <div style="flex:1;font-size:12px;font-weight:500">${esc(c.cat)}</div>
           <div class="rmono" style="font-size:12px;color:var(--t2)">${fmt(c.total)} ₴</div>
         </div>`).join(''):`<div class="empty" style="padding:16px">Завантажте звіт</div>`}
       </div>
@@ -2360,7 +2328,7 @@ function renderMatrix(){
   }
 
   const bizPills=BIZ_PILLS.map(([b,l])=>`
-    <button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter='${b}';render()">${l}</button>`).join('');
+    <button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter=${js(b)};render()">${l}</button>`).join('');
 
   const header=`<tr><th style="position:sticky;left:0;background:var(--bg2);z-index:3;min-width:110px">Продавець</th>${cats.map(c=>`<th style="max-width:54px;overflow:hidden;writing-mode:vertical-lr;transform:rotate(180deg);height:110px;font-weight:600;padding:6px 4px;vertical-align:bottom">${c.cat}</th>`).join('')}</tr>`;
 
@@ -2369,14 +2337,14 @@ function renderMatrix(){
     (s.cats||[]).forEach(c=>{catMap[c.cat]=c.revVs;});
     const cells=cats.map(c=>{
       const v=catMap[c.cat];
-      if(v==null)return`<td class="mc mc-none mc-tip">—<div class="tip-box"><div class="tip-line"><b>${s.full}</b></div><div class="tip-line">${c.cat}</div><div class="tip-line">Немає продажів</div></div></td>`;
+      if(v==null)return`<td class="mc mc-none mc-tip">—<div class="tip-box"><div class="tip-line"><b>${esc(s.full)}</b></div><div class="tip-line">${esc(c.cat)}</div><div class="tip-line">Немає продажів</div></div></td>`;
       const{bg,fg}=cellColor(v);
       const catData=(s.cats||[]).find(cx=>cx.cat===c.cat);
       const tipRev=catData?fmt(catData.rev)+' ₴':'—';
       const tipUnits=catData?catData.units+' шт':'—';
-      return`<td class="mc mc-tip" style="background:${bg};color:${fg}">${v>=0?'+':''}${Math.round(v*100)}%<div class="tip-box"><div class="tip-line"><b>${s.full}</b></div><div class="tip-line">${c.cat}</div><div class="tip-line">Виторг: <b>${tipRev}</b></div><div class="tip-line">Штуки: <b>${tipUnits}</b></div><div class="tip-line">vs бенчм.: <b>${v>=0?'+':''}${Math.round(v*100)}%</b></div></div></td>`;
+      return`<td class="mc mc-tip" style="background:${bg};color:${fg}">${v>=0?'+':''}${Math.round(v*100)}%<div class="tip-box"><div class="tip-line"><b>${esc(s.full)}</b></div><div class="tip-line">${esc(c.cat)}</div><div class="tip-line">Виторг: <b>${tipRev}</b></div><div class="tip-line">Штуки: <b>${tipUnits}</b></div><div class="tip-line">vs бенчм.: <b>${v>=0?'+':''}${Math.round(v*100)}%</b></div></div></td>`;
     }).join('');
-    return`<tr><td class="rh"><div style="font-size:12px;font-weight:600">${s.full}</div><div style="font-size:12px;color:var(--t3)">${pct(s.revVs)} загалом</div></td>${cells}</tr>`;
+    return`<tr><td class="rh"><div style="font-size:12px;font-weight:600">${esc(s.full)}</div><div style="font-size:12px;color:var(--t3)">${pct(s.revVs)} загалом</div></td>${cells}</tr>`;
   }).join('');
 
   const legend=[
@@ -2420,7 +2388,7 @@ function renderTrends(){
   const lastKind=allMains.length?(periodRange(allMains[allMains.length-1].period)||{kind:'custom'}).kind:'week';
   const tk=kinds.includes(S.trendKind)?S.trendKind:lastKind;
   const mains=allMains.filter(e=>(periodRange(e.period)||{kind:'custom'}).kind===tk).slice(-8);
-  const kindPills=kinds.length>1?`<div class="pills">${kinds.map(k=>`<button class="pill${k===tk?' on':''}" onclick="S.trendKind='${k}';render()">${PERIOD_KIND[k]}</button>`).join('')}</div><p class="q-meta">Порівнюються лише звіти одного типу, щоб виторг за тиждень не зіставлявся з виторгом за місяць.</p>`:'';
+  const kindPills=kinds.length>1?`<div class="pills">${kinds.map(k=>`<button class="pill${k===tk?' on':''}" onclick="S.trendKind=${js(k)};render()">${PERIOD_KIND[k]}</button>`).join('')}</div><p class="q-meta">Порівнюються лише звіти одного типу, щоб виторг за тиждень не зіставлявся з виторгом за місяць.</p>`:'';
   const accs=H.filter(e=>e.type==='acc'&&e.store).slice(-6);
   const hint=`<div style="font-size:12px;color:var(--t3);margin-top:12px">Кожен звіт, завантажений на сайт або надісланий Telegram-боту, автоматично додається сюди. Зберігаються останні 30.</div>`;
   if(mains.length<2&&accs.length<2){
@@ -2461,7 +2429,7 @@ function renderTrends(){
       const known=vals.filter(v=>v!=null);
       const delta=known.length>1?known[known.length-1]-known[0]:null;
       const dl=delta==null?'<td class="pc-zero">—</td>':`<td style="color:${delta>.05?'var(--green)':delta<-.05?'var(--red)':'var(--t3)'}">${delta>0?'▲ +':delta<0?'▼ ':''}${Math.round(delta*100)} п.п.</td>`;
-      return`<tr onclick="sellerClick('${s.name}')" style="cursor:pointer"><td>${esc(s.full||s.name)}</td>${vals.map((v,i)=>trendCell(v,i?vals[i-1]:null)).join('')}${dl}</tr>`;
+      return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${esc(s.full||s.name)}</td>${vals.map((v,i)=>trendCell(v,i?vals[i-1]:null)).join('')}${dl}</tr>`;
     }).join('');
     html+=`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title">👥 Продавці — виторг vs бенчмарк</div>
       <div style="overflow-x:auto"><table class="pen-table trend-table"><thead><tr><th style="text-align:left;min-width:150px">Продавець</th>${cols.map(e=>`<th title="${esc(e.period)}">${shortPeriod(e.period)}</th>`).join('')}<th>Зміна</th></tr></thead>
@@ -2818,7 +2786,7 @@ function goalCardHTML(g,withName){
     <div class="goal-nums"><span>старт ${g.start==null?'—':goalFmt(g.metric,g.start)}</span><b>${x.cur==null?'—':goalFmt(g.metric,x.cur)}</b><span>ціль ${goalFmt(g.metric,g.target)}${g.deadline?` до ${g.deadline.split('-').reverse().slice(0,2).join('.')}`:''}</span></div>
     <div class="goal-bar"><i style="width:${Math.round(p*100)}%"></i></div>
     ${g.note?`<div class="goal-note">${esc(g.note)}</div>`:''}
-    <div class="goal-act">${g.status==='active'?`<button onclick="setGoalStatus('${g.id}','done')">Виконано</button><button onclick="setGoalStatus('${g.id}','dropped')">Зняти</button>`:`<button onclick="setGoalStatus('${g.id}','active')">Повернути</button>`}<button onclick="deleteGoal('${g.id}')">Видалити</button></div>
+    <div class="goal-act">${g.status==='active'?`<button onclick="setGoalStatus(${js(g.id)},'done')">Виконано</button><button onclick="setGoalStatus(${js(g.id)},'dropped')">Зняти</button>`:`<button onclick="setGoalStatus(${js(g.id)},'active')">Повернути</button>`}<button onclick="deleteGoal(${js(g.id)})">Видалити</button></div>
   </div>`;
 }
 function renderGoalsList(){
@@ -3028,10 +2996,10 @@ function renderPlanSetup(){
   let s3='';
   if(b){
     const focus=planFocus(p),all=Object.entries(b.cats||{}).filter(([,c])=>c.rev>0).sort((a,c)=>c[1].rev-a[1].rev);
-    const row=([cat,x])=>{const c=(p.cats||{})[cat]||{},kk=planCatK(p,cat),ce=cat.replace(/'/g,"\\'");
-      return`<div class="pl-cat"><button class="pl-x" onclick="planFocusToggle('${ce}')" aria-label="Прибрати">×</button>
+    const row=([cat,x])=>{const c=(p.cats||{})[cat]||{},kk=planCatK(p,cat),ce=cat;
+      return`<div class="pl-cat"><button class="pl-x" onclick="planFocusToggle(${js(ce)})" aria-label="Прибрати">×</button>
         <div class="pl-cat-n">${esc(cat)}<small>${bL}: ${x.units} шт · ${fmtK(x.rev)} ₴</small></div>
-        <label class="pl-cat-k" title="${kk.src==='cat'?'з таблиці коефіцієнтів':kk.src==='biz'?'з таблиці: бізнес «всього»':kk.src==='own'?'вписано вручну':'коефіцієнта немає'}">×<input class="pl-in" inputmode="decimal" value="${String(kk.k).replace('.',',')}" onchange="planSetK('${ce}',this.value)"${kk.src==='own'?' style="border-color:var(--tag-deep)"':''}></label>
+        <label class="pl-cat-k" title="${kk.src==='cat'?'з таблиці коефіцієнтів':kk.src==='biz'?'з таблиці: бізнес «всього»':kk.src==='own'?'вписано вручну':'коефіцієнта немає'}">×<input class="pl-in" inputmode="decimal" value="${String(kk.k).replace('.',',')}" onchange="planSetK(${js(ce)},this.value)"${kk.src==='own'?' style="border-color:var(--tag-deep)"':''}></label>
         <div class="pl-cat-p"><b>${c.qty||0} шт</b><small>${fmtK(c.uah||0)} ₴</small></div></div>`;};
     const grp=(g,lbl)=>{const rows=focus.map(c=>[c,(b.cats||{})[c]]).filter(([,x])=>x&&(x.g||'dpt')===g);
       return rows.length?`<div class="pl-cat-g">${lbl}</div>`+rows.map(row).join(''):'';};
@@ -3056,8 +3024,8 @@ function renderPlanSetup(){
     const over=Object.keys(p.overDpt||{}).length+Object.keys(p.overAcc||{}).length;
     const rows=[...all.entries()].sort((a,c)=>((pc.wD[c[0]]||0)+(pc.wA[c[0]]||0))-((pc.wD[a[0]]||0)+(pc.wA[a[0]]||0))).map(([n,f])=>{
       const on=names.has(n),od=(p.overDpt||{})[n],oa=(p.overAcc||{})[n];
-      const w=(kind,o,v)=>`<input class="pl-in" inputmode="decimal" style="width:62px" value="${o!=null?String(o).replace('.',','):''}" placeholder="${on?(v*100).toFixed(1).replace('.',','):''}" onchange="planSetW('${kind}','${n}',this.value)"${on?'':' disabled'}>`;
-      return`<tr class="${on?'':'pl-off'}"><td><label class="pl-chk"><input type="checkbox" ${on?'checked':''} onchange="planToggle('${n}',this.checked)">${esc(_sh(f||n))}</label></td>
+      const w=(kind,o,v)=>`<input class="pl-in" inputmode="decimal" style="width:62px" value="${o!=null?String(o).replace('.',','):''}" placeholder="${on?(v*100).toFixed(1).replace('.',','):''}" onchange="planSetW(${js(kind)},${js(n)},this.value)"${on?'':' disabled'}>`;
+      return`<tr class="${on?'':'pl-off'}"><td><label class="pl-chk"><input type="checkbox" ${on?'checked':''} onchange="planToggle(${js(n)},this.checked)">${esc(_sh(f||n))}</label></td>
         <td class="r">${w('dpt',od,pc.wD[n]||0)}</td><td class="r num">${on?fmtK((+p.dpt||0)*(pc.wD[n]||0)):''}</td>
         <td class="r">${w('acc',oa,pc.wA[n]||0)}</td><td class="r num">${on?fmtK((+p.acc||0)*(pc.wA[n]||0)):''}</td></tr>`;}).join('');
     s4=`<div class="pl-step"><div class="pl-step-n">4</div><div class="pl-step-b">
@@ -3083,7 +3051,7 @@ function planCardHTML(r,pr,opts={}){
     ${biz('ДПТ',r.dpt,r.dptFact,r.dptPace)}${biz('АСС+Home',r.acc,r.accFact,r.accPace)}
     ${cats.length?`<div class="pl-cl">${cats.map(([cat,c])=>{const cp=catPace(c,pr);
       return`<div class="pl-cr"><span class="pl-cr-n">${esc(cat)}</span><span class="num pl-cr-q">${c.factQty!=null?`<b>${c.factQty}</b> / `:''}${c.qty} шт</span><span class="num pl-cr-u">${c.factUah!=null?fmtK(c.factUah)+' / ':''}${fmtK(c.uah)} ₴</span>${planIco(cp)}</div>`;}).join('')}</div>`:''}
-    ${opts.noCopy?'':`<button class="pl-copy" onclick="planCopyOne('${r.name}')">Скопіювати план</button>`}
+    ${opts.noCopy?'':`<button class="pl-copy" onclick="planCopyOne(${js(r.name)})">Скопіювати план</button>`}
   </div>`;
 }
 
@@ -3117,7 +3085,7 @@ function renderPlanProgress(){
         <td class="r num">${r.dptFact!=null?fmt(r.dptFact):'—'}</td><td class="r num pl-dim">${fmt(r.dpt)}</td>${pcell(r.dptPace,r.dpt)}
         <td class="r num">${r.accFact!=null?fmt(r.accFact):'—'}</td><td class="r num pl-dim">${fmt(r.acc)}</td>${pcell(r.accPace,r.acc)}
         <td class="r ${F!=null&&T&&k?planCls(F,T,k):'pc-zero'}"><b>${F!=null&&T?planPct(F/T):'—'}</b></td></tr>`;};
-    const th=(id,l)=>`<th class="r" style="cursor:pointer" onclick="S.planTSort='${id}';render()">${l}${ts===id?' ▾':''}</th>`;
+    const th=(id,l)=>`<th class="r" style="cursor:pointer" onclick="S.planTSort=${js(id)};render()">${l}${ts===id?' ▾':''}</th>`;
     const storeRow=line('Магазин',{dpt:+p.dpt||0,acc:+p.acc||0,dptFact:pr.storeDptFact,accFact:pr.storeAccFact,dptPace:pr.dptPace,accPace:pr.accPace},true);
     return store+bar+`<section class="card"><div style="overflow-x:auto"><table class="rank-table pl-table pl-total"><thead>
       <tr><th rowspan="2">Продавець</th><th colspan="4" class="pl-gh">ДПТ</th><th colspan="4" class="pl-gh">АСС+Home</th>${th('total','Разом')}</tr>
@@ -3134,7 +3102,7 @@ const fmtK=n=>n>=10000?Math.round(n/1000)+'к':n>=1000?(Math.round(n/100)/10).to
 function sellerPlanHTML(name){
   const p=P_PLANS[planDefaultMonth()];if(!p||!(+p.dpt||+p.acc))return'';
   const pr=planPrFor(p.month),x=pr&&pr.rows.find(r=>r.name===name);if(!x)return'';
-  return`<section class="card"><div class="card-h"><span class="card-t">План на ${monthLabel(p.month)}</span><button class="pill" onclick="S.planMonth='${p.month}';S.planTab='progress';go('targets')">Усі плани</button></div>
+  return`<section class="card"><div class="card-h"><span class="card-t">План на ${monthLabel(p.month)}</span><button class="pill" onclick="S.planMonth=${js(p.month)};S.planTab='progress';go('targets')">Усі плани</button></div>
     <div class="pl-body">${planCardHTML(x,pr,{full:true,noCopy:false}).replace('<div class="pl-card">','<div class="pl-card pl-card-in">')}</div></section>`;
 }
 
@@ -3370,10 +3338,10 @@ function renderArchive(){
       const cats=Object.entries(x.cats||{}).map(([c,v])=>`<span class="pl-sc">${esc(c)} <b>${v[0]}/${v[1]}</b>${planIco({pace:v[1]?v[0]/Math.max(.5,v[1]*kOf(e)):1})}</span>`).join('');
       return`<tr><td class="nm">${esc(n)}</td><td class="r num">${fmtK(x.dpt||0)}${x.dptPlan?` / ${fmtK(x.dptPlan)}`:''}</td><td class="r ${tn(d,e)}">${d==null?'—':d+'%'}</td>
         <td class="r num">${x.acc==null?'—':fmtK(x.acc)}${x.accPlan?` / ${fmtK(x.accPlan)}`:''}</td><td class="r ${tn(a,e)}">${a==null?'—':a+'%'}</td><td class="r">${P(x.q&&x.q.acc_pct)}</td><td><div class="ar-cats">${cats}</div></td></tr>`;}).join(''):'';
-    return`<section class="card ar-card"><div class="ar-h" onclick="S.archOpen=S.archOpen==='${m}'?null:'${m}';render()">
+    return`<section class="card ar-card"><div class="ar-h" onclick="S.archOpen=S.archOpen===${js(m)}?null:${js(m)};render()">
       <div><b>${monthLabel(m)}</b><small>${e.full?'повний місяць':`дані за ${e.days} з ${e.N} днів`}</small></div>
       <div class="ar-kpis"><span>ДПТ <b class="${tn(dp,e)}">${dp!=null?dp+'%':fmtK(s.dpt)}</b></span><span>АСС+Home <b class="${tn(ap,e)}">${ap!=null?ap+'%':(s.acc==null?'—':fmtK(s.acc))}</b></span><span>Частка АСС <b>${P(s.q&&s.q.acc_pct)}</b></span></div>
-      <div class="pills" style="margin:0">${m===S.viewMonth?'<span class="wk-now">відкрито</span>':m===liveMonth()?(S.viewMonth?`<button class="pill" onclick="event.stopPropagation();monthOff()">Поточний</button>`:''):monthData(m)?`<button class="pill on" onclick="event.stopPropagation();monthOn('${m}')">Відкрити місяць</button>`:''}<button class="pill" onclick="event.stopPropagation();archCopy('${m}')">Скопіювати підсумки</button><span class="ar-chev">${open?'▴':'▾'}</span></div></div>
+      <div class="pills" style="margin:0">${m===S.viewMonth?'<span class="wk-now">відкрито</span>':m===liveMonth()?(S.viewMonth?`<button class="pill" onclick="event.stopPropagation();monthOff()">Поточний</button>`:''):monthData(m)?`<button class="pill on" onclick="event.stopPropagation();monthOn(${js(m)})">Відкрити місяць</button>`:''}<button class="pill" onclick="event.stopPropagation();archCopy(${js(m)})">Скопіювати підсумки</button><span class="ar-chev">${open?'▴':'▾'}</span></div></div>
       ${open?`<div style="overflow-x:auto"><table class="rank-table pl-table"><thead><tr><th>Продавець</th><th class="r">ДПТ факт / план</th><th class="r">%</th><th class="r">АСС+Home</th><th class="r">%</th><th class="r">Частка АСС</th><th>Категорії</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}</section>`;}).join('');
   // продавці × місяці
   const ms=months.slice(0,6).reverse();
@@ -3416,7 +3384,7 @@ function structBar(parts,h=6){return`<div class="st-bar" style="height:${h}px">$
 function renderStructure(){
   const mode=S.stMode||'all';
   const D=structData(mode);
-  const pills=`<div class="pills" style="margin:0 0 14px">${[['all','Усі мої категорії'],['dpt','ДПТ'],['acc','АСС+Home']].map(([k,l])=>`<button class="pill${mode===k?' on':''}" onclick="S.stMode='${k}';render()">${l}</button>`).join('')}</div>`;
+  const pills=`<div class="pills" style="margin:0 0 14px">${[['all','Усі мої категорії'],['dpt','ДПТ'],['acc','АСС+Home']].map(([k,l])=>`<button class="pill${mode===k?' on':''}" onclick="S.stMode=${js(k)};render()">${l}</button>`).join('')}</div>`;
   if(!D)return pills+`<div class="empty">${mode==='acc'?'У звіті продажів немає бізнесів АСС+Home (Аксесуари, Посуд, Побутова хімія).':'Завантаж звіт «Продажі за категоріями».'}</div>`;
   const {cols,rows,storeTot,otherShare}=D;
   const colr=i=>ST_COLORS[i%ST_COLORS.length];
@@ -3699,7 +3667,7 @@ function renderKpi(){
   const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
   const bench=(lbl,V)=>`<tr class="bench"><td>${lbl}</td><td></td><td class="kp-rkc"></td>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${V[d.base]!=null?fmt(V[d.base]):''}</td>`:'')+`<td>${d.kind==='pace'?(V===K.store?kpiVal(d,V[d.k]):''):kpiVal(d,V[d.k])}</td>`).join('')).join('')}</tr>`;
   const sc=s=>s==null?'':s>=3.8?'pc-hi':s>=3.3?'pc-ok':s>=2.8?'pc-avg':s>=2.3?'pc-lo':'pc-vlo';
-  const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller='${r.name}';go('sellers');return false">${r.rank?`<span class="kp-rk-m">${r.rank}.</span>`:''}${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk kp-rkc">${r.rank||'—'}</td>
+  const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller=${js(r.name)};go('sellers');return false">${r.rank?`<span class="kp-rk-m">${r.rank}.</span>`:''}${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk kp-rkc">${r.rank||'—'}</td>
     ${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${r.v[d.base]!=null?r.v[d.base]:''}</td>`:'')+(r.v[d.k]==null?'<td class="pc-zero">·</td>':`<td class="${KPI_TD[r.t[d.k]]}" title="${esc(d.label)}">${kpiVal(d,r.v[d.k])}</td>`)).join('')).join('')}</tr>`).join('');
   return`<section class="card"><div class="card-h"><span class="card-t">Мій магазин проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div><div class="kp-tiles">${tiles}</div></section>
     <section class="card"><div class="card-h"><span class="card-t">KPI продавців</span><button class="pill" onclick="kpiImgOpen()">🖼 Картинка для чату</button></div>
@@ -3798,7 +3766,7 @@ function renderSettings(){
     <p class="cfg-note">Приховані продавці (звільнені, стажери, сусідні відділи) не показуються в таблицях, KPI і 1:1, але залишаються у звітах, тож підсумки магазину не змінюються. Колір — для аватарки в 1:1 і графіку.</p></section>`;
   // ── Бізнеси
   const skipped=(lsGet(LS_SKIPPED)||[]).filter(b=>!BIZ_GROUP[b]);
-  const gp=(b,g,cur)=>`<button class="pill${cur===g?' on':''}" data-b="${esc(b)}" onclick="cfgSetBiz(this.dataset.b,'${g}')">${g==='dpt'?'ДПТ':g==='acc'?'АСС+Home':'Не враховувати'}</button>`;
+  const gp=(b,g,cur)=>`<button class="pill${cur===g?' on':''}" data-b="${esc(b)}" onclick="cfgSetBiz(this.dataset.b,${js(g)})">${g==='dpt'?'ДПТ':g==='acc'?'АСС+Home':'Не враховувати'}</button>`;
   const bizRow=(b,cur)=>`<div class="cfg-row${cur?'':' is-off'}"><div class="cfg-name"><b>${esc(b)}</b>${cur?'':'<small>був у звіті, зараз не враховується</small>'}</div>
     <div class="cfg-acts pills" style="margin:0">${gp(b,'dpt',cur)}${gp(b,'acc',cur)}<button class="pill${cur?'':' on'}" data-b="${esc(b)}" onclick="${cur?'cfgSetBiz(this.dataset.b,null)':''}">Не враховувати</button></div></div>`;
   const bizCard=`<section class="card"><div class="card-h"><span class="card-t">Бізнеси і частини плану</span><button class="btn" onclick="cfgReset('biz')">Як було</button></div>
@@ -3832,7 +3800,7 @@ const HUB_OF={};HUBS.forEach(h=>h.tabs.forEach(([v])=>HUB_OF[v]=h.id));
 function hubTabs(){
   const h=HUBS.find(x=>x.id===HUB_OF[S.view]);
   if(!h||h.tabs.length<2)return'';
-  return`<div class="hub-tabs" role="tablist">${h.tabs.map(([v,l])=>`<button role="tab" aria-selected="${S.view===v}" class="hub-tab${S.view===v?' on':''}" onclick="go('${v}')">${l}</button>`).join('')}</div>`;
+  return`<div class="hub-tabs" role="tablist">${h.tabs.map(([v,l])=>`<button role="tab" aria-selected="${S.view===v}" class="hub-tab${S.view===v?' on':''}" onclick="go(${js(v)})">${l}</button>`).join('')}</div>`;
 }
 function syncNav(){
   const hub=HUB_OF[S.view]||S.view;
@@ -3888,7 +3856,7 @@ function actionBoxHTML(a){
   if(!a)return'';
   return`<div class="act-box${a.good?' good':''}"><div class="act-ico" aria-hidden="true">${a.ico}</div><div><div class="act-k">${a.good?'Так тримати':'Головне на тиждень'}</div><div class="act-t">${esc(a.text)}</div><div class="act-s">${esc(a.sub)}</div></div></div>`;
 }
-const avatarHTML=(n,sz)=>`<span class="av" style="background:${sellerColor(n)};${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px`:''}">${mSellerInitials(n)}</span>`;
+const avatarHTML=(n,sz)=>`<span class="av" style="background:${sellerColor(n)};${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px`:''}">${esc(mSellerInitials(n))}</span>`;
 
 // ═══ ТИЖДЕНЬ А/Б ДЛЯ ГРАФІКА 1:1 ═══
 function isoWeek(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-day);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return Math.ceil(((d-y)/864e5+1)/7);}
@@ -3905,11 +3873,11 @@ function pulseToday(pr,K){
     if(days>=3)items.push({ico:'⏰',tone:'warn',html:`Останній звіт продажів закінчується <b>${new Date(r.to).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}</b> — ${days} дн. тому. Завантаж свіжий, щоб цифри були точні.`,btn:`<label class="pill on">Завантажити<input type="file" accept=".xlsx,.xls" multiple hidden onchange="handleAnyFiles(this.files);this.value=''"></label>`});}
   // план на місяць
   const m=planDefaultMonth(),p=P_PLANS[m];
-  if(!p||!(+p.dpt||+p.acc))items.push({ico:'📅',tone:'warn',html:`План на <b>${monthLabel(m)}</b> ще не введено — без нього немає кілець плану і темпу продавців.`,btn:`<button class="pill on" onclick="S.planMonth='${m}';S.planTab='setup';go('targets')">Ввести план</button>`});
+  if(!p||!(+p.dpt||+p.acc))items.push({ico:'📅',tone:'warn',html:`План на <b>${monthLabel(m)}</b> ще не введено — без нього немає кілець плану і темпу продавців.`,btn:`<button class="pill on" onclick="S.planMonth=${js(m)};S.planTab='setup';go('targets')">Ввести план</button>`});
   // 1:1 сьогодні
   const wk=mWeekNow(),day=DAY_UK[new Date().getDay()],who=((mSched()[wk]||{})[day]||[]);
   if(who.length)items.push({ico:'🗓',html:`Сьогодні 1:1 (тиждень ${wk==='A'?'А':'Б'} · <a href="#" onclick="mWeekSwap();return false">не той тиждень?</a>): ${who.map(n=>`<b>${esc(n)}</b>`).join(', ')}`,
-    btn:who.map(n=>`<button class="pill" onclick="go('meetings');mOpenModal('${n}')">Повістка: ${esc(n.split(' ')[0])}</button>`).join('')});
+    btn:who.map(n=>`<button class="pill" onclick="go('meetings');mOpenModal(${js(n)})">Повістка: ${esc(n.split(' ')[0])}</button>`).join('')});
   // фідбек
   const sentAt=n=>FB_SENT[n]&&(!S.fileAt||new Date(FB_SENT[n])>=new Date(S.fileAt));
   const names=K.rows.length?K.rows.map(x=>x.name):(S.sellers||[]).filter(s=>s.revenue>0).map(s=>s.name);
@@ -3917,7 +3885,7 @@ function pulseToday(pr,K){
   if(todo.length)items.push({ico:'📨',html:`Фідбек після останнього звіту ще не отримали <b>${todo.length} з ${names.length}</b> продавців.`,btn:`<button class="pill on" onclick="S.fbFilter='todo';go('feedback')">Відкрити фідбек</button>`});
   // хто відстає від графіка
   if(pr){const lag=pr.rows.filter(x=>[x.dptPace,x.accPace].some(q=>q&&q.pace<.85)).sort((a,b)=>Math.min(...[a.dptPace,a.accPace].filter(Boolean).map(q=>q.pace))-Math.min(...[b.dptPace,b.accPace].filter(Boolean).map(q=>q.pace)));
-    if(lag.length)items.push({ico:'🐢',tone:'bad',html:`Відстають від графіка плану: ${lag.slice(0,4).map(x=>`<a href="#" onclick="openSeller('${x.name}');return false"><b>${esc(x.name)}</b></a>`).join(', ')}${lag.length>4?` і ще ${lag.length-4}`:''}`,btn:`<button class="pill" onclick="S.planTab='progress';S.planView='table';go('targets')">Таблиця плану</button>`});}
+    if(lag.length)items.push({ico:'🐢',tone:'bad',html:`Відстають від графіка плану: ${lag.slice(0,4).map(x=>`<a href="#" onclick="openSeller(${js(x.name)});return false"><b>${esc(x.name)}</b></a>`).join(', ')}${lag.length>4?` і ще ${lag.length-4}`:''}`,btn:`<button class="pill" onclick="S.planTab='progress';S.planView='table';go('targets')">Таблиця плану</button>`});}
   // де команда втрачає найбільше грошей
   if(K.rows.length){
     const sum={};K.rows.forEach(rw=>K.defs.forEach(d=>{const c=rw.cells[d.k];if(d.kind==='pct'&&c&&c.uah>0&&(rw.t[d.k]==='lo'||rw.t[d.k]==='vlo')){const o=sum[d.k]=sum[d.k]||{d,uah:0,n:0};o.uah+=c.uah;o.n++;}}));
@@ -3934,7 +3902,7 @@ function pulseTeam(pr,K){
     const x=pr&&pr.rows.find(z=>z.name===r.name),w=K.rows.length?kpiWeak(K,r.name,1)[0]:null,st=!w&&K.rows.length?kpiStrong(K,r.name,1)[0]:null;
     const pc=(lbl,p)=>p?`<span class="tm-pl" title="${lbl}: ${planPct(p.pct)} плану, ${Math.round(p.pace*100)}% від графіка"><i style="background:${paceVar(p)}"></i>${lbl} ${planPct(p.pct)}</span>`:'';
     const chip=w?`<span class="chip-dn">${esc(w.d.short)} ${kpiVal(w.d,w.v)}${w.c.uah?` · −${fmtK(w.c.uah)} ₴`:''}</span>`:st?`<span class="chip-up">${esc(st.d.short)} ${kpiVal(st.d,st.v)}</span>`:'';
-    return`<button class="tm-row" onclick="openSeller('${r.name}')"><span class="tm-rk">${r.rank||'—'}</span>${avatarHTML(r.name,34)}
+    return`<button class="tm-row" onclick="openSeller(${js(r.name)})"><span class="tm-rk">${r.rank||'—'}</span>${avatarHTML(r.name,34)}
       <span class="tm-nm"><b>${esc(_sh(r.full))}</b><span class="tm-sub">${x?pc('ДПТ',x.dptPace)+pc('АСС',x.accPace):''}</span></span>
       <span class="tm-chip">${chip}</span>${r.score!=null?`<span class="tm-sc ${scoreCls(r.score)}">${kpiScoreT(r.score)}</span>`:''}</button>`;}).join('');
   return`<section class="card"><div class="card-h"><span class="card-t">Команда${K.rows.length?' за балом KPI':''}</span><button class="pill" onclick="go('kpi')">Усі KPI</button></div>
@@ -3968,7 +3936,7 @@ function sellerCatsHTML(s){
     const pc=x&&x.cats[c.cat],plan=pc&&pc.qty?`<span class="cs-pl ${k?planCls(pc.factQty,pc.qty,k):''}">${pc.factQty??c.units} / ${pc.qty}</span>`:'<span class="pc-zero">—</span>';
     return`<tr><td>${esc(c.cat)}<small class="cs-b">${isAccBiz(c.biz)?'АСС':'ДПТ'}</small></td><td class="r num">${c.units||0}</td><td class="r num">${fmt(c.rev)}</td><td class="r">${plan}</td>
       <td class="r">${d==null||Math.abs(d)<1?'<span class="pc-zero">≈</span>':`<span class="${d>0?'chip-up':'chip-dn'}">${d>0?'+':'−'}${Math.round(Math.abs(d))} п.п.</span>`}</td></tr>`;}).join('');
-  const pills=BIZ_PILLS.map(([b,l])=>`<button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter='${b}';render();if(isMobile()&&S.selSeller)sellerClick(S.selSeller)">${l}</button>`).join('');
+  const pills=BIZ_PILLS.map(([b,l])=>`<button class="pill${S.bizFilter===b?' on':''}" onclick="S.bizFilter=${js(b)};render();if(isMobile()&&S.selSeller)sellerClick(S.selSeller)">${l}</button>`).join('');
   return`<section class="card"><div class="card-h"><span class="card-t">Категорії</span><div class="pills" style="margin:0">${pills}</div></div>
     ${sold.length?`<div style="overflow-x:auto"><table class="rank-table cs-table"><thead><tr><th>Категорія</th><th class="r">шт</th><th class="r">Виторг, ₴</th><th class="r">План, шт</th><th class="r" title="Частка категорії у виторгу продавця мінус частка в магазині">Частка vs маг.</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty" style="padding:18px">Немає продажів у вибраних категоріях</div>'}
     ${zero.length?`<p class="q-meta cs-zero">Без продажів: ${zero.map(c=>esc(c.cat)).join(', ')}</p>`:''}</section>`;
@@ -3986,14 +3954,14 @@ function sellerDetailHTML(s,sellers){
     ${D&&D.action?actionBoxHTML(D.action):''}
     ${x&&(x.dpt||x.acc)?`<div class="sp-sec">${planRingsHTML(x,112)}</div>`:''}
     ${kr?`<div class="sp-sec"><div class="sp-lbl">KPI проти магазину</div>${sellerKpiTiles(K,kr)}</div>`:''}
-    <div class="sp-act"><button class="btn-tag" onclick="fbCardOpen('${s.name}')">🖼 Картка для продавця</button><button class="pill" onclick="S.fbFilter='all';go('feedback')">Текст фідбеку</button><button class="pill" onclick="go('meetings');mOpenModal('${s.name}')">Повістка 1:1</button><button class="pill" onclick="openGoalModal({seller:'${s.name}'})">+ Ціль</button></div>
+    <div class="sp-act"><button class="btn-tag" onclick="fbCardOpen(${js(s.name)})">🖼 Картка для продавця</button><button class="pill" onclick="S.fbFilter='all';go('feedback')">Текст фідбеку</button><button class="pill" onclick="go('meetings');mOpenModal(${js(s.name)})">Повістка 1:1</button><button class="pill" onclick="openGoalModal({seller:${js(s.name)}})">+ Ціль</button></div>
   </section>`;
   const Q=S.accData&&S.accData.kind==='acc2'&&S.accData.groups?S.accData:null;
   const qa=Q&&Q.sellers.find(z=>z.name===s.name);
   const qBlock=qa?`<section class="card"><div class="card-h"><span class="card-t">Якість допродажів · ${esc(Q.period)}</span><button class="pill" onclick="S.qualityTab='attach';go('quality')">Усі продавці</button></div>
       <div style="padding:12px 14px;overflow-x:auto">${accSummaryMatrix(Q,{only:s.name})}</div></section>`:'';
   const my=G_GOALS.filter(g=>g.seller===s.name&&g.status==='active');
-  const goals=`<section class="card"><div class="card-h"><span class="card-t">Цілі</span><button class="pill" onclick="openGoalModal({seller:'${s.name}'})">+ Ціль</button></div>
+  const goals=`<section class="card"><div class="card-h"><span class="card-t">Цілі</span><button class="pill" onclick="openGoalModal({seller:${js(s.name)}})">+ Ціль</button></div>
       <div style="padding:14px">${my.length?`<div class="goal-grid">${my.map(g=>goalCardHTML(g,false)).join('')}</div>`:'<div class="w-empty" style="border:0;padding:4px 2px">Цілей ще немає. Домовились на 1:1 — зафіксуй тут, і прогрес оновлюватиметься з кожним звітом.</div>'}</div></section>`;
   return hero+sellerCatsHTML(s)+qBlock+goals;
 }
@@ -4158,7 +4126,7 @@ function archBannerHTML(){
 }
 function archPulseCard(mk){
   const e=A_ARCH[mk];if(!e)return'';
-  return`<section class="card"><div class="card-h"><span class="card-t">Підсумки: ${monthLabel(mk)}</span><button class="pill" onclick="archCopy('${mk}')">Скопіювати</button></div><div class="ab-sum">${esc(monthSummaryText(e,archPrev(mk)))}</div></section>`;
+  return`<section class="card"><div class="card-h"><span class="card-t">Підсумки: ${monthLabel(mk)}</span><button class="pill" onclick="archCopy(${js(mk)})">Скопіювати</button></div><div class="ab-sum">${esc(monthSummaryText(e,archPrev(mk)))}</div></section>`;
 }
 
 // ═══ ЗВОРОТНИЙ ЗВ'ЯЗОК ПРОДАВЦЯМ ═══
@@ -4183,9 +4151,9 @@ function renderFeedbackPeople(names){
     <div class="fb-bar"><div class="pills" style="margin:0"><button class="pill${filter==='todo'?' on':''}" onclick="S.fbFilter='todo';render()">Ще не надіслано (${todo})</button><button class="pill${filter==='all'?' on':''}" onclick="S.fbFilter='all';render()">Усі (${list.length})</button></div>
     <div class="seg"><button class="${S.fbFull?'':'on'}" onclick="S.fbFull=false;render()">Коротко</button><button class="${S.fbFull?'on':''}" onclick="S.fbFull=true;render()">Детально</button></div></div>
     ${shown.length?`<div class="fb-grid">${shown.map(x=>`<section class="fb${x.sent?' sent':''}" data-n="${esc(x.n)}">
-      <div class="fb-h"><b>${esc(x.f)}</b><button class="fb-st" onclick="fbToggle('${x.n}')" title="Змінити позначку">${x.sent?`✓ Надіслано ${fmtD(x.sent)}`:'Не надіслано'}</button></div>
+      <div class="fb-h"><b>${esc(x.f)}</b><button class="fb-st" onclick="fbToggle(${js(x.n)})" title="Змінити позначку">${x.sent?`✓ Надіслано ${fmtD(x.sent)}`:'Не надіслано'}</button></div>
       <textarea class="fb-text" rows="${Math.min(22,x.text.split('\n').length+1)}">${esc(x.text)}</textarea>
-      <div class="fb-act"><button class="btn-tag" onclick="fbCopy('${x.n}',this)">Скопіювати</button><button class="pill" onclick="fbCardOpen('${x.n}',this)">🖼 Картка</button>${navigator.share?`<button class="pill" onclick="fbShare('${x.n}',this)">Поділитися</button>`:''}<button class="pill" onclick="openGoalModal({seller:'${x.n}'})">+ Ціль</button></div>
+      <div class="fb-act"><button class="btn-tag" onclick="fbCopy(${js(x.n)},this)">Скопіювати</button><button class="pill" onclick="fbCardOpen(${js(x.n)},this)">🖼 Картка</button>${navigator.share?`<button class="pill" onclick="fbShare(${js(x.n)},this)">Поділитися</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(x.n)}})">+ Ціль</button></div>
     </section>`).join('')}</div>`:`<div class="empty" style="padding:30px">Усім уже надіслано. Новий звіт — нові тексти.</div>`}`;
 }
 function fbText(btn){return btn.closest('.fb').querySelector('.fb-text').value;}
@@ -5076,7 +5044,7 @@ function renderQuality(){
   if(!Q)return empty('«Щоденний звіт по АСС і Home» — якість','Тут видно, хто допродає чохол, скло й зарядку до смартфона, мишу й сумку до ноутбука, кріплення до ТВ, хімію до пральної машини — і скільки аксесуарів недодано у штуках.');
   const raw=Q;
   const v=S.accPeriod&&raw.periods.some(p=>p.key===S.accPeriod)?accSelect(raw,S.accPeriod):raw;
-  const months=raw.periods.length>1?`<div class="pills">${raw.periods.map(p=>`<button class="pill${p.key===v.key?' on':''}" onclick="S.accPeriod='${p.key}';render()">${esc(p.label)}</button>`).join('')}</div>`:'';
+  const months=raw.periods.length>1?`<div class="pills">${raw.periods.map(p=>`<button class="pill${p.key===v.key?' on':''}" onclick="S.accPeriod=${js(p.key)};render()">${esc(p.label)}</button>`).join('')}</div>`:'';
   const meta=`<p class="q-meta">Звіт від ${esc(raw.reportDate||'—')}, період: <b>${esc(v.period)}</b>${v.prevLabel?`. Стрілки — зміна до періоду «${esc(v.prevLabel)}»`:''}.${raw.warnings&&raw.warnings.length?` Пропущено ${raw.warnings.length} підозрілих значень.`:''}</p>`;
   const gap=accStoreGap(v);
   const res=accReserve(v);
@@ -5090,7 +5058,7 @@ function renderQuality(){
       return`<tr><td>${x.label}</td><td class="r num" style="font-weight:600">${P(x.sp)} ${arrow(x.sp,x.prev)}</td><td class="r num" style="color:var(--t3)">${P(x.ap)}</td>
         <td class="r"><span class="dv ${cls}">${pp(d)}</span></td><td class="r num">${x.missed>=1?'−'+Math.round(x.missed)+' шт':''}</td></tr>`;}).join('')+'</tbody></table></section>';
   }).join('');
-  const top=res.slice(0,6).map(r=>`<button class="w-row" onclick="openGoalModal({seller:'${r.s.name}',metric:'${r.k}',target:${r.tp.toFixed(3)}})">
+  const top=res.slice(0,6).map(r=>`<button class="w-row" onclick="openGoalModal({seller:${js(r.s.name)},metric:${js(r.k)},target:${r.tp.toFixed(3)}})">
       <span class="w-name">${esc(r.s.full)}</span>
       <span class="w-why">${r.label} ${r.g.to}: ${P(r.sp)} при ${P(r.tp)} у магазині, продав ${r.base} шт</span>
       <span class="w-side"><span class="dv down">−${Math.round(r.missed)} шт</span></span></button>`).join('');
@@ -5121,18 +5089,13 @@ function renderQuality(){
 // ═══════════════════════════════════════════════════════════════
 // MEETINGS 1:1 LOGIC
 // ═══════════════════════════════════════════════════════════════
-const SELLER_COLORS={
-  'Устинова Л.':'#4f46e5','Соболєв А.':'#b45309','Кисельов Д.':'#2563eb',
-  'Дудник А.':'#db2777','Бородай О.':'#7c3aed','Азаров Д.':'#0891b2',
-  'Фесенко Я.':'#0f766e','Кравцова А.':'#be185d','Синицина Г.':'#065f46',
-  'Миценко А.':'#6b7280','Куценко М.':'#dc2626','Пачковський І.':'#1d4ed8',
-  'Мехтієв Р.':'#d97706','Гаврихів Р.':'#059669'
-};
+// Кольори продавців задаються в «Налаштуваннях» (зберігаються у браузері й синхронізуються, а не в коді)
+const SELLER_COLORS={};
 
 // Графік 1:1 за замовчуванням; тепер його можна змінювати на сайті (зберігається і синхронізується)
 const M_SCHEDULE_DEFAULT={
-  A:{'Пн':['Устинова Л.'],'Вт':['Кисельов Д.','Гаврихів Р.'],'Ср':[],'Чт':[],'Пт':['Пачковський І.','Фесенко Я.'],'Сб':['Дудник А.','Азаров Д.'],'Нд':['Бородай О.']},
-  B:{'Пн':[],'Вт':['Куценко М.','Синицина Г.'],'Ср':[],'Чт':[],'Пт':['Соболєв А.','Кравцова А.'],'Сб':[],'Нд':['Кисельов Д.']}
+  A:{'Пн':[],'Вт':[],'Ср':[],'Чт':[],'Пт':[],'Сб':[],'Нд':[]},
+  B:{'Пн':[],'Вт':[],'Ср':[],'Чт':[],'Пт':[],'Сб':[],'Нд':[]}
 };
 let M_SCHED=null;
 const mSched=()=>{
@@ -5240,12 +5203,12 @@ function mRenderLogEntry(log){
       <div class="sched-avatar" style="background:${color};width:28px;height:28px;font-size:12px;flex-shrink:0">${mSellerInitials(log.seller)}</div>
       <div class="log-emp-name">${log.seller}</div>
       <span class="log-date-badge">${d}</span>
-      <button class="log-del" onclick="mDeleteLog('${log.id}')" title="Видалити">✕</button>
+      <button class="log-del" onclick="mDeleteLog(${js(log.id)})" title="Видалити">✕</button>
     </div>
     ${log.discuss?`<div class="log-section">💬 Обговорили</div><div class="log-text">${esc(log.discuss)}</div>`:''}
     ${log.agree?`<div class="log-section">🤝 Домовились</div><div class="log-text">${esc(log.agree)}</div>`:''}
     ${log.deadline?`<div><span class="log-deadline">📅 Дедлайн: ${esc(log.deadline)}</span></div>`:''}
-    <div style="margin-top:10px"><button class="pill" onclick="openGoalModal({seller:'${log.seller}',note:${JSON.stringify(log.agree||'').replace(/"/g,'&quot;')}})">+ Ціль із цієї зустрічі</button></div>
+    <div style="margin-top:10px"><button class="pill" onclick="openGoalModal({seller:${js(log.seller)},note:${js(log.agree||'')}})">+ Ціль із цієї зустрічі</button></div>
   </div>`;
 }
 
@@ -5270,18 +5233,18 @@ function renderMeetings(){
           return;
         }
         const ed=S.schedEdit,team=teamNames();
-        schedHtml+=`<div class="sched-day${sellers.length?' has-meetings':''}"><div class="sched-day-h"><span class="sched-day-name">${day}</span>${ed?`<select class="sched-add" onchange="if(this.value)mSchedEdit('${week}','${day}',this.value,true)"><option value="">+ додати продавця</option>${team.filter(n=>!sellers.includes(n)).map(n=>`<option>${n}</option>`).join('')}</select>`:''}</div>`;
+        schedHtml+=`<div class="sched-day${sellers.length?' has-meetings':''}"><div class="sched-day-h"><span class="sched-day-name">${day}</span>${ed?`<select class="sched-add" onchange="if(this.value)mSchedEdit(${js(week)},${js(day)},this.value,true)"><option value="">+ додати продавця</option>${team.filter(n=>!sellers.includes(n)).map(n=>`<option>${n}</option>`).join('')}</select>`:''}</div>`;
         sellers.forEach(seller=>{
           const gone=team.length&&!team.includes(seller);
-          if(ed){schedHtml+=`<div class="sched-person"><div class="sched-avatar" style="background:${sellerColor(seller)}">${mSellerInitials(seller)}</div><span class="sched-name">${seller}${gone?' <small style="color:var(--red)">немає у звітах</small>':''}</span><button class="sched-log-btn" onclick="mSchedEdit('${week}','${day}','${seller}',false)">Прибрати</button></div>`;return;}
+          if(ed){schedHtml+=`<div class="sched-person"><div class="sched-avatar" style="background:${sellerColor(seller)}">${esc(mSellerInitials(seller))}</div><span class="sched-name">${esc(seller)}${gone?' <small style="color:var(--red)">немає у звітах</small>':''}</span><button class="sched-log-btn" onclick="mSchedEdit(${js(week)},${js(day)},${js(seller)},false)">Прибрати</button></div>`;return;}
           const key=`${week}_${day}_${seller}`;
           const isDone=!!M_DONE[key];
           const color=sellerColor(seller);
           schedHtml+=`<div class="sched-person"${gone?' style="opacity:.5"':''}>
-            <div class="sched-avatar" style="background:${color}">${mSellerInitials(seller)}</div>
-            <span class="sched-name">${seller}</span>
-            <button class="sched-log-btn" onclick="mOpenModal('${seller}')">Повістка і запис</button>
-            <button class="sched-done-btn${isDone?' done':''}" onclick="mToggleDone('${key}',this)">✓</button>
+            <div class="sched-avatar" style="background:${color}">${esc(mSellerInitials(seller))}</div>
+            <span class="sched-name">${esc(seller)}</span>
+            <button class="sched-log-btn" onclick="mOpenModal(${js(seller)})">Повістка і запис</button>
+            <button class="sched-done-btn${isDone?' done':''}" onclick="mToggleDone(${js(key)},this)">✓</button>
           </div>`;
         });
         schedHtml+='</div>';
@@ -5291,8 +5254,9 @@ function renderMeetings(){
     const inSched=new Set(['A','B'].flatMap(w=>Object.values(mSched()[w]).flat()));
     const free=teamNames().filter(n=>!inSched.has(n));
     const gone=[...inSched].filter(n=>S.sellers&&S.sellers.length&&!teamNames().includes(n));
-    const note=(free.length?`<div class="sched-note">Без дня для 1:1: <b>${free.join(', ')}</b>${S.schedEdit?'':` — <a href="#" onclick="S.schedEdit=true;render();return false">призначити</a>`}</div>`:'')
-      +(gone.length&&!S.schedEdit?`<div class="sched-note">У графіку, але немає у звітах: <b>${gone.join(', ')}</b> — <a href="#" onclick="S.schedEdit=true;render();return false">прибрати</a></div>`:'');
+    const note=(!inSched.size&&!S.schedEdit?`<div class="sched-note">Графік 1:1 ще порожній — <a href="#" onclick="S.schedEdit=true;render();return false">скласти графік</a>. Він збережеться в браузері й синхронізується між пристроями.</div>`:'')
+      +(free.length?`<div class="sched-note">Без дня для 1:1: <b>${esc(free.join(', '))}</b>${S.schedEdit?'':` — <a href="#" onclick="S.schedEdit=true;render();return false">призначити</a>`}</div>`:'')
+      +(gone.length&&!S.schedEdit?`<div class="sched-note">У графіку, але немає у звітах: <b>${esc(gone.join(', '))}</b> — <a href="#" onclick="S.schedEdit=true;render();return false">прибрати</a></div>`:'');
     content=`<div class="sched-bar"><button onclick="mOpenModal()" style="padding:9px 18px;border-radius:var(--r);background:var(--blue-bg);border:1px solid var(--blue-bd);color:var(--blue);font-size:13px;font-weight:600;cursor:pointer">+ Новий запис 1:1</button><button class="pill${S.schedEdit?' on':''}" onclick="S.schedEdit=!S.schedEdit;render()">${S.schedEdit?'Готово':'✎ Змінити графік'}</button></div>${note}${schedHtml}`;
   } else {
     const sorted=[...M_LOGS].sort((a,b)=>new Date(b.date)-new Date(a.date));
