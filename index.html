@@ -1122,7 +1122,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.23</div>
+    <div class="sb-tag">Sales OS · версія 5.24</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -3274,11 +3274,12 @@ function teamBlockStructure(ctx){
   const D=structData('all'),{nm,per}=ctx,L=[`🧩 Структура продажів · ${per}`];
   const top=D.cols.slice(0,3).map(c=>`${c.cat.toLowerCase()} ${stP(c.share)}`);
   if(top.length)L.push(`Магазин: ${top.join(', ')}.`);
-  D.rows.slice(0,8).forEach(r=>{
-    const up=r.up.slice(0,2).map(u=>`${u.cat.toLowerCase()} +${Math.round(u.d)}`),dn=r.dn.slice(0,1).map(u=>`${u.cat.toLowerCase()} −${Math.round(Math.abs(u.d))}`);
-    if(up.length||dn.length)L.push(`• ${nm(r)}: ${up.length?'сильні — '+up.join(', '):''}${up.length&&dn.length?'; ':''}${dn.length?'мало — '+dn.join(', '):''}`);
-  });
-  L.push('Числа — п.п. до частки магазину. «Мало» — категорія, яку варто пропонувати частіше.');
+  // коротко: 3 найпомітніші сильні сторони і 3 категорії, яких бракує (різниця з магазином від 5 п.п.)
+  const pick=(k,sgn)=>D.rows.map(r=>({r,u:r[k][0]})).filter(x=>x.u&&Math.abs(x.u.d)>=5).sort((p,q)=>sgn*(q.u.d-p.u.d)).slice(0,3)
+    .map(x=>`${nm(x.r)} — ${x.u.cat.toLowerCase()}`).join('; ');
+  const up=pick('up',1),dn=pick('dn',-1);
+  if(up)L.push(`👏 Сильні сторони: ${up}.`);
+  if(dn)L.push(`⚠️ Пропонуйте частіше: ${dn}.`);
   return{id:'struct',title:'Структура продажів',name:'4-struktura.png',url,text:L.join('\n')};
 }
 // Якість: одна або кілька груп звіту АСС («шт» + проникнення аксесуарів)
