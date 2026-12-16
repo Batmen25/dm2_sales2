@@ -880,6 +880,17 @@ td.pc-zero{color:var(--t3)}
 .ag ul{margin:3px 0 0;padding-left:18px;font-size:13px;line-height:1.45;color:var(--t1)}
 .ag-last{background:var(--amber-bg);border-radius:8px;padding:6px 10px}
 @media(max-width:900px){.tm-wrap{grid-template-columns:1fr}}
+.tb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.tb-note{font-size:12px;color:var(--t3);flex:1 1 240px;line-height:1.45}
+.tb-list{display:flex;flex-direction:column;gap:14px}
+.tb-card{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r2);padding:12px 14px}
+.tb-h{display:flex;gap:10px;align-items:center;cursor:pointer;margin-bottom:10px;font-size:14px}
+.tb-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bg3);font-weight:800;font-size:12px}
+.tb-card:has(.tb-on:not(:checked)) .tb-body{opacity:.4}
+.tb-body{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:14px;align-items:start}
+.tb-txt{field-sizing:content;max-height:420px;width:100%;box-sizing:border-box;font:13px/1.5 var(--f-ui);padding:10px 12px;border:1px solid var(--bd2);border-radius:var(--r2);background:var(--bg1);color:var(--t1);resize:vertical}
+.tb-img img{display:block;max-width:100%;max-height:460px;width:auto;height:auto;border-radius:6px;border:1px solid var(--bd)}
+@media(max-width:900px){.tb-body{grid-template-columns:1fr}}
 
 /* ─── плани v2 ─── */
 .pl-setup{padding:4px 0}
@@ -1111,7 +1122,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.22</div>
+    <div class="sb-tag">Sales OS · версія 5.23</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -3149,6 +3160,9 @@ function drawTable({title,sub,groups,cols,rows}){
   const S2=2,pad=20,rh=36,hh=42,gh=26,F=getComputedStyle(document.body).fontFamily||'sans-serif';
   // колонка не вужча за найдовше слово заголовка
   {const m=document.createElement('canvas').getContext('2d');m.font=`600 11.5px ${F}`;cols.forEach(c=>{const lw=Math.max(...String(c.t).split(' ').map(w=>m.measureText(w).width));if(lw+14>c.w)c.w=Math.ceil(lw+14);});}
+  // таблиця не вужча за заголовок і підпис (інакше підпис обрізається): додаємо ширину першій колонці
+  {const m=document.createElement('canvas').getContext('2d');m.font=`400 13px ${F}`;const sw=sub?m.measureText(sub).width:0;m.font=`700 19px ${F}`;
+   const need=Math.ceil(Math.max(sw,m.measureText(title).width))-cols.reduce((a,c)=>a+c.w,0);if(need>0)cols[0].w+=need+4;}
   const W=pad*2+cols.reduce((a,c)=>a+c.w,0);
   const H=pad+30+(sub?20:0)+10+(groups?gh:0)+hh+rows.length*rh+pad;
   const cv=document.createElement('canvas');cv.width=W*S2;cv.height=H*S2;
@@ -3191,133 +3205,217 @@ const toneVs=(v,ref)=>v==null?'zero':ref>0?(v>=ref*1.25?'hi':v>=ref*1.02?'ok':v>
 const tonePace=p=>p==null?null:p>=1?'hi':p>=.9?'ok':p>=.7?'avg':'lo';
 const kfmt=n=>n==null?'—':n>=10000?Math.round(n/1000)+'к':n>=1000?(Math.round(n/100)/10+'к').replace('.',','):String(Math.round(n));
 
-function teamImages(){
-  const imgs=[];
-  try{const u=drawKpi();if(u)imgs.push({name:'kpi.png',title:'KPI продавців',url:u});}catch(e){console.error(e);}
-  try{const u=drawStructure('all');if(u)imgs.push({name:'struktura.png',title:'Структура продажів',url:u});}catch(e){console.error(e);}
-  const qv=S.accData&&S.accData.groups?accSelect(S.accData,S.accPeriod):null;
-  const tv=S.accTop&&S.accTop.kind==='acc2'?accSelect(S.accTop):null;
-  const P=v=>v==null?'—':Math.round(v*100)+'%';
-  // 1. ТО та частка в АСС
-  if(tv&&tv.sellers&&tv.sellers.length){
-    const sp=tv.store.acc_pct;
-    const rows=[{bench:true,c:[{t:'Магазин'},{t:fmt(tv.store.acc_fact||0)},{t:P(sp)}]}];
-    if(tv.avg&&tv.avg.acc_fact)rows.push({bench:true,c:[{t:'Середній маг. А'},{t:fmt(tv.avg.acc_fact)},{t:P(tv.avg.acc_pct)}]});
-    [...tv.sellers].sort((a,b)=>(b.acc_fact||0)-(a.acc_fact||0)).forEach(s=>rows.push({c:[{t:s.name,b:true},{t:fmt(s.acc_fact||0)},{t:P(s.acc_pct),tone:toneVs(s.acc_pct,sp)}]}));
-    imgs.push({name:'to-chastka-acc.png',title:'ТО та частка в АСС',url:drawTable({title:'ТО та частка в АСС',sub:tv.period,
-      cols:[{t:'Продавець',w:190},{t:'ТО АСС, ₴',w:120},{t:'Частка АСС',w:110,al:'center'}],rows})});
-  }
-  // 2. Якість продажів АСС
-  if(qv&&qv.sellers){
-    const gs=TEAM_Q.map(([gid,items])=>{const g=(qv.groups||[]).find(x=>x.id===gid);if(!g)return null;
-      const its=items.map(i=>g.items.find(t=>t[0]===gid+'_'+i)).filter(Boolean);return its.length?{g,its}:null;}).filter(Boolean);
-    if(gs.length){
-      const short=l=>l.replace('Кошик АСС','Кошик').replace('Скло, плівка','Скло').replace('Побутова хімія (кошик)','Хімія');
-      const cols=[{t:'Продавець',w:150}],groups=[{t:'',span:1}];
-      gs.forEach(({g,its})=>{cols.push({t:'шт',w:40,al:'center'});its.forEach(([,l])=>cols.push({t:short(l),w:66,al:'center'}));groups.push({t:({vpt:'ВПТ',tab:'Планшети'})[g.id]||g.title,span:its.length+1});});
-      const st=qv.store;
-      const line=(o,bench)=>gs.flatMap(({g,its})=>{const q=o[g.base];
-        return[{t:q!=null?fmt(q):'—'},...its.map(([k])=>bench?{t:P(o[k])}:!q?{t:'·',tone:'zero'}:{t:P(o[k]),tone:toneVs(o[k],st[k])})];});
-      const rows=[{bench:true,c:[{t:'Магазин'},...line(st,true)]}];
-      if(qv.avg&&Object.keys(qv.avg).length)rows.push({bench:true,c:[{t:'Середній маг. А'},...line(qv.avg,true)]});
-      qv.sellers.filter(s=>gs.some(({g})=>(s[g.base]||0)>0)).sort((a,b)=>(b.sm_qty||0)-(a.sm_qty||0)).forEach(s=>rows.push({c:[{t:s.name,b:true},...line(s,false)]}));
-      imgs.push({name:'yakist-acc.png',title:'Якість продажів АСС',url:drawTable({title:'Якість продажів АСС',sub:qv.period+' · колір — порівняно з магазином',groups,cols,rows})});
-    }
-  }
-  // 3. Виконання плану
-  const pr=planPrFor(planDefaultMonth());
-  if(pr&&pr.rows.length){
-    const p=pr.plan,cats=Object.entries(p.cats||{}).filter(([,c])=>c.qty>0).sort((a,b)=>(a[1].g==='acc')-(b[1].g==='acc')||b[1].uah-a[1].uah).slice(0,8).map(([c])=>c);
-    const cols=[{t:'Продавець',w:150},{t:'ДПТ',w:74,al:'center'},{t:'АСС+Home',w:84,al:'center'},...cats.map(c=>({t:c,w:84,al:'center'}))];
-    const k=pr.dD?pr.dD/pr.N:null;
-    const cc=(c)=>!c||!c.qty?{t:'·',tone:'zero'}:{t:c.factQty!=null?`${c.factQty}/${c.qty}`:String(c.qty),tone:k?(c.qty*k<1&&!c.factQty?null:tonePace(c.factQty/Math.max(c.qty*k,.5))):null};
-    const pcell=pc=>pc?{t:P(pc.pct),tone:tonePace(pc.pace)}:{t:'—'};
-    const rows=[{bench:true,c:[{t:'Магазин'},pcell(pr.dptPace),pcell(pr.accPace),...cats.map(c=>{const x=pr.catsStore[c];return{t:x&&x.factQty!=null?`${x.factQty}/${x.qty}`:x?String(x.qty):'—'};})]}];
-    [...pr.rows].sort((a,b)=>(b.dpt+b.acc)-(a.dpt+a.acc)).forEach(r=>rows.push({c:[{t:r.name,b:true},pcell(r.dptPace),pcell(r.accPace),...cats.map(c=>cc(r.cats[c]))]}));
-    imgs.push({name:'vykonannya-planu.png',title:'Виконання плану',url:drawTable({title:`Виконання плану · ${monthLabel(p.month)}`,
-      sub:pr.dD?`Факт за ${pr.dD} з ${pr.N} днів · треба бути на ${Math.round(k*100)}% · категорії: зроблено/план, шт`:'План на місяць, шт',cols,rows})});
-  }
-  // 4. Категорії ДПТ
-  if(S.sellers&&S.sellers.length&&S.storeCats){
-    const top=(S.storeCats||[]).filter(c=>BIZ_GROUP[c.biz]==='dpt'&&c.rev>0).sort((a,b)=>b.rev-a.rev).slice(0,8);
-    if(top.length){
-      const cols=[{t:'Продавець',w:150},{t:'ДПТ, ₴',w:96},...top.map(c=>({t:c.cat,w:86,al:'center'}))];
-      const tot=(S.storeCats||[]).filter(c=>BIZ_GROUP[c.biz]==='dpt').reduce((a,c)=>a+c.rev,0);
-      const rows=[{bench:true,c:[{t:'Магазин'},{t:kfmt(tot)},...top.map(c=>({t:`${c.units} · ${kfmt(c.rev)}`}))]}];
-      S.sellers.map(s=>({s,d:(s.cats||[]).filter(c=>BIZ_GROUP[c.biz]==='dpt')})).map(o=>({...o,rev:o.d.reduce((a,c)=>a+c.rev,0)})).sort((a,b)=>b.rev-a.rev).forEach(({s,d,rev})=>{
-        const w=tot?rev/tot:0;
-        rows.push({c:[{t:s.name,b:true},{t:kfmt(rev)},...top.map(tc=>{const c=d.find(x=>x.cat===tc.cat);
-          if(!c||!c.units)return{t:'0',tone:tc.units>=3&&w>=.06?'lo':'zero'};
-          const sh=tc.rev?c.rev/tc.rev:0;return{t:`${c.units} · ${kfmt(c.rev)}`,tone:sh>=w*1.4&&c.units>=2?'hi':null};})]});
-      });
-      imgs.push({name:'kategorii-dpt.png',title:'Категорії ДПТ',url:drawTable({title:'Категорії ДПТ',sub:`${S.period} · шт · виторг ₴ · зелене — продає більше за свою частку, червоне — нуль`,cols,rows})});
-    }
-  }
-  return imgs;
+// ═══ ФІДБЕК У ЧАТ КОМАНДИ: окремі блоки «картинка + коментар», надсилаються по черзі ═══
+// Імена для коментарів: ім'я з повного ПІБ, однакові імена — з першою літерою прізвища
+function teamNamer(lists){
+  const fulls=new Map();lists.flat().forEach(x=>{if(x&&x.full)fulls.set(x.name,x.full);});
+  const cnt={};[...fulls.values()].forEach(f=>{const n=f.split(/\s+/)[1];if(n)cnt[n]=(cnt[n]||0)+1;});
+  return x=>{const f=(x&&x.full)||fulls.get(x&&x.name)||'';const p=f.split(/\s+/);if(!p[1])return String((x&&x.name)||'').split(' ')[0];return cnt[p[1]]>1?`${p[1]} ${p[0][0]}.`:p[1];};
 }
-function teamText(){
-  const qv=S.accData&&S.accData.groups?accSelect(S.accData,S.accPeriod):null;
+const TB_P=v=>v==null?'—':Math.round(v*100)+'%';
+const tbNames=(arr,nm,n=4)=>joinNames(arr.slice(0,n).map(nm));
+// крапка в кінці речення, але не друга після «Анастасія К.»
+const tbDot=t=>/[.!?…]$/.test(t)?t:t+'.';
+// Блок «оборот + частка» для ДПТ або АСС+Home
+function teamBlockShare(g,ctx){
+  const {acc,pr,nm,per}=ctx,isD=g==='dpt';
+  const fk=isD?'dpt_rev':'acc_fact',pk=isD?'dpt_pct':'acc_pct',paceK=isD?'dptPace':'accPace';
+  const lbl=isD?'ДПТ':'АСС',full=isD?'ДПТ':'АСС+Home';
+  let st=(acc&&acc.store)||{},avg=(acc&&acc.avg)||{};
+  let rows=((acc&&acc.sellers)||[]).filter(s=>(s[fk]||0)>0).map(s=>({name:s.name,full:s.full,f:s[fk],p:s[pk]}));
+  // ДПТ без звіту АСС: оборот є, частки немає
+  if(isD&&!rows.length&&S.sellers&&S.sellers.length){
+    rows=S.sellers.map(s=>({name:s.name,full:s.full,f:_tot(dptCatsOf(s)),p:null})).filter(r=>r.f>0);
+    st={dpt_rev:_tot(storeDptOf({sellers:S.sellers,storeCats:S.storeCats}))};
+  }
+  if(!rows.length)return null;
+  rows.sort((a,b)=>b.f-a.f);
+  const sF=st[fk]!=null?st[fk]:rows.reduce((a,r)=>a+r.f,0),sP=st[pk];
+  const hasP=rows.some(r=>r.p!=null),pace=pr&&pr[paceK];
+  const prRow=n=>pr&&(pr.rows||[]).find(r=>r.name===n);
+  const cols=[{t:'Продавець',w:190},{t:`ТО ${lbl}, ₴`,w:120},...(hasP?[{t:`Частка ${lbl}`,w:110,al:'center'}]:[]),...(pace?[{t:'План',w:96,al:'center'}]:[])];
+  const pcell=pc=>pc?{t:TB_P(pc.pct),tone:tonePace(pc.pace)}:{t:'—'};
+  const T=[{bench:true,c:[{t:'Магазин'},{t:fmt(sF||0)},...(hasP?[{t:TB_P(sP)}]:[]),...(pace?[pcell(pace)]:[])]}];
+  if(hasP&&avg[pk]!=null)T.push({bench:true,c:[{t:'Середній маг. А'},{t:avg[fk]?fmt(avg[fk]):''},{t:TB_P(avg[pk])},...(pace?[{t:''}]:[])]});
+  rows.forEach(r=>{const x=prRow(r.name);T.push({c:[{t:r.name,b:true},{t:fmt(r.f)},...(hasP?[r.p==null?{t:'·',tone:'zero'}:{t:TB_P(r.p),tone:toneVs(r.p,sP)}]:[]),...(pace?[pcell(x&&x[paceK])]:[])]});});
+  const url=drawTable({title:`ТО та частка ${full}`,sub:`${per}${hasP?' · колір частки — порівняно з магазином':''}${pace?' · план — з графіком на сьогодні':''}`,cols,rows:T});
+  // коментар
+  const L=[`${isD?'🔌':'🎧'} ${full} · ${per}`];
+  L.push(`Магазин: ${fmt(sF||0)} ₴${sP!=null?`, частка ${TB_P(sP)}`:''}${avg[pk]!=null?` (середній маг. А ${TB_P(avg[pk])})`:''}.`);
+  L.push(tbDot(`👏 Найбільший ТО: ${tbNames(rows,nm,2)}`));
+  if(hasP&&sP){
+    const byP=rows.filter(r=>r.p!=null&&r.f>=sF/rows.length*.4).sort((a,b)=>b.p-a.p)[0];
+    if(byP&&byP.p>sP*1.1&&!rows.slice(0,2).includes(byP))L.push(`👏 Найвища частка: ${nm(byP)} (${TB_P(byP.p)}).`);
+    const low=rows.filter(r=>r.p!=null&&r.p<sP*.85&&r.f>=sF/rows.length*.2).sort((a,b)=>a.p-b.p);
+    L.push(low.length?`⚠️ Частка нижча за магазин: ${tbNames(low,nm,5)} — ${isD?'починайте розмову з техніки ДПТ':'пропонуйте аксесуари, поки клієнт ще обирає техніку'}.`:`Частка ${lbl} у всіх на рівні магазину 👍`);
+  }
+  if(pace){
+    L.push(`📅 План ${lbl}: ${TB_P(pace.pct)} (треба ${TB_P(pace.expected/(+pr.plan[g]||1))}) ${planMark(pace)}`);
+    const lag=rows.filter(r=>{const x=prRow(r.name);return x&&x[paceK]&&x[paceK].pace<.85;});
+    if(lag.length)L.push(tbDot(`Відстають від темпу: ${tbNames(lag,nm,5)}`));
+  }
+  return{id:g,title:`ТО та частка ${full}`,name:isD?'1-dpt.png':'2-acc.png',url,text:L.join('\n')};
+}
+function teamBlockKpi(ctx){
+  const url=drawKpi();if(!url)return null;
+  const K=kpiNow(),{nm,per}=ctx,top=K.rows.filter(r=>r.rank).slice(0,3),low=K.rows.filter(r=>r.score!=null&&r.score<2.8).sort((a,b)=>a.score-b.score);
+  const L=[`🏅 KPI продавців · ${per}`];
+  if(top.length)L.push(`👏 Топ: ${top.map(r=>`${r.rank}. ${nm(r)} (${kpiScoreT(r.score)})`).join(', ')}.`);
+  // показник, який найчастіше «червоний»
+  const bad={};K.rows.forEach(r=>Object.entries(r.t).forEach(([k,t])=>{if((t==='lo'||t==='vlo')&&!KPI_INFO.has(k))bad[k]=(bad[k]||0)+1;}));
+  const worst=Object.entries(bad).sort((a,b)=>b[1]-a[1])[0];
+  if(worst&&worst[1]>=Math.max(2,K.rows.length*.4)){const d=KPI_DEFS.find(x=>x.k===worst[0]);if(d)L.push(`🎯 Спільна зона росту — ${d.short.toLowerCase()}: ${d.tip}.`);}
+  if(low.length)L.push(tbDot(`⚠️ Нижче магазину по більшості показників: ${tbNames(low,nm,4)}`));
+  L.push('Бал — середнє по KPI: 5 — набагато вище магазину, 3 — на рівні, 1 — сильно нижче.');
+  return{id:'kpi',title:'KPI продавців',name:'3-kpi.png',url,text:L.join('\n')};
+}
+function teamBlockStructure(ctx){
+  const url=drawStructure('all');if(!url)return null;
+  const D=structData('all'),{nm,per}=ctx,L=[`🧩 Структура продажів · ${per}`];
+  const top=D.cols.slice(0,3).map(c=>`${c.cat.toLowerCase()} ${stP(c.share)}`);
+  if(top.length)L.push(`Магазин: ${top.join(', ')}.`);
+  D.rows.slice(0,8).forEach(r=>{
+    const up=r.up.slice(0,2).map(u=>`${u.cat.toLowerCase()} +${Math.round(u.d)}`),dn=r.dn.slice(0,1).map(u=>`${u.cat.toLowerCase()} −${Math.round(Math.abs(u.d))}`);
+    if(up.length||dn.length)L.push(`• ${nm(r)}: ${up.length?'сильні — '+up.join(', '):''}${up.length&&dn.length?'; ':''}${dn.length?'мало — '+dn.join(', '):''}`);
+  });
+  L.push('Числа — п.п. до частки магазину. «Мало» — категорія, яку варто пропонувати частіше.');
+  return{id:'struct',title:'Структура продажів',name:'4-struktura.png',url,text:L.join('\n')};
+}
+// Якість: одна або кілька груп звіту АСС («шт» + проникнення аксесуарів)
+const TB_Q={sm:['basket','cover','glass','charge','hear'],lt:['basket','mouse','bag'],vpt:null,tab:['basket','cover','glass'],tv:['basket','mount','cable']};
+function teamQualityParts(q,gids){
+  return gids.map(gid=>{const g=(q.groups||[]).find(x=>x.id===gid);if(!g||!(q.store[g.base]>0))return null;
+    const want=TB_Q[gid];let its=want?want.map(i=>g.items.find(t=>t[0]===gid+'_'+i)).filter(Boolean):g.items.filter(t=>!/_qty$/.test(t[0]));
+    its=its.filter(([k])=>q.store[k]!=null);return its.length?{g,its}:null;}).filter(Boolean);
+}
+function teamBlockQuality(id,gids,ctx){
+  const {q,nm,per}=ctx;if(!q||!q.sellers||!q.store)return null;
+  const parts=teamQualityParts(q,gids);
+  const chem=id==='chem'&&q.store.chem_core!=null;
+  if(!parts.length&&!chem)return null;
+  const st=q.store,avg=q.avg||{};
+  const short=l=>l.replace('Кошик АСС','Кошик').replace('Скло, плівка','Скло').replace('Побутова хімія (кошик)','ПХ').replace(/^Засіб для /,'Засіб ');
+  const NM={sm:'Смартфони',lt:'Ноутбуки',vpt:'ПХ до ВПТ',tab:'Планшети',tv:'Телевізори'};
+  const cols=[{t:'Продавець',w:160}],groups=[{t:'',span:1}];
+  if(chem){cols.push({t:'шт',w:44,al:'center'},{t:'ПХ до контуру',w:96,al:'center'});groups.push({t:'Основний контур',span:2});}
+  parts.forEach(({g,its})=>{cols.push({t:'шт',w:44,al:'center'});its.forEach(([,l])=>cols.push({t:short(l),w:76,al:'center'}));groups.push({t:NM[g.id]||g.title,span:its.length+1});});
+  const line=(o,bench)=>[
+    ...(chem?[{t:o.core_qty!=null?fmt(o.core_qty):'—'},bench?{t:TB_P(o.chem_core)}:!(o.core_qty>=5)?{t:o.chem_core!=null?TB_P(o.chem_core):'·',tone:'zero'}:{t:TB_P(o.chem_core),tone:toneVs(o.chem_core,st.chem_core)}]:[]),
+    ...parts.flatMap(({g,its})=>{const n=o[g.base];return[{t:n!=null?fmt(n):'—'},...its.map(([k])=>bench?{t:TB_P(o[k])}:!n?{t:'·',tone:'zero'}:{t:TB_P(o[k]),tone:n<2?null:toneVs(o[k],st[k])})];})];
+  const rows=[{bench:true,c:[{t:'Магазин'},...line(st,true)]}];
+  if(Object.keys(avg).length)rows.push({bench:true,c:[{t:'Середній маг. А'},...line(avg,true)]});
+  const has=s=>parts.some(({g})=>(s[g.base]||0)>0)||(chem&&(s.core_qty||0)>0);
+  const key=parts[0]?parts[0].g.base:'core_qty';
+  q.sellers.filter(has).sort((a,b)=>(b[key]||0)-(a[key]||0)).forEach(s=>rows.push({c:[{t:s.name,b:true},...line(s,false)]}));
+  const title=id==='chem'?'Якість: побутова хімія':'Якість: '+parts.map(p=>(NM[p.g.id]||p.g.title).toLowerCase()).join(' і ');
+  const url=drawTable({title,sub:`${q.period||per} · колір — порівняно з магазином`,groups,cols,rows});
+  // коментар по кожній групі
+  const ICO={sm:'📱',lt:'💻',vpt:'🧴',tab:'📲',tv:'📺'},L=[`${id==='chem'?'🧴':ICO[parts[0].g.id]} ${title} · ${q.period||per}`];
+  if(chem){
+    const el=q.sellers.filter(s=>(s.core_qty||0)>=5&&s.chem_core!=null),sp=st.chem_core;
+    L.push(`ПХ до основного контуру: магазин ${TB_P(sp)}${avg.chem_core!=null?` (середній маг. А ${TB_P(avg.chem_core)})`:''}.`);
+    const good=el.filter(s=>s.chem_core>=sp*1.1).sort((a,b)=>b.chem_core-a.chem_core),bad=el.filter(s=>s.chem_core<sp*.75).sort((a,b)=>a.chem_core-b.chem_core);
+    if(good.length)L.push(tbDot(`👏 Тримають: ${tbNames(good,nm,3)}`));
+    if(bad.length)L.push(`⚠️ Мало ПХ до покупок: ${tbNames(bad,nm,4)} — засіб для догляду в кошик одразу.`);
+  }
+  parts.forEach(({g,its})=>{
+    const r=teamQualityGroup(q,g.id,its.map(([k])=>k.slice(g.id.length+1)));
+    const bk=st[g.id+'_basket'];
+    const head=parts.length>1||chem?`${ICO[g.id]||'•'} ${NM[g.id]||g.title}: `:'';
+    const what=g.id==='vpt'?'магазин':'кошик АСС магазину';
+    if(bk!=null)L.push(`${head}${head?what:what[0].toUpperCase()+what.slice(1)} ${TB_P(bk)}${avg[g.id+'_basket']!=null?` (середній маг. А ${TB_P(avg[g.id+'_basket'])})`:''}.`);
+    const wi=g.id==='vpt'?[]:r?r.weakItems:[];
+    if(!r)return;
+    if(r.strong.length)L.push(tbDot(`👏 Тримають якість: ${tbNames(r.strong.map(x=>x.s),nm,3)}`));
+    if(r.elig>=4&&r.weak.length>=r.elig*.6)L.push(`⚠️ У більшості просідає якість${wi.length?': '+wi.join(', '):''} — це завдання на всю команду.`);
+    else if(r.weak.length)L.push(`⚠️ ${tbNames(r.weak.map(x=>x.s),nm,4)} — ${g.id==='vpt'?'засіб до пральної чи посудомийки — у кошик при оформленні':'зверніть увагу'+(wi.length?': '+wi.join(', '):' на якість')}.`);
+    else if(r.elig>=3)L.push('Якість тримаємо 👍');
+    const tipK=wi.length&&['sm','lt','tv'].includes(g.id)?its.find(([k,l])=>r.weakItems.includes(l.replace('Скло, плівка','скло').replace(/ \(кошик\)/,'').toLowerCase())):null;
+    const tip=tipK&&FB_TIPS&&FB_TIPS[_slug(tipK[0])];
+    if(tip)L.push(`💡 ${tip[0].toUpperCase()+tip.slice(1)}.`);
+  });
+  const nmF={sm:'5-smartfony',lt:'6-noutbuky',chem:'7-khimiia',tabtv:'8-planshety-tv'}[id]||id;
+  return{id,title,name:nmF+'.png',url,text:L.join('\n')};
+}
+function teamBlocks(){
+  const acc=accNow(),q=S.accData&&S.accData.groups?accSelect(S.accData,S.accPeriod):null;
   const tv=S.accTop&&S.accTop.kind==='acc2'?accSelect(S.accTop):null;
-  return teamFeedbackText({q:qv,t:tv,pr:planPrFor(planDefaultMonth()),period:S.period||(tv&&tv.period)});
+  const qq=q?accWithDpt(q,{sellers:S.sellers,storeCats:S.storeCats}):null;
+  const pr=planPrFor(planDefaultMonth());
+  const nm=teamNamer([(acc&&acc.sellers)||[],(pr&&pr.rows)||[],S.sellers||[]]);
+  const per=String(S.period||(tv&&tv.period)||(q&&q.period)||'').replace(/\.20(\d\d)/g,'.$1');
+  const ctx={acc,q:qq&&qq.store?{...qq,store:{...(acc&&acc.store||{}),...qq.store}}:qq,pr,nm,per};
+  const out=[],errs=[];
+  const run=(f,lbl)=>{try{const b=f();if(b)out.push(b);}catch(e){console.error(e);errs.push(lbl+': '+e.message);}};
+  run(()=>teamBlockShare('dpt',ctx),'ДПТ');
+  run(()=>teamBlockShare('acc',ctx),'АСС');
+  run(()=>teamBlockKpi(ctx),'KPI');
+  run(()=>teamBlockStructure(ctx),'структура');
+  run(()=>teamBlockQuality('sm',['sm'],ctx),'смартфони');
+  run(()=>teamBlockQuality('lt',['lt'],ctx),'ноутбуки');
+  run(()=>teamBlockQuality('chem',['vpt'],ctx),'хімія');
+  run(()=>teamBlockQuality('tabtv',['tab','tv'],ctx),'планшети й ТВ');
+  return{blocks:out,err:errs.join('; ')};
 }
 let TEAM_CACHE=null;
 function renderTeamFeedback(){
-  const key=[S.fileAt,S.accData&&S.accData.at,S.accTop&&S.accTop.at,JSON.stringify(P_PLANS[planDefaultMonth()]||{}).length,S.theme].join('|');
-  if(!TEAM_CACHE||TEAM_CACHE.key!==key){let imgs=[],text='',err='';
-    try{imgs=teamImages();}catch(e){err='картинки: '+e.message;console.error(e);}
-    try{text=teamText();}catch(e){err+=(err?'; ':'')+'текст: '+e.message;console.error(e);}
-    TEAM_CACHE={key,imgs,text,err};}
-  if(TEAM_CACHE.err)return`<div class="empty">Не вдалося зібрати фідбек (${esc(TEAM_CACHE.err)}). Надішли мені скрин цього повідомлення.</div>`;
-  const {imgs,text}=TEAM_CACHE;
-  if(!imgs.length&&!text)return(syncCfg()&&!S.sellers.length?'<div class="empty">Завантажую дані з хмари…</div>':'<div class="empty">Завантаж звіти — і тут з’явиться фідбек для чату команди.</div>');
-  const canShareFiles=!!(navigator.canShare&&window.File);
-  const grp=syncCfg()&&S.teamChat?S.teamChat:null;
-  return`<p class="q-meta">Картинки й текст для чату команди — з останніх звітів. Текст можна поправити. Галочкою вибери, які картинки надсилати.</p>
-    <div class="tm-wrap">
-      <div class="tm-text"><textarea id="tmText" rows="${Math.min(24,text.split('\n').length+2)}">${esc(text)}</textarea>
-        <div class="fb-act">
-          ${grp?`<button class="btn-tag" onclick="teamSendGroup(this)">📣 Надіслати в групу</button>`:''}
-          ${syncCfg()?`<button class="${grp?'pill':'btn-tag'}" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
-          ${canShareFiles?`<button class="${syncCfg()?'pill':'btn-tag'}" onclick="teamShare()">Поділитися</button>`:''}
-          <button class="pill" onclick="teamCopy()">Скопіювати текст</button>
-        </div>
-        <p class="q-meta" style="margin-top:8px">${grp?`Бот надішле альбом із картинками й текстом прямо в групу «${esc(grp.title||'команди')}». Розбір помилок краще надсилати особисто.`
-          :syncCfg()?'Бот надішле тобі альбом із картинками й текстом — перешли його в «шо по аксам та ДПТ».'+(S.teamChat===false?' Щоб бот писав одразу в групу: додай його в групу продавців і напиши там <b>/group</b>, потім онови сторінку.':'')
-          :'Щоб надсилати собі в Telegram, налаштуй синхронізацію з ботом (кнопка ☁️ вгорі).'}</p>
-      </div>
-      <div class="tm-imgs">${imgs.map((im,i)=>`<figure class="tm-img"><label class="tm-chk"><input type="checkbox" data-i="${i}" checked> ${esc(im.title)}</label>
-        <a href="${im.url}" download="${im.name}" title="Завантажити"><img src="${im.url}" alt="${esc(im.title)}"></a></figure>`).join('')}</div>
-    </div>`;
+  const key=[S.fileAt,S.accData&&S.accData.at,S.accTop&&S.accTop.at,S.accPeriod,JSON.stringify(P_PLANS[planDefaultMonth()]||{}).length,S.theme].join('|');
+  if(!TEAM_CACHE||TEAM_CACHE.key!==key){const r=teamBlocks();TEAM_CACHE={key,blocks:r.blocks,err:r.err};}
+  const {blocks,err}=TEAM_CACHE;
+  if(!blocks.length)return err?`<div class="empty">Не вдалося зібрати фідбек (${esc(err)}). Надішли мені скрин цього повідомлення.</div>`
+    :(syncCfg()&&!S.sellers.length?'<div class="empty">Завантажую дані з хмари…</div>':'<div class="empty">Завантаж звіти — і тут з’явиться фідбек для чату команди.</div>');
+  const grp=syncCfg()&&S.teamChat?S.teamChat:null,canShareFiles=!!(navigator.canShare&&window.File);
+  const n=blocks.length;
+  return`<p class="q-meta">${n} ${n===1?'повідомлення':n<5?'повідомлення':'повідомлень'} для чату команди — кожне окремо: картинка й коментар. Коментар можна поправити, галочкою — вибрати, що надсилати.</p>
+    <div class="tb-bar">
+      ${grp?`<button class="btn-tag" onclick="teamSendGroup(this)">📣 Надіслати в групу</button>`:''}
+      ${syncCfg()?`<button class="${grp?'pill':'btn-tag'}" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
+      ${canShareFiles?`<button class="${syncCfg()?'pill':'btn-tag'}" onclick="teamShare()">Поділитися</button>`:''}
+      <button class="pill" onclick="teamCopy()">Скопіювати текст</button>
+      <span class="tb-note">${grp?`Бот надішле в «${esc(grp.title||'групу команди')}» по черзі. Розбір помилок — особисто.`
+        :syncCfg()?'Бот надішле тобі по черзі — перешли в «шо по аксам та ДПТ».'+(S.teamChat===false?' Щоб бот писав одразу в групу: додай його в групу і напиши там <b>/group</b>, потім онови сторінку.':'')
+        :'Щоб надсилати в Telegram, налаштуй синхронізацію з ботом (кнопка ☁️ вгорі).'}</span>
+    </div>
+    ${err?`<p class="q-meta" style="color:var(--red)">Частину блоків не вдалося зібрати (${esc(err)}).</p>`:''}
+    <div class="tb-list">${blocks.map((b,i)=>`<section class="tb-card" data-i="${i}">
+      <label class="tb-h"><input type="checkbox" class="tb-on" checked><span class="tb-n">${i+1}</span><b>${esc(b.title)}</b></label>
+      <div class="tb-body"><textarea class="tb-txt" rows="${Math.min(20,b.text.split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/(innerWidth<700?30:44))),1))}">${esc(b.text)}</textarea>
+        <a class="tb-img" href="${b.url}" download="${b.name}" title="Завантажити"><img src="${b.url}" alt="${esc(b.title)}" loading="lazy"></a></div>
+    </section>`).join('')}</div>`;
 }
+// Вибрані блоки з поточним (можливо, поправленим) текстом
 function teamPicked(){
-  const on=[...document.querySelectorAll('.tm-chk input')].filter(x=>x.checked).map(x=>+x.dataset.i);
-  return(TEAM_CACHE?TEAM_CACHE.imgs:[]).filter((_,i)=>on.includes(i));
+  return[...document.querySelectorAll('.tb-card')].filter(c=>c.querySelector('.tb-on').checked).map(c=>{
+    const b=(TEAM_CACHE&&TEAM_CACHE.blocks||[])[+c.dataset.i];return b?{...b,text:c.querySelector('.tb-txt').value}:null;}).filter(Boolean);
 }
-const teamTxt=()=>(document.getElementById('tmText')||{}).value||'';
+const teamTxt=()=>teamPicked().map(b=>b.text).join('\n\n');
 async function teamCopy(){try{await navigator.clipboard.writeText(teamTxt());toast('Текст скопійовано','ok');}catch(e){toast('Не вдалося скопіювати','err');}}
 async function teamShare(){
-  const files=await Promise.all(teamPicked().map(async im=>new File([await (await fetch(im.url)).blob()],im.name,{type:'image/png'})));
+  const bl=teamPicked();
+  const files=await Promise.all(bl.map(async b=>new File([await (await fetch(b.url)).blob()],b.name,{type:'image/png'})));
   const data={files,text:teamTxt()};
   try{if(navigator.canShare&&!navigator.canShare(data)){delete data.files;}await navigator.share(data);}catch(e){}
 }
-// Надсилання прямо в групу продавців: перше натискання просить підтвердження, друге — надсилає
+// Надсилаємо блоки по одному, по черзі: кожен — окреме повідомлення (картинка з підписом)
+async function teamSendBlocks(btn,to,label){
+  const bl=teamPicked();if(!bl.length){toast('Не вибрано жодного блоку','err');return;}
+  btn.disabled=true;let done=0;
+  try{for(const b of bl){btn.textContent=`Надсилаю ${done+1} з ${bl.length}…`;
+      await cloudReq('/api/teamfb',{method:'POST',body:JSON.stringify({...(to?{to}:{}),text:b.text,images:[{name:b.name,data:b.url.split(',')[1]}]})});
+      done++;if(done<bl.length)await new Promise(r=>setTimeout(r,1200));}
+    toast(`Надіслано ${done} ${done===1?'повідомлення':done<5?'повідомлення':'повідомлень'} ${label}`,'ok');}
+  catch(e){toast(`Надіслано ${done} з ${bl.length}. Помилка: ${e.message}`,'err',7000);}
+  btn.disabled=false;
+}
+// У групу: перше натискання просить підтвердження, друге — надсилає
 async function teamSendGroup(btn){
   if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Точно в групу? Натисни ще раз';
     setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.textContent='📣 Надіслати в групу';}},5000);return;}
   delete btn.dataset.sure;
-  const imgs=teamPicked();btn.disabled=true;btn.textContent='Надсилаю…';
-  try{await cloudReq('/api/teamfb',{method:'POST',body:JSON.stringify({to:'team',text:teamTxt(),images:imgs.map(im=>({name:im.name,data:im.url.split(',')[1]}))})});
-    toast('Надіслано в групу «'+((S.teamChat&&S.teamChat.title)||'команди')+'»','ok');}
-  catch(e){toast('Не вдалося: '+e.message,'err');}
-  btn.disabled=false;btn.textContent='📣 Надіслати в групу';
+  await teamSendBlocks(btn,'team','в групу «'+((S.teamChat&&S.teamChat.title)||'команди')+'»');
+  btn.textContent='📣 Надіслати в групу';
 }
-async function teamSendBot(btn){
-  const imgs=teamPicked();btn.disabled=true;const old=btn.textContent;btn.textContent='Надсилаю…';
-  try{await cloudReq('/api/teamfb',{method:'POST',body:JSON.stringify({text:teamTxt(),images:imgs.map(im=>({name:im.name,data:im.url.split(',')[1]}))})});
-    toast('Надіслано в Telegram — перешли в чат команди','ok');}
-  catch(e){toast('Не вдалося: '+e.message,'err');}
-  btn.disabled=false;btn.textContent=old;
-}
+async function teamSendBot(btn){const old=btn.textContent;await teamSendBlocks(btn,null,'тобі в Telegram — перешли в чат команди');btn.textContent=old;}
 
 // ═══ ПОВІСТКА 1:1 ═══
 const AGENDA_Q={cover:'Як ти пропонуєш чохол? Покажи, як звучить твоя пропозиція.',glass:'Коли в розмові ти кажеш про скло — до чи після оплати?',
