@@ -1123,6 +1123,37 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .fbq-dots{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}.fbq-dots i{width:22px;height:7px;border-radius:4px;background:var(--bg4)}.fbq-dots i.on{background:var(--tag)}.fbq-dots i.cur{background:var(--t1)}
 #content a:not([class]){color:var(--green);font-weight:600;text-decoration:underline;text-decoration-color:var(--green-bd);text-underline-offset:2px}
 
+/* v5.26 — дизайн: контраст, зручні кнопки на телефоні, рівна смуга цифр */
+/* Аватарки: білі ініціали читаються на будь-якому кольорі (контраст ≥ 4.5:1) */
+.av,.cfg-av{background-image:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28));text-shadow:0 1px 1px rgba(0,0,0,.15)}
+/* Цифри в таблицях і смугах — однакової ширини, легше порівнювати стовпчиком */
+.rank-table td,.pen-table td,.kp-table td,.st-table td,.cs-table td,.li-sub,.sg-sub,.tm-sc,.li-sc,.kpi-strip dd{font-variant-numeric:tabular-nums}
+/* Смуга цифр на Пульті і над таблицями — рівними колонками на всю ширину */
+@media(min-width:769px){
+  .pu-strip,.kpi-strip{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 24px}
+  .pu-strip>div+div,.kpi-strip>div+div{border-left:1px solid var(--bd);padding-left:24px}
+}
+/* Наведення: усе, що натискається, реагує */
+.tm-row,.li,.w-row,.rl-row{transition:background .12s}
+.tm-row:hover,.li:hover,.w-row:hover,.rl-row:hover{background:var(--bg3)}
+.sg-card{transition:border-color .12s,transform .12s}.sg-card:hover{transform:translateY(-1px)}
+.pu-money{transition:filter .12s}.pu-money:hover{filter:brightness(1.12)}
+/* Налаштування: «Показується / Приховано» — як перемикач, а не чорна кнопка */
+.cfg-vis{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--green-bd);background:var(--green-bg);color:var(--green)}
+.cfg-vis::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.cfg-vis.off{border-color:var(--bd2);background:var(--bg3);color:var(--t3)}
+/* Вкладки, що не влазять на телефоні: тінь-підказка «гортай» і більші кнопки під палець */
+@media(max-width:768px){
+  .hub-tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);scroll-snap-type:x proximity}
+  .hub-tabs.end{-webkit-mask-image:none;mask-image:none}
+  .hub-tab{min-height:40px;scroll-snap-align:start}
+  .pill,.qtab,.m-tab,.seg button,.fb-st{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .sched-note a,.week-lbl a{display:inline-block;padding:6px 2px;margin:-6px 0}
+  .flink{display:inline-block;padding:8px 0}
+  .kp-nm{display:inline-block;padding:10px 0}
+  .cfg-chip button{min-width:32px;min-height:32px}
+}
+
 /* v5.21 — дизайн: читабельність і рядок команди на телефоні */
 @media(max-width:768px){
   .kpi-l,.kpi-s,.card-t,.li-sub,.pm-l,.vs-lbl,.insight-label,.panel-note,.kpi-strip dt,.pr-t>small,.pr-s,.pu-strip dt,.tm-sub,.act-k,.sp-lbl,.more-grid button small,.kp-tile span,.kp-tile small,.st-leg,.ar-h small,.pl-b-h small,.pl-card-h small,.pl-cat-n small,.pl-biz-in small,.pl-src,.pl-coef-l,.pl-mini-s,.m-stat-l,.m-form-label,.goal-st,.mo-l small,.cfg-name small,.cfg-note,.rnote-txt,.week-info,.gsheet-status,.emp-1to1-sub,.log-section,.pen-section-title,.matrix-legend,.list-head{font-size:13px}
@@ -1141,7 +1172,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.25</div>
+    <div class="sb-tag">Sales OS · версія 5.26</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -3944,7 +3975,7 @@ function renderSettings(){
       <label class="cfg-av" title="Колір продавця" style="background:${sellerColor(s.name)}">${esc(mSellerInitials(s.name))}<input type="color" value="${hex}" ${D(s.name)} onchange="cfgSellerSet(this.dataset.n,{color:this.value})"></label>
       <div class="cfg-name"><b>${esc(s.name)}</b><small>${esc(s.full!==s.name?s.full:'')}${s.full!==s.name?' · ':''}${src}</small></div>
       <div class="cfg-acts">
-        <button class="pill${h?'':' on'}" ${D(s.name)} onclick="cfgSellerSet(this.dataset.n,{hidden:${h?'null':'true'}})" title="${h?'Показувати на всіх екранах':'Сховати з усіх екранів і списку 1:1 (дані звітів не змінюються)'}">${h?'Приховано':'Показується'}</button>
+        <button class="cfg-vis${h?' off':''}" ${D(s.name)} aria-pressed="${!h}" onclick="cfgSellerSet(this.dataset.n,{hidden:${h?'null':'true'}})" title="${h?'Показувати на всіх екранах':'Сховати з усіх екранів і списку 1:1 (дані звітів не змінюються)'}">${h?'Приховано':'Показується'}</button>
         ${man?`<button class="x-btn" ${D(s.name)} onclick="cfgDelSeller(this.dataset.n)" aria-label="Видалити">✕</button>`:''}
       </div></div>`;}).join('')||'<div class="empty" style="padding:18px">Завантаж звіт продажів — продавці з’являться тут автоматично</div>';
   const sellersCard=`<section class="card"><div class="card-h"><span class="card-t">Продавці</span><span class="panel-note">з’являються зі звітів самі; тут — новенькі, колір і приховування</span></div>
@@ -5690,7 +5721,11 @@ function renderInner(){
   else if(S.view==='targets')el.innerHTML=renderTargets();
   else if(S.view==='settings')el.innerHTML=renderSettings();
   if(S._strip)el.insertAdjacentHTML('afterbegin',S._strip);
-  if(tabsH)el.insertAdjacentHTML('afterbegin',tabsH);
+  if(tabsH){el.insertAdjacentHTML('afterbegin',tabsH);
+    const ht=el.querySelector('.hub-tabs'),on=ht&&ht.querySelector('.hub-tab.on');
+    if(ht){const upd=()=>ht.classList.toggle('end',ht.scrollLeft+ht.clientWidth>=ht.scrollWidth-4);
+      if(on&&ht.scrollWidth>ht.clientWidth)ht.scrollLeft=Math.max(0,on.offsetLeft-ht.clientWidth/2+on.offsetWidth/2);
+      upd();ht.addEventListener('scroll',upd,{passive:true});}}
   if(S.viewMonth)el.insertAdjacentHTML('afterbegin',archBannerHTML());
   syncMonthUI();
 }
