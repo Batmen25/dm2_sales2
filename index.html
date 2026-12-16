@@ -17,7 +17,7 @@
   --tag:#3DDC84;--tag-deep:#23B868;--tag-ink:#10231A;
   --bg0:#F1F2F4;--bg1:#FFFFFF;--bg2:#FFFFFF;--bg3:#F5F6F8;--bg4:#E6E8EC;
   --bd:rgba(21,23,28,.09);--bd2:rgba(21,23,28,.15);--bd3:rgba(21,23,28,.26);
-  --t1:#15171C;--t2:#474D59;--t3:#6B717D;
+  --t1:#15171C;--t2:#474D59;--t3:#5E6470;
   --on-ink:#FFFFFF;
   --blue:#15171C;--blue-bg:#DDF6E8;--blue-bd:#23B868;
   --green:#0A7A43;--green-bg:#E3F3E9;--green-bd:#A6D7BA;
@@ -1150,6 +1150,17 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .mr-done h3{font-size:20px}.mr-done p{color:var(--t2);max-width:460px}.mr-done .mr-acts{justify-content:center;margin-top:8px}
 /* iPhone Safari збільшує екран, якщо шрифт у полі менший за 16px */
 @media(max-width:768px){input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=file]),select,textarea{font-size:16px!important}}
+
+/* v5.21 — дизайн: читабельність і рядок команди на телефоні */
+@media(max-width:768px){
+  .kpi-l,.kpi-s,.card-t,.li-sub,.pm-l,.vs-lbl,.insight-label,.panel-note,.kpi-strip dt,.pr-t>small,.pr-s,.pu-strip dt,.tm-sub,.act-k,.sp-lbl,.more-grid button small,.kp-tile span,.kp-tile small,.st-leg,.ar-h small,.pl-b-h small,.pl-card-h small,.pl-cat-n small,.pl-biz-in small,.pl-src,.pl-coef-l,.pl-mini-s,.m-stat-l,.m-form-label,.goal-st,.mo-l small,.cfg-name small,.cfg-note,.rnote-txt,.week-info,.gsheet-status,.emp-1to1-sub,.log-section,.pen-section-title,.matrix-legend,.list-head{font-size:13px}
+  .tm-row{grid-template-columns:18px minmax(0,1fr) 44px;grid-template-rows:auto auto;row-gap:4px}
+  .tm-row .tm-rk{grid-column:1;grid-row:1/3;align-self:center}
+  .tm-row .tm-nm{grid-column:2;grid-row:1}
+  .tm-row .tm-chip{display:block;grid-column:2;grid-row:2;justify-self:start;min-width:0;max-width:100%}
+  .tm-row .tm-chip .chip-up,.tm-row .tm-chip .chip-dn{white-space:normal}
+  .tm-row .tm-sc{grid-column:3;grid-row:1/3;align-self:center}
+}
 </style>
 </head>
 <body>
@@ -1158,7 +1169,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.21</div>
+    <div class="sb-tag">Sales OS · версія 5.23</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1586,7 +1597,8 @@ function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):nul
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){console.warn('Не вдалося зберегти',k,e);toast('Не вдалося зберегти дані в браузері','err');return false;}}
 
 function setSaveStatus(text,ok=true){
-  ['syncDot','syncDotMob'].forEach(id=>{const d=document.getElementById(id);if(d)d.className='sync-dot '+(ok?'ok':'err');});
+  const st=!ok?'err':(/…/.test(text)?'syncing':(syncCfg()?'ok':'idle'));
+  ['syncDot','syncDotMob'].forEach(id=>{const d=document.getElementById(id);if(d)d.className='sync-dot '+st;});
   const lbl=document.getElementById('syncLabel');
   if(lbl)lbl.textContent=text;
   const sb=document.getElementById('syncStatus');if(sb)sb.title=text;
@@ -1612,7 +1624,7 @@ function saveState(fromUser=true){
   clearTimeout(_saveTimer);
   _saveTimer=setTimeout(()=>{
     const ok=lsSet(LS_KEYS.state,{...currentState(),dirty:!!S.dirty});
-    if(ok&&!syncCfg())setSaveStatus('Збережено '+new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}));
+    if(ok&&!syncCfg())setSaveStatus('Збережено на пристрої '+new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}));
     if(S.dirty)schedulePush();
   },300);
 }
@@ -1719,6 +1731,7 @@ async function pullCloud(silent){
     }
     if(d.acc&&d.acc.kind==='acc2'&&d.acc.groups&&(!S.accData||!S.accData.at||new Date(d.acc.at)>new Date(S.accData.at))){S.accData=d.acc;changed=true;}
     if(d.acctop&&d.acctop.kind==='acc2'&&(!S.accTop||!S.accTop.at||new Date(d.acctop.at)>new Date(S.accTop.at))){S.accTop=d.acctop;changed=true;}
+    if(JSON.stringify(S.teamChat)!==JSON.stringify(d.team)){S.teamChat=d.team;changed=true;}
     S.history=mergeHistory(S.history,d.history);
     const local=currentState();
     const merged=mergeState(local,d.state);
@@ -1749,7 +1762,7 @@ async function connectSync(){
   if(ok){toast('Синхронізацію підключено ✅','ok');renderSyncBox();}
   else{localStorage.removeItem(LS_KEYS.sync);toast('Не вдалося підключитись — перевір адресу і код','err');renderSyncBox();}
 }
-function disconnectSync(){if(!confirm('Відключити синхронізацію на цьому пристрої? Дані залишаться тут.'))return;localStorage.removeItem(LS_KEYS.sync);renderSyncBox();setSaveStatus('Дані на цьому пристрої');}
+function disconnectSync(){if(!confirm('Відключити синхронізацію на цьому пристрої? Дані залишаться тут.'))return;localStorage.removeItem(LS_KEYS.sync);renderSyncBox();setSaveStatus('Лише на цьому пристрої');}
 function renderSyncBox(){
   const el=document.getElementById('sync-box');if(!el)return;
   const c=syncCfg();
@@ -1811,7 +1824,7 @@ function loadLocal(){
   // Ритм тижня скидається автоматично, коли почався новий тиждень
   const wk=getWeekKey();
   if(S.rhythmWeek!==wk){S.rhythmChecks={};S.rhythmWeek=wk;saveState();}
-  setSaveStatus(syncCfg()?'☁️ Синхронізація…':(S.sellers.length||M_LOGS.length?'Дані на цьому пристрої':'Даних ще немає'));
+  setSaveStatus(syncCfg()?'☁️ Синхронізація…':(S.sellers.length||M_LOGS.length?'Лише на цьому пристрої':'Даних ще немає'));
   updateBackupHint();
   try{snapCapture();}catch(e){console.error(e);}
   render();
@@ -3317,15 +3330,19 @@ function renderTeamFeedback(){
   const {imgs,text}=TEAM_CACHE;
   if(!imgs.length&&!text)return(syncCfg()&&!S.sellers.length?'<div class="empty">Завантажую дані з хмари…</div>':'<div class="empty">Завантаж звіти — і тут з’явиться фідбек для чату команди.</div>');
   const canShareFiles=!!(navigator.canShare&&window.File);
+  const grp=syncCfg()&&S.teamChat?S.teamChat:null;
   return`<p class="q-meta">Картинки й текст для чату команди — з останніх звітів. Текст можна поправити. Галочкою вибери, які картинки надсилати.</p>
     <div class="tm-wrap">
       <div class="tm-text"><textarea id="tmText" rows="${Math.min(24,text.split('\n').length+2)}">${esc(text)}</textarea>
         <div class="fb-act">
-          ${syncCfg()?`<button class="btn-tag" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
+          ${grp?`<button class="btn-tag" onclick="teamSendGroup(this)">📣 Надіслати в групу</button>`:''}
+          ${syncCfg()?`<button class="${grp?'pill':'btn-tag'}" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
           ${canShareFiles?`<button class="${syncCfg()?'pill':'btn-tag'}" onclick="teamShare()">Поділитися</button>`:''}
           <button class="pill" onclick="teamCopy()">Скопіювати текст</button>
         </div>
-        <p class="q-meta" style="margin-top:8px">${syncCfg()?'Бот надішле тобі альбом із картинками й текстом — перешли його в «шо по аксам та ДПТ».':'Щоб надсилати собі в Telegram, налаштуй синхронізацію з ботом (кнопка ☁️ вгорі).'}</p>
+        <p class="q-meta" style="margin-top:8px">${grp?`Бот надішле альбом із картинками й текстом прямо в групу «${esc(grp.title||'команди')}». Розбір помилок краще надсилати особисто.`
+          :syncCfg()?'Бот надішле тобі альбом із картинками й текстом — перешли його в «шо по аксам та ДПТ».'+(S.teamChat===false?' Щоб бот писав одразу в групу: додай його в групу продавців і напиши там <b>/group</b>, потім онови сторінку.':'')
+          :'Щоб надсилати собі в Telegram, налаштуй синхронізацію з ботом (кнопка ☁️ вгорі).'}</p>
       </div>
       <div class="tm-imgs">${imgs.map((im,i)=>`<figure class="tm-img"><label class="tm-chk"><input type="checkbox" data-i="${i}" checked> ${esc(im.title)}</label>
         <a href="${im.url}" download="${im.name}" title="Завантажити"><img src="${im.url}" alt="${esc(im.title)}"></a></figure>`).join('')}</div>
@@ -3341,6 +3358,17 @@ async function teamShare(){
   const files=await Promise.all(teamPicked().map(async im=>new File([await (await fetch(im.url)).blob()],im.name,{type:'image/png'})));
   const data={files,text:teamTxt()};
   try{if(navigator.canShare&&!navigator.canShare(data)){delete data.files;}await navigator.share(data);}catch(e){}
+}
+// Надсилання прямо в групу продавців: перше натискання просить підтвердження, друге — надсилає
+async function teamSendGroup(btn){
+  if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Точно в групу? Натисни ще раз';
+    setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.textContent='📣 Надіслати в групу';}},5000);return;}
+  delete btn.dataset.sure;
+  const imgs=teamPicked();btn.disabled=true;btn.textContent='Надсилаю…';
+  try{await cloudReq('/api/teamfb',{method:'POST',body:JSON.stringify({to:'team',text:teamTxt(),images:imgs.map(im=>({name:im.name,data:im.url.split(',')[1]}))})});
+    toast('Надіслано в групу «'+((S.teamChat&&S.teamChat.title)||'команди')+'»','ok');}
+  catch(e){toast('Не вдалося: '+e.message,'err');}
+  btn.disabled=false;btn.textContent='📣 Надіслати в групу';
 }
 async function teamSendBot(btn){
   const imgs=teamPicked();btn.disabled=true;const old=btn.textContent;btn.textContent='Надсилаю…';
