@@ -1111,7 +1111,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.21</div>
+    <div class="sb-tag">Sales OS · версія 5.22</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1673,6 +1673,7 @@ async function pullCloud(silent){
     }
     if(d.acc&&d.acc.kind==='acc2'&&d.acc.groups&&(!S.accData||!S.accData.at||new Date(d.acc.at)>new Date(S.accData.at))){S.accData=d.acc;changed=true;}
     if(d.acctop&&d.acctop.kind==='acc2'&&(!S.accTop||!S.accTop.at||new Date(d.acctop.at)>new Date(S.accTop.at))){S.accTop=d.acctop;changed=true;}
+    if(JSON.stringify(S.teamChat)!==JSON.stringify(d.team)){S.teamChat=d.team;changed=true;}
     S.history=mergeHistory(S.history,d.history);
     const local=currentState();
     const merged=mergeState(local,d.state);
@@ -3270,15 +3271,19 @@ function renderTeamFeedback(){
   const {imgs,text}=TEAM_CACHE;
   if(!imgs.length&&!text)return(syncCfg()&&!S.sellers.length?'<div class="empty">Завантажую дані з хмари…</div>':'<div class="empty">Завантаж звіти — і тут з’явиться фідбек для чату команди.</div>');
   const canShareFiles=!!(navigator.canShare&&window.File);
+  const grp=syncCfg()&&S.teamChat?S.teamChat:null;
   return`<p class="q-meta">Картинки й текст для чату команди — з останніх звітів. Текст можна поправити. Галочкою вибери, які картинки надсилати.</p>
     <div class="tm-wrap">
       <div class="tm-text"><textarea id="tmText" rows="${Math.min(24,text.split('\n').length+2)}">${esc(text)}</textarea>
         <div class="fb-act">
-          ${syncCfg()?`<button class="btn-tag" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
+          ${grp?`<button class="btn-tag" onclick="teamSendGroup(this)">📣 Надіслати в групу</button>`:''}
+          ${syncCfg()?`<button class="${grp?'pill':'btn-tag'}" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
           ${canShareFiles?`<button class="${syncCfg()?'pill':'btn-tag'}" onclick="teamShare()">Поділитися</button>`:''}
           <button class="pill" onclick="teamCopy()">Скопіювати текст</button>
         </div>
-        <p class="q-meta" style="margin-top:8px">${syncCfg()?'Бот надішле тобі альбом із картинками й текстом — перешли його в «шо по аксам та ДПТ».':'Щоб надсилати собі в Telegram, налаштуй синхронізацію з ботом (кнопка ☁️ вгорі).'}</p>
+        <p class="q-meta" style="margin-top:8px">${grp?`Бот надішле альбом із картинками й текстом прямо в групу «${esc(grp.title||'команди')}». Розбір помилок краще надсилати особисто.`
+          :syncCfg()?'Бот надішле тобі альбом із картинками й текстом — перешли його в «шо по аксам та ДПТ».'+(S.teamChat===false?' Щоб бот писав одразу в групу: додай його в групу продавців і напиши там <b>/group</b>, потім онови сторінку.':'')
+          :'Щоб надсилати собі в Telegram, налаштуй синхронізацію з ботом (кнопка ☁️ вгорі).'}</p>
       </div>
       <div class="tm-imgs">${imgs.map((im,i)=>`<figure class="tm-img"><label class="tm-chk"><input type="checkbox" data-i="${i}" checked> ${esc(im.title)}</label>
         <a href="${im.url}" download="${im.name}" title="Завантажити"><img src="${im.url}" alt="${esc(im.title)}"></a></figure>`).join('')}</div>
@@ -3294,6 +3299,17 @@ async function teamShare(){
   const files=await Promise.all(teamPicked().map(async im=>new File([await (await fetch(im.url)).blob()],im.name,{type:'image/png'})));
   const data={files,text:teamTxt()};
   try{if(navigator.canShare&&!navigator.canShare(data)){delete data.files;}await navigator.share(data);}catch(e){}
+}
+// Надсилання прямо в групу продавців: перше натискання просить підтвердження, друге — надсилає
+async function teamSendGroup(btn){
+  if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Точно в групу? Натисни ще раз';
+    setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.textContent='📣 Надіслати в групу';}},5000);return;}
+  delete btn.dataset.sure;
+  const imgs=teamPicked();btn.disabled=true;btn.textContent='Надсилаю…';
+  try{await cloudReq('/api/teamfb',{method:'POST',body:JSON.stringify({to:'team',text:teamTxt(),images:imgs.map(im=>({name:im.name,data:im.url.split(',')[1]}))})});
+    toast('Надіслано в групу «'+((S.teamChat&&S.teamChat.title)||'команди')+'»','ok');}
+  catch(e){toast('Не вдалося: '+e.message,'err');}
+  btn.disabled=false;btn.textContent='📣 Надіслати в групу';
 }
 async function teamSendBot(btn){
   const imgs=teamPicked();btn.disabled=true;const old=btn.textContent;btn.textContent='Надсилаю…';
