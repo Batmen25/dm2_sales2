@@ -1230,7 +1230,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.26</div>
+    <div class="sb-tag">Sales OS · версія 5.27</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -3427,7 +3427,7 @@ function teamBlockQuality(id,gids,ctx){
   const short=l=>l.replace('Кошик АСС','Кошик').replace('Скло, плівка','Скло').replace('Побутова хімія (кошик)','ПХ').replace(/^Засіб для /,'Засіб ');
   const NM={sm:'Смартфони',lt:'Ноутбуки',vpt:'ПХ до ВПТ',tab:'Планшети',tv:'Телевізори'};
   const cols=[{t:'Продавець',w:160}],groups=[{t:'',span:1}];
-  if(chem){cols.push({t:'шт',w:44,al:'center'},{t:'ПХ до контуру',w:96,al:'center'});groups.push({t:'Основний контур',span:2});}
+  if(chem){cols.push({t:'шт',w:58,al:'center'},{t:'ПХ до контуру',w:96,al:'center'});groups.push({t:'Основний контур',span:2});}
   parts.forEach(({g,its})=>{cols.push({t:'шт',w:44,al:'center'});its.forEach(([,l])=>cols.push({t:short(l),w:76,al:'center'}));groups.push({t:NM[g.id]||g.title,span:its.length+1});});
   const line=(o,bench)=>[
     ...(chem?[{t:o.core_qty!=null?fmt(o.core_qty):'—'},bench?{t:TB_P(o.chem_core)}:!(o.core_qty>=5)?{t:o.chem_core!=null?TB_P(o.chem_core):'·',tone:'zero'}:{t:TB_P(o.chem_core),tone:toneVs(o.chem_core,st.chem_core)}]:[]),
@@ -3474,7 +3474,10 @@ function teamBlocks(){
   const pr=planPrFor(planDefaultMonth());
   const nm=teamNamer([(acc&&acc.sellers)||[],(pr&&pr.rows)||[],S.sellers||[]]);
   const per=String(S.period||(tv&&tv.period)||(q&&q.period)||'').replace(/\.20(\d\d)/g,'.$1');
-  const ctx={acc,q:qq&&qq.store?{...qq,store:{...(acc&&acc.store||{}),...qq.store}}:qq,pr,nm,per};
+  // до «якості» домішуємо показники верхнього рівня (основний контур, ПХ до контуру…) — по магазину, середньому маг. і кожному продавцю
+  const topBy=new Map(((acc&&acc.sellers)||[]).map(s=>[s.name,s]));
+  const ctx={acc,q:qq&&qq.store?{...qq,store:{...(acc&&acc.store||{}),...qq.store},avg:{...(acc&&acc.avg||{}),...(qq.avg||{})},
+    sellers:[...(qq.sellers||[]).map(s=>({...(topBy.get(s.name)||{}),...s})),...((acc&&acc.sellers)||[]).filter(s=>!(qq.sellers||[]).some(x=>x.name===s.name))]}:qq,pr,nm,per};
   const out=[],errs=[];
   const run=(f,lbl)=>{try{const b=f();if(b)out.push(b);}catch(e){console.error(e);errs.push(lbl+': '+e.message);}};
   run(()=>teamBlockShare('dpt',ctx),'ДПТ');
