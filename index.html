@@ -1230,7 +1230,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.27</div>
+    <div class="sb-tag">Sales OS · версія 5.28</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1590,8 +1590,9 @@ function vsBar(v,max=2){
     '<span class="vs '+cls+'" style="flex-shrink:0;min-width:46px;text-align:center">'+pct(v)+'</span></div>';
 }
 
-function parseFile(ab){
+function parseFile(ab,pi){
   // Звіт «Продажі за категоріями у розрізі»: колонки шукаються за назвами, а не за номерами
+  // Якщо у звіті кілька періодів («Період 1», «Період 2»…) — береться pi-й, за замовчуванням останній
   const wb=XLSX.read(ab,{type:'array'});
   const ws=wb.Sheets[wb.SheetNames[0]];
   const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:''});
@@ -1608,10 +1609,16 @@ function parseFile(ab){
   const col=(re,def)=>{const i=H.findIndex(x=>re.test(x));return i>=0?i:def;};
   const grp=(re,def)=>{const i=G.findIndex(x=>re.test(x));return i>=0?i:def;};
   const C={cat:col(/^Категорія товару/,2),biz:col(/^Бізнес/,3),brand:col(/^Торгові марки/,4),seller:col(/^Співробітник/,5),role:col(/^Посада/,7)};
-  const R=grp(/^Виторг ГРН/i,9),U=grp(/^Виторг ШТ/i,12),A=grp(/^ASP/i,15);
-  let period='';
+  const R0=grp(/^Виторг ГРН/i,9),U0=grp(/^Виторг ШТ/i,12),A0=grp(/^ASP/i,15);
+  const PRE=/(\d{2}\.\d{2}\.\d{2,4})\s*[-–]\s*(\d{2}\.\d{2}\.\d{2,4})/;
+  const pers=[];
+  for(let i=h-1;i>=Math.max(0,h-3)&&!pers.length;i--){const PR=(rows[i]||[]).map(T);
+    for(let c=R0;c<U0;c++){const m=PR[c]&&!/LFL/i.test(PR[c])&&PR[c].match(PRE);if(m)pers.push({off:c-R0,period:m[1]+' – '+m[2]});}}
+  const pk=pers.length?(pi==null||!pers[pi]?pers.length-1:pi):-1;
+  const off=pk>=0?pers[pk].off:0,R=R0+off,U=U0+off,A=A0+off;
+  let period=pk>=0?pers[pk].period:'';
   for(let i=0;i<=h&&!period;i++)for(const v of rows[i]||[]){
-    const m=T(v).match(/(\d{2}\.\d{2}\.\d{2,4})\s*[-–]\s*(\d{2}\.\d{2}\.\d{2,4})/);
+    const m=T(v).match(PRE);
     if(m){period=m[1]+' – '+m[2];break;}
   }
   const sm={},storeCats=[],skipped=new Set(),staff=new Set();
@@ -1644,7 +1651,7 @@ function parseFile(ab){
   const sr=storeCats.reduce((a,c)=>a+c.rev,0),sb=storeCats.reduce((a,c)=>a+c.bench,0);
   const su=storeCats.reduce((a,c)=>a+c.units,0),sub=storeCats.reduce((a,c)=>a+c.unitsB,0);
   const store={rev:sr,bench:sb,revVs:sb?sr/sb-1:0,units:su,unitsVs:sub?su/sub-1:0,asp:su?sr/su:0,aspVs:su&&sub&&sb?(sr/su)/(sb/sub)-1:0};
-  return{sellers:assignTiers(sellers),cats:buildCatIndex(sellers),period,
+  return{sellers:assignTiers(sellers),cats:buildCatIndex(sellers),period,periods:pers.map(p=>p.period),pi:pk,
     storeCats:storeCats.sort((a,b)=>b.rev-a.rev),store,skippedBiz:[...skipped],staff:[...staff]};
 }
 
@@ -1735,7 +1742,18 @@ function accHistoryEntry(d,at,type){
 function addToHistory(history,entry,max=30){
   const h=(history||[]).filter(e=>!(e.type===entry.type&&e.period===entry.period));
   h.push(entry);h.sort((a,b)=>new Date(a.at)-new Date(b.at));
-  return['main','acc','acctop'].flatMap(t=>h.filter(e=>e.type===t).slice(-max)).sort((a,b)=>new Date(a.at)-new Date(b.at));
+  return['main','acc','acctop'].flatMap(t=>histTrim(h.filter(e=>e.type===t),t,max)).sort((a,b)=>new Date(a.at)-new Date(b.at));
+}
+// Звіти продажів: за 2 останні місяці — усі (до max), за старіші — лише найповніший звіт місяця (до 24 місяців)
+function histTrim(list,t,max){
+  if(t!=='main')return list.slice(-max);
+  const mk=e=>periodMonth(e.period)||'';
+  const months=[...new Set(list.map(mk))].sort(),recent=new Set(months.slice(-2));
+  const best={};
+  list.forEach(e=>{const m=mk(e);if(recent.has(m))return;const b=best[m],se=mainScore(e.period),sb=b?mainScore(b.period):-Infinity;
+    if(!b||se>sb||(se===sb&&new Date(e.at)>new Date(b.at)))best[m]=e;});
+  const old=Object.keys(best).sort().slice(-24).map(m=>best[m]);
+  return[...old,...list.filter(e=>recent.has(mk(e))).slice(-max)];
 }
 function mergeHistory(a,b){let h=[...(a||[])];(b||[]).forEach(e=>{const ex=h.find(x=>x.type===e.type&&x.period===e.period);if(!ex||new Date(e.at)>new Date(ex.at))h=addToHistory(h,e);});return h;}
 
@@ -2546,6 +2564,42 @@ function trendCell(v,prev){
   const ar=d==null?'':d>.03?' <span style="opacity:.7">▲</span>':d<-.03?' <span style="opacity:.7">▼</span>':'';
   return`<td class="${cls}">${v>=0?'+':''}${Math.round(v*100)}%${ar}</td>`;
 }
+// Показник зі звіту АСС по місяцях (з історії): найсвіжіший звіт кожного місяця, до 12 місяців
+const histMonthKey=lbl=>{const[mn,y]=String(lbl||'').split(' ');const i=UK_MONTHS.indexOf(mn);return i>=0&&/^\d{4}$/.test(y||'')?`${y}-${String(i+1).padStart(2,'0')}`:null;};
+function accMonthly(k){
+  const by={};
+  (S.history||[]).forEach(e=>{if((e.type!=='acctop'&&e.type!=='acc')||!e.store||e.store[k]==null)return;
+    const mk=histMonthKey(e.period);if(!mk)return;const b=by[mk];
+    if(!b||(b.type!=='acctop'&&e.type==='acctop')||(b.type===e.type&&new Date(e.at)>new Date(b.at)))by[mk]=e;});
+  return Object.keys(by).sort().slice(-12).map(mk=>({mk,e:by[mk]}));
+}
+const TREND_ACC=[['credit','Частка в кредит','яка частка виторгу АСС+Home продана в кредит'],['acc_pct','Частка АСС','частка АСС+Home у виторгу продавця']];
+function accSellerTrendHTML(){
+  const opts=TREND_ACC.filter(([k])=>accMonthly(k).length);if(!opts.length)return'';
+  const k=opts.some(o=>o[0]===S.trendAccK)?S.trendAccK:opts[0][0],def=opts.find(o=>o[0]===k);
+  const M=accMonthly(k),last=M[M.length-1].e;
+  const MIN=5000;   // з меншого виторгу АСС частка випадкова — показуємо сірим
+  const val=(e,n)=>{const x=(e.sellers||[]).find(y=>y.name===n);return x&&x[k]!=null?x:null;};
+  const team=(last.sellers||[]).filter(x=>x[k]!=null&&(x.acc_fact||0)>0&&!isHidden(x.name)).sort((a,b)=>(b[k]||0)-(a[k]||0));
+  const shortM=mk=>{const[y,m]=mk.split('-');return`${UK_MONTHS[+m-1].slice(0,3)}${y!==String(new Date().getFullYear())?' '+y.slice(2):''}`;};
+  const cell=(v,ref,prev,low)=>{if(v==null)return'<td class="pc-zero">—</td>';
+    const t=low?'pc-zero':ref?KPI_TD[kpiTone(v/ref)]||'pc-avg':'pc-avg';
+    const ar=prev==null?'':v>prev+.01?' <span style="opacity:.7">▲</span>':v<prev-.01?' <span style="opacity:.7">▼</span>':'';
+    return`<td class="${t}">${Math.round(v*100)}%${ar}</td>`;};
+  const bench=(lbl,f)=>`<tr class="bench"><td>${lbl}</td>${M.map(({e})=>`<td>${f(e)!=null?Math.round(f(e)*100)+'%':'—'}</td>`).join('')}<td></td></tr>`;
+  const rows=team.map(s=>{
+    const xs=M.map(({e})=>val(e,s.name));
+    const vs=xs.map(x=>x?x[k]:null),known=vs.filter(v=>v!=null);
+    const dl=known.length>1?known[known.length-1]-known[0]:null;
+    const dlc=dl==null?'<td class="pc-zero">—</td>':`<td style="color:${dl>.01?'var(--green)':dl<-.01?'var(--red)':'var(--t3)'};white-space:nowrap">${dl>0?'+':''}${Math.round(dl*100)} п.п.</td>`;
+    return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${esc(s.full||s.name)}</td>${xs.map((x,i)=>cell(x?x[k]:null,M[i].e.store[k],i?vs[i-1]:null,x&&(x.acc_fact||0)<MIN)).join('')}${dlc}</tr>`;
+  }).join('');
+  const pills=opts.length>1?`<div class="pills" style="margin:0">${opts.map(([kk,l])=>`<button class="pill${kk===k?' on':''}" onclick="S.trendAccK=${js(kk)};render()">${esc(l)}</button>`).join('')}</div>`:'';
+  return`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>👥 ${esc(def[1])} по місяцях — продавці</span>${pills}</div>
+    <div style="overflow-x:auto"><table class="pen-table trend-table"><thead><tr><th style="text-align:left;min-width:150px">Продавець</th>${M.map(({mk,e})=>`<th title="${esc(e.label||e.period)}">${shortM(mk)}</th>`).join('')}<th>Зміна</th></tr></thead>
+    <tbody>${bench('Магазин',e=>e.store[k])}${bench('Середній маг. А',e=>e.avg&&e.avg[k])}${rows}</tbody></table></div>
+    <div style="font-size:12px;color:var(--t3);margin-top:8px">${esc(def[2][0].toUpperCase()+def[2].slice(1))}. Колір — порівняно з магазином у тому ж місяці, ▲▼ — зміна до попереднього місяця, сірим — виторг АСС менше ${fmt(MIN)} ₴ (частка випадкова). «Зміна» — від першого до останнього місяця в таблиці. Минулі місяці додаються, якщо завантажити старі звіти — вони підуть в архів.</div></div>`;
+}
 function renderTrends(){
   const H=(S.history||[]);
   const allMains=H.filter(e=>e.type==='main');
@@ -2555,8 +2609,8 @@ function renderTrends(){
   const mains=allMains.filter(e=>(periodRange(e.period)||{kind:'custom'}).kind===tk).slice(-8);
   const kindPills=kinds.length>1?`<div class="pills">${kinds.map(k=>`<button class="pill${k===tk?' on':''}" onclick="S.trendKind=${js(k)};render()">${PERIOD_KIND[k]}</button>`).join('')}</div><p class="q-meta">Порівнюються лише звіти одного типу, щоб виторг за тиждень не зіставлявся з виторгом за місяць.</p>`:'';
   const accs=H.filter(e=>e.type==='acc'&&e.store).slice(-6);
-  const hint=`<div style="font-size:12px;color:var(--t3);margin-top:12px">Кожен звіт, завантажений на сайт або надісланий Telegram-боту, автоматично додається сюди. Зберігаються останні 30.</div>`;
-  if(mains.length<2&&accs.length<2){
+  const hint=`<div style="font-size:12px;color:var(--t3);margin-top:12px">Кожен звіт, завантажений на сайт або надісланий Telegram-боту, автоматично додається сюди. За останні 2 місяці зберігаються всі звіти, за старіші — по одному, найповнішому за місяць. Старі звіти (наприклад, за минулі місяці року) можна просто завантажити — вони підуть в архів і сюди, поточні дані не зміняться.</div>`;
+  if(mains.length<2&&accs.length<2&&!accMonthly('credit').length&&!accMonthly('acc_pct').length){
     return`<div class="empty" style="padding:40px 20px">
       <div style="font-size:34px;margin-bottom:10px">📈</div>
       <div style="font-size:15px;font-weight:600;color:var(--t1);margin-bottom:6px">Тут з'явиться динаміка по тижнях</div>
@@ -2614,8 +2668,9 @@ function renderTrends(){
     return rows?`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title">${title}</div>
       <div style="overflow-x:auto"><table class="pen-table"><thead><tr><th style="text-align:left">Показник</th>${list.map(e=>`<th title="${esc(e.label||e.period)}">${esc(e.period)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></div>`:'';
   };
+  html+=accSellerTrendHTML();
   if(accs.length>=2)html+=accTable(accs,CORE_ATTACH,'Допродажі магазину по місяцях');
-  if(tops.length>=2)html+=accTable(tops,['acc_pct',...ACC_TOP_SHARES],'Структура АСС+Home по місяцях');
+  if(tops.length>=2)html+=accTable(tops,['acc_pct','credit',...ACC_TOP_SHARES],'Структура АСС+Home по місяцях');
   return html+hint;
 }
 
@@ -2785,6 +2840,7 @@ function parseAccFile(ab){
       const used={};
       for(let c=1;c<H.length;c++){
         const h=H[c];if(!h)continue;
+        if(/LFL/i.test(T(per[c])))continue;   // «LFL» — зміна між періодами, не окремий період
         let k=null,kind='pct';
         if(h===first){k=g.base;kind='qty';}
         else if(/,\s*ASP$/i.test(h)){k=g.baseAsp;kind='uah';}
@@ -2796,7 +2852,8 @@ function parseAccFile(ab){
           if(it&&it[1]==='basket'&&/хімія/i.test(h))label='Побутова хімія (кошик)';
           if(isAsp){k=`${gid}_${slug}_asp`;kind='uah';}
           else{
-            if(used[slug]){slug=slug+(++used[slug]);label=nm;}else used[slug]=1;
+            const uk=slug+'|'+T(per[c]);
+            if(used[uk]){slug=slug+(++used[uk]);label=nm;}else used[uk]=1;
             k=`${gid}_${slug}`;
             if(!g.items.some(([x])=>x===k))g.items.push([k,label]);
           }
@@ -2807,6 +2864,7 @@ function parseAccFile(ab){
     }else{
       for(let c=1;c<H.length;c++){
         const h=H[c];if(!h)continue;
+        if(/LFL/i.test(T(per[c])))continue;
         const d=ACC_DEFS.find(x=>x.re.test(h));if(!d)continue;
         hasTop=true;
         const pi=accPeriodInfo(T(per[c]));periods.set(pi.key,pi);
@@ -3850,7 +3908,7 @@ function imgPreview(title,url,fname,text,variants){
   const sh=document.getElementById('ipShare');if(sh)sh.onclick=async()=>{const f=new File([await (await fetch(url)).blob()],fname,{type:'image/png'});const data={files:[f],text:text||''};try{if(!navigator.canShare(data))delete data.files;await navigator.share(data);}catch(e){}};
 }
 // ═══ КОРОТКА КАРТКА ПРОДАВЦЯ (вертикальна, для Telegram) ═══
-const KPI_ICO={pl_dpt:'🏠',dpt_pct:'🧹',pl_acc:'🎧',acc_pct:'🛍',chem_core:'🧴',sm_basket:'📱',lt_basket:'💻',vpt_basket:'🫧',tab_basket:'📲',tv_basket:'📺'};
+const KPI_ICO={pl_dpt:'🏠',dpt_pct:'🧹',credit:'💳',pl_acc:'🎧',acc_pct:'🛍',chem_core:'🧴',sm_basket:'📱',lt_basket:'💻',vpt_basket:'🫧',tab_basket:'📲',tv_basket:'📺'};
 function cvWrap(x,t,maxW,font){x.font=font;const ws=String(t).split(' '),L=[];let cur='';
   ws.forEach(w=>{const n=cur?cur+' '+w:w;if(x.measureText(n).width>maxW&&cur){L.push(cur);cur=w;}else cur=n;});if(cur)L.push(cur);return L;}
 function cvRing(x,cx,cy,r,lw,pct,exp,color){
@@ -4234,7 +4292,7 @@ function renderKpi(){
     return`<div class="kp-tile ${KPI_TD[t]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>${kpiStoreSub(K,d,ref)}</small></div>`;}).join('')
     +K.defs.filter(d=>d.kind==='pace').map(d=>{const v=K.store[d.k];return`<div class="kp-tile ${KPI_TD[kpiTone(v)]||'pc-avg'}"><span>${esc(d.short)}</span><b>${kpiVal(d,v)}</b><small>${Math.round((K.store[d.k+'_pct']||0)*100)}% плану · до графіка</small></div>`;}).join('');
   const head1=`<tr><th rowspan="2" style="text-align:left">Продавець</th><th rowspan="2">Бал</th><th rowspan="2" class="kp-rkc">Місце</th>${G.map(g=>`<th class="kp-g" colspan="${g.items.reduce((a,d)=>a+(d.base&&d.base!=='core_qty'?2:1),0)}">${esc(g.grp)}</th>`).join('')}</tr>`;
-  const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
+  const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':d.k==='credit'?'Частка в кредит':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
   const bench=(lbl,V)=>`<tr class="bench"><td>${lbl}</td><td></td><td class="kp-rkc"></td>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${V[d.base]!=null?fmt(V[d.base]):''}</td>`:'')+`<td>${d.kind==='pace'?(V===K.store?kpiVal(d,V[d.k]):''):kpiVal(d,V[d.k])}</td>`).join('')).join('')}</tr>`;
   const sc=s=>s==null?'':s>=3.8?'pc-hi':s>=3.3?'pc-ok':s>=2.8?'pc-avg':s>=2.3?'pc-lo':'pc-vlo';
   const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller=${js(r.name)};go('sellers');return false">${r.rank?`<span class="kp-rk-m">${r.rank}.</span>`:''}${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk kp-rkc">${r.rank||'—'}</td>
@@ -4247,7 +4305,7 @@ function renderKpi(){
 function drawKpi(){
   const K=kpiNow();if(!K.rows.length)return null;
   const G=kpiCols(K),cols=[{t:'Продавець',w:150},{t:'Бал',w:52,al:'center'},{t:'Місце',w:56,al:'center'}],groups=[{t:'',span:3}];
-  G.forEach(g=>{let n=0;g.items.forEach(d=>{if(d.base&&d.base!=='core_qty'){cols.push({t:'шт',w:40,al:'center'});n++;}cols.push({t:d.kind==='pace'?'Вик. плану':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка':d.k==='chem_core'?'ПХ до контуру':'Проникн.',w:78,al:'center'});n++;});groups.push({t:g.grp,span:n});});
+  G.forEach(g=>{let n=0;g.items.forEach(d=>{if(d.base&&d.base!=='core_qty'){cols.push({t:'шт',w:40,al:'center'});n++;}cols.push({t:d.kind==='pace'?'Вик. плану':d.k==='credit'?'Кредит':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка':d.k==='chem_core'?'ПХ до контуру':'Проникн.',w:78,al:'center'});n++;});groups.push({t:g.grp,span:n});});
   const line=(r,V,bench)=>G.flatMap(g=>g.items.flatMap(d=>[...(d.base&&d.base!=='core_qty'?[{t:V[d.base]!=null?String(V[d.base]):''}]:[]),
     bench?{t:d.kind==='pace'&&V!==K.store?'':kpiVal(d,V[d.k])}:(V[d.k]==null?{t:'·',tone:'zero'}:{t:kpiVal(d,V[d.k]),tone:r.t[d.k]})]));
   const st=s=>s==null?null:s>=3.8?'hi':s>=3.3?'ok':s>=2.8?'avg':s>=2.3?'lo':'vlo';
@@ -4606,6 +4664,33 @@ function snapStore(){
   }
   return false;
 }
+// ── Імпорт минулих місяців: старий звіт іде в архів і історію, поточні звіти не змінюються ──
+const histAt=r=>new Date((r?r.to:Date.now())+20*3600e3).toISOString();
+function accLatestMonth(a){return((a&&a.periods)||[]).map(accPMonth).filter(Boolean).sort().pop()||null;}
+function liveMonthAll(){const L=_L();return[liveMonth(),accLatestMonth(L.accTop),accLatestMonth(L.accData)].filter(Boolean).sort().pop()||null;}
+function importOldMain(m){
+  const mk=periodMonth(m.period);if(!mk)return null;
+  const at=histAt(periodRange(m.period));
+  const data={sellers:m.sellers,cats:m.cats,period:m.period,storeCats:m.storeCats||[],store:m.store||null};
+  S.history=addToHistory(S.history,mainHistoryEntry(data,at));
+  const o=M_SNAP[mk]||{},old=o.main;
+  if(!old||mainScore(m.period)>=mainScore(old.period)){o.main={sellers:m.sellers,period:m.period,storeCats:m.storeCats||[],store:m.store||null,at};M_SNAP[mk]=o;}
+  return mk;
+}
+function importOldAcc(acc){
+  const types=[acc.hasQual&&'acc',acc.hasTop&&'acctop'].filter(Boolean),got=new Set();
+  acc.periods.forEach(p=>{const mk=accPMonth(p);if(!mk)return;const at=histAt(periodRange(p.key));
+    types.forEach(t=>{S.history=addToHistory(S.history,accHistoryEntry(accSelect(acc,p.key),at,t));});got.add(mk);});
+  got.forEach(mk=>types.forEach(t=>{const o=M_SNAP[mk]||{},old=o[t];
+    if(!old||accMonthEnd(acc,mk)>=accMonthEnd(old,mk)){const tr=accTrim(acc,mk);if(tr){tr.at=histAt({to:accMonthEnd(acc,mk)});o[t]=tr;M_SNAP[mk]=o;}}}));
+  return[...got];
+}
+function importDone(months){
+  if(!months.length)return;
+  snapStore();archRefresh();saveFileData();saveState(false);
+  const ls=[...new Set(months)].sort().map(monthLabel);
+  setTimeout(()=>toast(`В архів додано: ${ls.join(', ')}. Поточні звіти не змінено — відкрий місяць через період угорі або в «Динаміці»`,'ok',9000),300);
+}
 // Знімок поточних (живих) звітів у їхній місяць — найповніший звіт місяця перемагає
 function snapCapture(){
   const L=_L();let ch=false;
@@ -4662,14 +4747,19 @@ function monthData(mk){
   const sn=M_SNAP[mk]||{},hm=histMainFor(mk);
   let main=null;
   if(sn.main&&(!hm||mainScore(sn.main.period)>=mainScore(hm.period)))main=sn.main;else if(hm)main=mainFromHist(hm);
-  if(!main)return null;
   const acc=t=>{const a=sn[t],h=accFromHist(t,mk);if(a&&(!h||accMonthEnd(a,mk)>=accMonthEnd(h,mk)))return a;return h||a||null;};
   const q=acc('acc'),t=acc('acctop');
+  // місяць, за який є лише звіт АСС (наприклад, завантажені старі звіти) — теж можна відкрити
+  if(!main&&(q||t)){const[y,m]=mk.split('-'),e=Math.max(accMonthEnd(q,mk),accMonthEnd(t,mk)),dd=isFinite(e)?new Date(e).getDate():new Date(+y,+m,0).getDate();
+    main={sellers:[],period:`01.${m}.${y} – ${String(dd).padStart(2,'0')}.${m}.${y}`,storeCats:[],store:null,at:null,accOnly:true};}
+  if(!main)return null;
   return{main,acc:q,top:t,compact:!!(main.compact||(q&&q.compact)||(t&&t.compact))};
 }
 function monthsList(){
   const lm=liveMonth(),set=new Set(Object.keys(M_SNAP).filter(m=>M_SNAP[m].main));
-  (S.history||[]).forEach(e=>{if(e.type==='main'&&e.sellers&&e.sellers.length){const m=periodMonth(e.period);if(m)set.add(m);}});
+  (S.history||[]).forEach(e=>{if(e.type==='main'&&e.sellers&&e.sellers.length){const m=periodMonth(e.period);if(m)set.add(m);}
+    else if((e.type==='acc'||e.type==='acctop')&&e.store){const m=histMonthKey(e.period);if(m)set.add(m);}});
+  Object.keys(M_SNAP).forEach(m=>{if(M_SNAP[m].acc||M_SNAP[m].acctop)set.add(m);});
   if(lm)set.delete(lm);
   return[...set].sort().reverse();
 }
@@ -4685,12 +4775,12 @@ function monthOn(mk,quiet){
   S.accTop=d.top?accSelect(d.top,accLastKey(d.top,mk)):null;
   S.accPeriod=S.accData?S.accData.key:null;S.planMonth=mk;
   if(S.selSeller&&!S.sellers.some(x=>x.name===S.selSeller))S.selSeller=null;
-  S.viewMonth=mk;S.viewCompact=d.compact;
+  S.viewMonth=mk;S.viewCompact=d.compact;S.viewAccOnly=!!d.main.accOnly;
   if(!quiet){closeMonths();render();window.scrollTo({top:0});}
 }
 function monthOff(quiet){
   if(S._live){const sel=S.selSeller;VIEW_KEYS.forEach(k=>S[k]=S._live[k]);S._live=null;if(sel&&S.sellers.some(x=>x.name===sel))S.selSeller=sel;}
-  S.viewMonth=null;S.viewCompact=false;
+  S.viewMonth=null;S.viewCompact=false;S.viewAccOnly=false;
   if(!quiet){closeMonths();render();window.scrollTo({top:0});}
 }
 // Тимчасово повертає живі дані (для синхронізації і завантаження звітів)
@@ -4701,7 +4791,7 @@ function archGuard(what){if(!S.viewMonth)return false;toast(`${what} — тіл�
 // Коротко про місяць для списку: дні звіту і виконання плану
 function monthMeta(mk){
   const d=monthData(mk);const r=d&&periodRange(d.main.period);
-  const days=!r?'':r.kind==='month'?'повний місяць':`дані за ${new Date(r.from).getDate()}–${new Date(r.to).getDate()} число`;
+  const days=!r?'':d.main.accOnly?'лише звіт АСС':r.kind==='month'?'повний місяць':`дані за ${new Date(r.from).getDate()}–${new Date(r.to).getDate()} число`;
   const e=A_ARCH[mk],pc=(f,p)=>f!=null&&p?Math.round(f/p*100)+'%':null;
   const kp=e?[e.store.dptPlan?`ДПТ ${pc(e.store.dpt,e.store.dptPlan)}`:'',e.store.accPlan&&e.store.acc!=null?`АСС ${pc(e.store.acc,e.store.accPlan)}`:''].filter(Boolean).join(' · '):'';
   return{days,kp,compact:d&&d.compact};
@@ -4728,7 +4818,7 @@ function syncMonthUI(){
 function archBannerHTML(){
   if(!S.viewMonth)return'';
   const r=periodRange(S.period),full=r&&r.kind==='month';
-  return`<div class="arch-banner"><div class="ab-l"><span class="ab-ico">📆</span><div><b>Архів: ${monthLabel(S.viewMonth)}</b><small>Звіт ${esc(periodLabelShort(S.period))}${full?'':' (місяць не повний)'} · тільки перегляд${S.viewCompact?' · скорочені дані (без бенчмарку по категоріях)':''}</small></div></div>
+  return`<div class="arch-banner"><div class="ab-l"><span class="ab-ico">📆</span><div><b>Архів: ${monthLabel(S.viewMonth)}</b><small>${S.viewAccOnly?`Лише звіт АСС (${esc(periodLabelShort(S.period))}) — дивись «KPI і якість» і «Динаміку»`:`Звіт ${esc(periodLabelShort(S.period))}${full?'':' (місяць не повний)'}`} · тільки перегляд${S.viewCompact?' · скорочені дані (без бенчмарку по категоріях)':''}</small></div></div>
     <div class="ab-act"><button class="pill" onclick="openMonths()">Інший місяць</button><button class="btn-tag" onclick="monthOff()">До поточного</button></div></div>`;
 }
 function archPulseCard(mk){
@@ -4871,7 +4961,7 @@ function goalMetric(k){
 function goalMetricsFor(acc){
   const list=[];
   accGroups(acc).forEach(g=>g.items.forEach(([k,l])=>list.push({k,label:`${l} ${g.to}`,src:'acc',kind:'pct'})));
-  ['acc_pct',...ACC_TOP_SHARES].forEach(k=>list.push(goalMetric(k)));
+  ['acc_pct','credit',...ACC_TOP_SHARES].forEach(k=>list.push(goalMetric(k)));
   list.push(goalMetric('revVs'),goalMetric('aspVs'));
   return list;
 }
@@ -4926,6 +5016,7 @@ const KPI_DEFS=[
   {k:'dpt_pct',grp:'Виторг ДПТ',label:'Частка ДПТ у виторгу',hint:'Виторг ДПТ ÷ повний виторг. Повний виторг = факт АСС+Home ÷ частка АСС',short:'Частка ДПТ',kind:'pct',info:true,tip:'починай розмову з техніки ДПТ: пилосос, кавомашина, мультипіч — і пропонуй її до основної покупки'},
   {k:'pl_acc',grp:'АСС + Home',label:'Виконання плану АСС+Home',short:'План АСС+Home',kind:'pace',tip:'до кожної техніки збирай комплект — техніка + 2 аксесуари'},
   {k:'acc_pct',grp:'АСС + Home',label:'Частка АСС+Home у виторгу',short:'Частка АСС',kind:'pct',tip:'пропонуй аксесуари не наприкінці, а поки клієнт ще обирає техніку'},
+  {k:'credit',grp:'АСС + Home',label:'Частка кредиту в АСС+Home',hint:'АСС + Home, % частка кредиту по грн — яка частка виторгу АСС+Home продана в кредит',short:'Кредит АСС',kind:'pct',info:true,tip:'пропонуй додати аксесуари в той самий кредит, що й техніку: платіж майже не зміниться'},
   {k:'chem_core',grp:'Побутова хімія',label:'Побутова хімія до основного контуру',short:'ПХ до контуру',kind:'pct',base:'core_qty',min:5,asp:'chem_asp',unit:'шт ПХ',tip:'до кожної ключової покупки — засіб для догляду або чистки, клади в кошик одразу'},
   {k:'sm_basket',grp:'Смартфон',label:'Проникнення АСС до смартфонів',short:'Смартфони',kind:'pct',base:'sm_qty',asp:'sm_basket_asp',unit:'аксесуарів',tip:'чохол і скло — поки клієнт тримає телефон у руках, зарядку питай окремо'},
   {k:'lt_basket',grp:'Ноутбук',label:'Проникнення АСС до ноутбуків',short:'Ноутбуки',kind:'pct',base:'lt_qty',asp:'lt_basket_asp',unit:'аксесуарів',tip:'мишку і сумку дай потримати, поки клієнт дивиться ноутбук'},
@@ -5657,7 +5748,7 @@ function renderQuality(){
       <div style="overflow-x:auto"><table class="rank-table q-store"><thead><tr><th>Що</th><th class="r">Магазин</th><th class="r">Сер. маг. А</th><th class="r">Різниця</th></tr></thead><tbody>${shareRows}</tbody></table></div></section>`;
     const cols=[['acc_pct','Частка АСС у виторгу'],['sm_share','АСС до смартф., % ₴'],['lt_share','АСС до ноутів, % ₴'],['tv_share','АСС до ТВ, % ₴'],['hp_share','Навушники, % ₴'],['chem_share','Хімія, % ₴'],['dish_share','Посуд, % ₴'],['credit','У кредит']].filter(([k])=>st[k]!=null);
     const sl=[...v.sellers].filter(s=>s.acc_fact).sort((a,b)=>b.acc_fact-a.acc_fact);
-    const body=sl.map(s=>`<tr><td>${esc(s.name)}</td><td class="qty">${fmt(s.acc_fact)}</td>${cols.map(([k])=>k==='credit'?`<td class="pc-avg">${P(s[k])}</td>`:cell(s[k],st[k])).join('')}</tr>`).join('');
+    const body=sl.map(s=>`<tr><td>${esc(s.name)}</td><td class="qty">${fmt(s.acc_fact)}</td>${cols.map(([k])=>cell(s[k],st[k])).join('')}</tr>`).join('');
     const sellersT=`<div class="pen-section"><div class="pen-section-title">По продавцях: частки у виторгу АСС+Home</div>
       <p class="q-meta" style="margin-top:-4px">Це не проникнення, а яку частку виторгу АСС+Home продавця дали аксесуари до смартфонів, ноутбуків тощо (з першого звіту). Проникнення (чохол, скло, миша…) — у вкладці <a href="#" onclick="S.qualityTab='attach';render();return false">«Якість допродажів»</a>.</p>
       <div style="overflow-x:auto"><table class="pen-table"><thead><tr><th style="text-align:left;min-width:150px">Продавець</th><th>Факт, грн</th>${cols.map(([,l])=>`<th>${l}</th>`).join('')}</tr></thead>
@@ -5996,19 +6087,30 @@ async function handleAnyFiles(files){
   try{await needXLSX();}catch(e){toast(e.message,'err');return;}
   if(S.viewMonth)monthOff(true);
   try{snapCapture();}catch(e){}
-  const wasM=liveMonth();
+  const wasM=liveMonth(),imported=[];
   for(const f of list){
     try{
       const buf=new Uint8Array(await f.arrayBuffer());
       let acc=null;try{acc=parseAccFile(buf);if(!acc.periods.length||!Object.keys(acc.store).length)acc=null;}catch(e){acc=null;}
+      // Звіт АСС лише за минулі місяці — в архів, поточний АСС не чіпаємо
+      if(acc){const lm=liveMonthAll(),last=accLatestMonth(acc);
+        if(lm&&last&&last<lm){imported.push(...importOldAcc(acc));continue;}}
       if(acc){
         const what=[];
         if(acc.hasQual){S.accData=acc;S.accPeriod=null;afterReport('acc');what.push('якість допродажів');}
         if(acc.hasTop){S.accTop=acc;afterReport('acctop');what.push('верхній рівень');}
         toast(`Звіт АСС (${what.join(' + ')}) завантажено: ${acc.period}`+(acc.warnings.length?`, пропущено ${acc.warnings.length} підозрілих значень`:''),'ok');render();continue;}
-      const m=parseFile(buf);
+      let m=parseFile(buf);
       if(m.error==='no-header'){toast(`«${f.name}»: не впізнав звіт. Потрібен «Продажі за категоріями» або «Щоденний звіт АСС»`,'err');continue;}
       if(!m.sellers.length){toast(`«${f.name}»: у звіті немає продавців. Сформуй його з опцією «Показати продавців»`,'err');continue;}
+      // Кілька періодів у файлі: попередні — в архів; минулі місяці — в архів; поточним стає лише найсвіжіший не старший за поточний
+      {const lm=liveMonthAll(),all=[];
+        (m.periods||[]).forEach((p,k)=>{if(k!==m.pi)all.push(parseFile(buf,k));});all.push(m);
+        const isOld=x=>{const mk=periodMonth(x.period);return!!(lm&&mk&&mk<lm);};
+        const cur=all.filter(x=>!isOld(x)&&x.sellers.length);
+        all.filter(x=>x.sellers.length&&(isOld(x)||(cur.length&&x!==cur[cur.length-1]))).forEach(x=>{const mk=importOldMain(x);if(mk)imported.push(mk);});
+        if(!cur.length)continue;
+        m=cur[cur.length-1];}
       S.sellers=m.sellers;S.cats=m.cats;S.storeCats=m.storeCats||[];S.store=m.store||null;S.period=m.period||f.name.replace(/\.(xlsx|xls)$/i,'');
       applyPeriod(S.period);
       cfgNoteSkipped(m.skippedBiz);
@@ -6017,6 +6119,7 @@ async function handleAnyFiles(files){
       render();
     }catch(e){toast(`«${f.name}»: ${e.message}`,'err');}
   }
+  importDone(imported);
   const nowM=liveMonth();
   if(wasM&&nowM&&nowM>wasM)setTimeout(()=>toast(`Звіти за ${monthLabel(nowM)} завантажено. ${monthLabel(wasM)[0].toUpperCase()+monthLabel(wasM).slice(1)} — в архіві: натисни на період угорі`,'ok',8000),900);
 }
