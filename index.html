@@ -1230,7 +1230,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.28</div>
+    <div class="sb-tag">Sales OS · версія 5.29</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -3409,7 +3409,7 @@ function teamBlockShare(g,ctx){
   const fk=isD?'dpt_rev':'acc_fact',pk=isD?'dpt_pct':'acc_pct',paceK=isD?'dptPace':'accPace';
   const lbl=isD?'ДПТ':'АСС',full=isD?'ДПТ':'АСС+Home';
   let st=(acc&&acc.store)||{},avg=(acc&&acc.avg)||{};
-  let rows=((acc&&acc.sellers)||[]).filter(s=>(s[fk]||0)>0).map(s=>({name:s.name,full:s.full,f:s[fk],p:s[pk]}));
+  let rows=((acc&&acc.sellers)||[]).filter(s=>(s[fk]||0)>0).map(s=>({name:s.name,full:s.full,f:s[fk],p:s[pk],cr:s.credit}));
   // ДПТ без звіту АСС: оборот є, частки немає
   if(isD&&!rows.length&&S.sellers&&S.sellers.length){
     rows=S.sellers.map(s=>({name:s.name,full:s.full,f:_tot(dptCatsOf(s)),p:null})).filter(r=>r.f>0);
@@ -3419,13 +3419,16 @@ function teamBlockShare(g,ctx){
   rows.sort((a,b)=>b.f-a.f);
   const sF=st[fk]!=null?st[fk]:rows.reduce((a,r)=>a+r.f,0),sP=st[pk];
   const hasP=rows.some(r=>r.p!=null),pace=pr&&pr[paceK];
+  // АСС+Home: ще й частка кредиту (АСС + Home, % частка кредиту по грн)
+  const sC=!isD?st.credit:null,hasC=sC!=null&&rows.some(r=>r.cr!=null),CMIN=5000;
   const prRow=n=>pr&&(pr.rows||[]).find(r=>r.name===n);
-  const cols=[{t:'Продавець',w:190},{t:`ТО ${lbl}, ₴`,w:120},...(hasP?[{t:`Частка ${lbl}`,w:110,al:'center'}]:[]),...(pace?[{t:'План',w:96,al:'center'}]:[])];
+  const cols=[{t:'Продавець',w:190},{t:`ТО ${lbl}, ₴`,w:120},...(hasP?[{t:`Частка ${lbl}`,w:110,al:'center'}]:[]),...(hasC?[{t:'Кредит',w:96,al:'center'}]:[]),...(pace?[{t:'План',w:96,al:'center'}]:[])];
   const pcell=pc=>pc?{t:TB_P(pc.pct),tone:tonePace(pc.pace)}:{t:'—'};
-  const T=[{bench:true,c:[{t:'Магазин'},{t:fmt(sF||0)},...(hasP?[{t:TB_P(sP)}]:[]),...(pace?[pcell(pace)]:[])]}];
-  if(hasP&&avg[pk]!=null)T.push({bench:true,c:[{t:'Середній маг. А'},{t:avg[fk]?fmt(avg[fk]):''},{t:TB_P(avg[pk])},...(pace?[{t:''}]:[])]});
-  rows.forEach(r=>{const x=prRow(r.name);T.push({c:[{t:r.name,b:true},{t:fmt(r.f)},...(hasP?[r.p==null?{t:'·',tone:'zero'}:{t:TB_P(r.p),tone:toneVs(r.p,sP)}]:[]),...(pace?[pcell(x&&x[paceK])]:[])]});});
-  const url=drawTable({title:`ТО та частка ${full}`,sub:`${per}${hasP?' · колір частки — порівняно з магазином':''}${pace?' · план — з графіком на сьогодні':''}`,cols,rows:T});
+  const T=[{bench:true,c:[{t:'Магазин'},{t:fmt(sF||0)},...(hasP?[{t:TB_P(sP)}]:[]),...(hasC?[{t:TB_P(sC)}]:[]),...(pace?[pcell(pace)]:[])]}];
+  if((hasP&&avg[pk]!=null)||(hasC&&avg.credit!=null))T.push({bench:true,c:[{t:'Середній маг. А'},{t:avg[fk]?fmt(avg[fk]):''},...(hasP?[{t:TB_P(avg[pk])}]:[]),...(hasC?[{t:TB_P(avg.credit)}]:[]),...(pace?[{t:''}]:[])]});
+  rows.forEach(r=>{const x=prRow(r.name);T.push({c:[{t:r.name,b:true},{t:fmt(r.f)},...(hasP?[r.p==null?{t:'·',tone:'zero'}:{t:TB_P(r.p),tone:toneVs(r.p,sP)}]:[]),
+    ...(hasC?[r.cr==null?{t:'·',tone:'zero'}:{t:TB_P(r.cr),tone:r.f<CMIN?'zero':toneVs(r.cr,sC)}]:[]),...(pace?[pcell(x&&x[paceK])]:[])]});});
+  const url=drawTable({title:`ТО та частка ${full}`,sub:`${per}${hasP||hasC?` · колір ${hasC?'часток':'частки'} — порівняно з магазином`:''}${pace?' · план — з графіком на сьогодні':''}`,cols,rows:T});
   // коментар
   const L=[`${isD?'🔌':'🎧'} ${full} · ${per}`];
   L.push(`Магазин: ${fmt(sF||0)} ₴${sP!=null?`, частка ${TB_P(sP)}`:''}${avg[pk]!=null?` (середній маг. А ${TB_P(avg[pk])})`:''}.`);
@@ -3435,6 +3438,13 @@ function teamBlockShare(g,ctx){
     if(byP&&byP.p>sP*1.1&&!rows.slice(0,2).includes(byP))L.push(`👏 Найвища частка: ${nm(byP)} (${TB_P(byP.p)}).`);
     const low=rows.filter(r=>r.p!=null&&r.p<sP*.85&&r.f>=sF/rows.length*.2).sort((a,b)=>a.p-b.p);
     L.push(low.length?`⚠️ Частка нижча за магазин: ${tbNames(low,nm,5)} — ${isD?'починайте розмову з техніки ДПТ':'пропонуйте аксесуари, поки клієнт ще обирає техніку'}.`:`Частка ${lbl} у всіх на рівні магазину 👍`);
+  }
+  if(hasC&&sC){
+    const ok=rows.filter(r=>r.cr!=null&&r.f>=Math.max(CMIN,sF/rows.length*.2));
+    const top=[...ok].sort((a,b)=>b.cr-a.cr)[0];
+    const low=ok.filter(r=>r.cr<sC*.85).sort((a,b)=>a.cr-b.cr);
+    L.push(`💳 Кредит: магазин ${TB_P(sC)}${avg.credit!=null?` (середній маг. А ${TB_P(avg.credit)})`:''}${top&&top.cr>sC*1.1?`. Найвища частка в кредит: ${nm(top)} (${TB_P(top.cr)})`:''}.`);
+    if(low.length)L.push(`⚠️ Кредит нижче за магазин: ${tbNames(low,nm,5)} — пропонуйте додати аксесуари в той самий кредит, що й техніку: платіж майже не зміниться.`);
   }
   if(pace){
     L.push(`📅 План ${lbl}: ${TB_P(pace.pct)} (треба ${TB_P(pace.expected/(+pr.plan[g]||1))}) ${planMark(pace)}`);
@@ -5193,6 +5203,10 @@ function sellerFeedbackShort(D,main,acc,pr){
     red.slice(0,3).forEach(d=>L.push(`🔴 ${d.short}: ${kpiVal(d,r.v[d.k])} (магазин ${kpiVal(d,K.store[d.k])})`));
     if(red.length>3)L.push(`…і ще ${red.length-3} нижче магазину`);
     if(!red.length)L.push('✅ Усі KPI на рівні магазину або вище');
+    // частка кредиту в АСС+Home — окремим рядком (довідково, у бал не входить)
+    const cd=K.defs.find(d=>d.k==='credit');
+    if(cd&&r.v.credit!=null&&K.store.credit){const sa=((acc&&acc.sellers)||[]).find(z=>z.name===D.name);
+      if(!sa||(sa.acc_fact||0)>=5000)L.push(`💳 Кредит в АСС+Home: ${kpiVal(cd,r.v.credit)} (магазин ${kpiVal(cd,K.store.credit)}) ${kpiMark(r.t.credit)}`);}
   }
   const st=kpiStrong(K,D.name,2).filter(w=>w.d.kind==='pct');
   if(st.length)L.push(`👍 Молодець: ${st.map(w=>`${w.d.short} ${kpiVal(w.d,w.v)} (магазин ${kpiVal(w.d,w.ref)})`).join(', ')}`);
