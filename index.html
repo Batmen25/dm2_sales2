@@ -1263,7 +1263,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .yr-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 2px 12px}
 .yr-title h2{font-size:20px;font-weight:700;color:var(--t1);margin:0}
 .yr-title span{font-size:13px;color:var(--t3)}
-.yr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.yr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
 .yr-tile{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r3);padding:16px 18px}
 .yr-tile-t{font-size:12px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.3px}
 .yr-tile-v{font-size:30px;font-weight:700;color:var(--t1);margin:6px 0 4px;font-variant-numeric:tabular-nums}
@@ -1302,7 +1302,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.32</div>
+    <div class="sb-tag">Sales OS · версія 5.34</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1332,10 +1332,10 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
   </div>
   <button class="mob-icon" onclick="openBackupModal()" aria-label="Дані і синхронізація" style="position:relative"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 12.5h7a3 3 0 0 0 .4-6 4 4 0 0 0-7.7-1A3.5 3.5 0 0 0 4.5 12.5z"/></svg><span class="sync-dot idle" id="syncDotMob" style="right:6px;top:6px"></span></button>
   <label class="mob-up">
-    <input type="file" id="fileInputMob" accept=".xlsx,.xls" multiple hidden>
+    <input type="file" id="fileInputMob" accept=".xlsx,.xlsm,.xls" multiple hidden>
     + Звіт
   </label>
-  <input type="file" id="fileInputMobAcc" accept=".xlsx,.xls" hidden>
+  <input type="file" id="fileInputMobAcc" accept=".xlsx,.xlsm,.xls" hidden>
 </header>
 
 <!-- ═══ MOBILE OVERLAY ═══ -->
@@ -1363,8 +1363,8 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
     <button class="tb-period" onclick="openMonths()" title="Місяці: поточний і архів"><span class="dot" id="dataStatusDot"></span><span id="sbPeriod">Немає даних</span><span class="mo-chev">▾</span></button>
     <div class="tb-actions">
       <button class="sync-status" id="syncStatus" onclick="openBackupModal()" title="Дані і синхронізація"><span class="sync-dot idle" id="syncDot"></span><span id="syncLabel">Завантаження…</span></button>
-      <label class="btn-tag" title="Звіт продажів або АСС — тип визначиться сам"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11V2.5M4.5 6 8 2.5 11.5 6"/><path d="M2.5 11v2.5h11V11"/></svg>Завантажити звіт<input type="file" id="fileInput" accept=".xlsx,.xls" multiple hidden></label>
-      <input type="file" id="fileInputAcc" accept=".xlsx,.xls" hidden>
+      <label class="btn-tag" title="Звіт продажів або АСС — тип визначиться сам"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 11V2.5M4.5 6 8 2.5 11.5 6"/><path d="M2.5 11v2.5h11V11"/></svg>Завантажити звіт<input type="file" id="fileInput" accept=".xlsx,.xlsm,.xls" multiple hidden></label>
+      <input type="file" id="fileInputAcc" accept=".xlsx,.xlsm,.xls" hidden>
     </div>
   </div>
   <div class="page-head">
@@ -2248,7 +2248,7 @@ function renderEmptyState(){
     <label class="btn-tag" style="padding:11px 22px">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
       Обрати файл
-      <input type="file" accept=".xlsx,.xls" multiple style="display:none" onchange="handleAnyFiles(this.files)">
+      <input type="file" accept=".xlsx,.xlsm,.xls" multiple style="display:none" onchange="handleAnyFiles(this.files)">
     </label>
     <div style="margin-top:16px;font-size:12px;color:var(--t3)">Щоб бачити ті самі дані на телефоні й комп’ютері, підключи синхронізацію кнопкою з хмаринкою</div>
   </div>`;
@@ -3306,7 +3306,7 @@ function renderPlanSetup(){
     <div class="pl-step-d">${b?`Продажі ${esc(b.period||'—')} · ДПТ ${fmt(b.dptTotal)} ₴ · АСС+Home ${fmt(b.accTotal)} ₴ ${b.accSrc==='main'?'(зі звіту продажів)':b.accSrc==='acc'?'(зі звіту АСС)':''}`
       :`Звіт «Продажі за категоріями» за повний ${bL}. Якщо в ньому немає «Аксесуарів» — додай ще АСС «верхній рівень» за ${bL}.`}</div>
     <div class="pills" style="margin:10px 0 0">${hist&&!b?`<button class="pill on" onclick="planUseHistory()">Взяти з історії (${esc((hist.main&&hist.main.period)||bL)})</button>`:''}
-      <label class="pill${b||hist?'':' on'}">${b?'Замінити звіти':'Завантажити звіти'}<input type="file" accept=".xlsx,.xls" multiple hidden onchange="planBaseUpload(this.files);this.value=''"></label></div>
+      <label class="pill${b||hist?'':' on'}">${b?'Замінити звіти':'Завантажити звіти'}<input type="file" accept=".xlsx,.xlsm,.xls" multiple hidden onchange="planBaseUpload(this.files);this.value=''"></label></div>
   </div></div>`;
   // 3. категорії
   let s3='';
@@ -3328,7 +3328,7 @@ function renderPlanSetup(){
       <div class="pl-coef-l">${P_COEFS&&P_COEFS.n?`Коефіцієнти: ${P_COEFS.n} категорій з таблиці.`:'<span class="pl-warn">Таблиці коефіцієнтів ще немає — зараз скрізь ×1.</span>'} <a href="#" onclick="S.coefOpen=!S.coefOpen;render();return false">${P_COEFS&&P_COEFS.n?'Оновити таблицю':'Додати таблицю'}</a></div>
       ${S.coefOpen?`<div class="pl-coef"><p class="q-meta" style="margin:0 0 6px">Скопіюй в Excel таблицю разом із заголовком (Бізнес, Категорія, січ…груд) і встав сюди — або завантаж файл.</p>
         <textarea id="coefPaste" rows="5" placeholder="Бізнес	Категорія	янв	фев	…"></textarea>
-        <div class="pills" style="margin:8px 0 0"><button class="pill on" onclick="coefFromPaste()">Зберегти</button><label class="pill">Файл .xlsx<input type="file" accept=".xlsx,.xls" hidden onchange="coefFromFile(this.files[0]);this.value=''"></label></div></div>`:''}
+        <div class="pills" style="margin:8px 0 0"><button class="pill on" onclick="coefFromPaste()">Зберегти</button><label class="pill">Файл .xlsx<input type="file" accept=".xlsx,.xlsm,.xls" hidden onchange="coefFromFile(this.files[0]);this.value=''"></label></div></div>`:''}
     </div></div>`;
   }
   // 4. продавці (згорнуто)
@@ -4573,7 +4573,6 @@ const YR_SEED=(()=>{
     const r={ttl:v[0],ttlP:v[1],onl:v[2],dpt:v[3],dptP:v[4],acc:v[5],accP:v[6],srv:v[7],srvP:v[8],loc:loc[i],locFox:i>=8,dpa:dpa[i][0],dpaAvg:dpa[i][1]};
     if(dpa[i][2])r.approx=['dpa'];
     if(i<10){r.gfk=gfk[i];r.gfkBest=best[i];r.gfkBiz={};YR_GFK_BIZ.forEach((b,j)=>r.gfkBiz[b]=biz[j][i]);}
-    if(i===8)r.locNote='у таблиці «локація центр» внесено не всі дні';
     if(i===11){r.partial=true;r.asOf='18.12.2026';}
     o['2026-'+m]=r;});
   return o;})();
@@ -4672,7 +4671,11 @@ function yrFromFile(buf){
 function yrFromMain(m){
   const pr=m&&periodRange(m.period);
   if(!pr||pr.kind!=='month'||!m.store||!m.store.bench)return;
-  yrPut(monthKeyOf(pr.to),{dpa:Math.round(m.store.rev),dpaAvg:Math.round(m.store.bench),approx:[]});
+  const g={dpt:[0,0],acc:[0,0]};
+  (m.storeCats||[]).forEach(c=>{const k=BIZ_GROUP[c.biz];if(g[k]){g[k][0]+=c.rev||0;g[k][1]+=c.bench||0;}});
+  const f={dpa:Math.round(m.store.rev),dpaAvg:Math.round(m.store.bench),approx:[]};
+  if(g.dpt[1]&&g.acc[1]){f.dptS=Math.round(g.dpt[0]);f.dptA=Math.round(g.dpt[1]);f.accS=Math.round(g.acc[0]);f.accA=Math.round(g.acc[1]);}
+  yrPut(monthKeyOf(pr.to),f);
 }
 
 // ── Малювання
@@ -4757,8 +4760,12 @@ function renderYear(){
   const dpaVs=dpa&&dpaAvg?dpa/dpaAvg-1:null,dpaUp=dpaMs.filter(m=>D[m].dpa>D[m].dpaAvg).length;
   const lastM=ms[ms.length-1],partNote=lastM&&D[lastM].partial?`${YR_MON[+lastM.slice(5)-1]} — на ${D[lastM].asOf}, у виконання плану не входить`:'';
   const tile=(t,v,sub,col)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v"${col?` style="color:${col}"`:''}>${v}</div><div class="yr-tile-s">${sub}</div></div>`;
+  const grpTile=(k,l)=>{const f=yrSum(done,D,k),p=yrSum(done,D,k+'P');if(!f||!p)return'';const e=f/p;
+    const gm=done.filter(m=>D[m][k+'S']&&D[m][k+'A']),vs=gm.length?yrSum(gm,D,k+'S')/yrSum(gm,D,k+'A')-1:null;
+    return tile(l,yrPct(e).replace('%','<small>% плану</small>'),`${yrMln(f)} млн з ${yrMln(p)} млн · частка в обороті ${ttlD?yrPct(f/ttlD):'—'}${vs!=null?`<br>до середнього магазину: <b style="color:${vs>=0?'var(--green)':'var(--red)'}">${vs>=0?'+':''}${yrPct(vs)}</b>${gm.length<done.length?` (${gm.length} з ${done.length} міс.)`:''}`:''}`,yrExecCol(e));};
   const tiles=`<div class="yr-tiles">
     ${tile('Оборот',`${yrMln(ttl)} <small>млн ₴</small>`,`план виконано на <b style="color:${yrExecCol(exec)}">${yrPct(exec)}</b>${yoy!=null?` · до ${prevY}: <b style="color:${yoy>=0?'var(--green)':'var(--red)'}">${yoy>=0?'+':''}${yrPct(yoy)}</b>`:''}${best?`<br>кращий місяць: ${YR_MON[+best.slice(5)-1].toLowerCase()}, ${yrMln(D[best].ttl)} млн`:''}`)}
+    ${grpTile('dpt','ДП техніка')}${grpTile('acc','АСС + Home')}
     ${tile('Частка GFK',g1!=null?String(g1).replace('.',',')+'%':'—',g1!=null&&gfkMs.length>1?`${YR_MON[+gfkMs[0].slice(5)-1].toLowerCase()} ${String(g0).replace('.',',')}% → ${YR_MON[+gfkMs[gfkMs.length-1].slice(5)-1].toLowerCase()} ${String(g1).replace('.',',')}% · <b style="color:${g1>=g0?'var(--green)':'var(--red)'}">${yrPp(g1-g0)} п.п.</b>`:gfkMs.length===1?`дані лише за ${monthLabel(gfkMs[0]).toLowerCase()}`:'GFK за період ще немає',g1!=null?'var(--t1)':'var(--t3)')}
     ${tile('ДП + АСС проти середнього',dpaVs!=null?`${dpaVs>=0?'+':''}${yrPct(dpaVs)}`:'—',dpaVs!=null?`${yrMln(dpa)} млн проти ${yrMln(dpaAvg)} млн · вище середнього ${dpaUp} з ${dpaMs.length} міс.`:'немає звітів за повні місяці',dpaVs==null?'var(--t3)':dpaVs>=0?'var(--green)':'var(--red)')}
   </div>`;
@@ -4784,7 +4791,8 @@ function renderYear(){
   // ДП+АСС проти середнього
   const dpaCard=ms.some(m=>D[m].dpa&&D[m].dpaAvg)?`<div class="card yr-card"><div class="card-h"><span class="card-t">ДП + АСС проти середнього магазину</span><span class="yr-legend">% різниці виторгу</span></div>
     ${yrDiverge(ms,ms.map(m=>D[m].dpa&&D[m].dpaAvg?(D[m].dpa/D[m].dpaAvg-1)*100:null),'ДП і АСС проти середнього магазину')}
-    ${ms.some(m=>(D[m].approx||[]).includes('dpa'))?`<p class="yr-note">${ms.filter(m=>(D[m].approx||[]).includes('dpa')).map(m=>YR_MON[+m.slice(5)-1]).join(', ')}: пораховано з квартальних підсумків, файл за ці місяці не читається. Завантаж «Продажі за категоріями» за ці місяці, і цифри уточняться.</p>`:''}</div>`:'';
+    ${ms.some(m=>D[m].dptS&&D[m].accS)?`<div class="yr-sub-t">Окремо ДПТ і АСС, % до середнього магазину</div><div class="yr-scroll"><table class="yr-heat"><thead><tr><th></th>${ms.map(m=>`<th>${YR_MON[+m.slice(5)-1]}</th>`).join('')}</tr></thead><tbody>${[['dpt','ДП техніка'],['acc','АСС + Home']].map(([k,l])=>`<tr><th>${l}</th>${ms.map(m=>{const a=D[m][k+'S'],b=D[m][k+'A'];if(!a||!b)return'<td class="yr-c">—</td>';const v=a/b-1;return`<td class="yr-c" style="background:${v>=0?'var(--green-bg)':'var(--red-bg)'};color:${v>=0?'var(--green)':'var(--red)'}">${v>=0?'+':''}${yrPct(v)}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`:''}
+    ${ms.some(m=>(D[m].approx||[]).includes('dpa'))?`<p class="yr-note">${ms.filter(m=>(D[m].approx||[]).includes('dpa')).map(m=>YR_MON[+m.slice(5)-1]).join(', ')}: пораховано з квартальних підсумків. Завантаж файл «Продажі Вересень-Жовтень» (.xlsm тепер читається), і цифри уточняться.</p>`:''}</div>`:'';
   const pills=(arr,cur,key)=>arr.map(([v,l])=>`<button class="pill${v===cur?' on':''}" onclick="S.${key}=${js(v)};render()">${l}</button>`).join('');
   const head=`<div class="yr-top yr-noprint"><div class="pills" style="margin:0">${years.length>1?pills(years.map(y=>[y,y]),year,'yrYear')+'<span style="width:14px"></span>':''}${pills([['year','Рік'],...qs.map(q=>[q,q])],per,'yrPer')}</div>
     <div class="pills" style="margin:0"><button class="pill" onclick="S.yrEdit=!S.yrEdit;render()">✎ Внести місяць</button></div></div>`;
@@ -4837,7 +4845,12 @@ function yrHighlights(ms,D,perLbl){
   if(f&&p){const b=done.reduce((x,m)=>!x||D[m].ttl>D[x].ttl?m:x,null);
     L.push(`Оборот ${yrMln(f)} млн ₴, план виконано на ${yrPct(f/p)}${b?`; кращий місяць — ${monthLabel(b).split(' ')[0]} (${yrMln(D[b].ttl)} млн)`:''}.`);}
   const dirs=[['dpt','ДП техніка'],['acc','АСС + Home'],['srv','Сервіси']].map(([k,l])=>{const a=yrSum(done,D,k),b=yrSum(done,D,k+'P');return a&&b?[l,a/b]:null;}).filter(Boolean);
-  if(dirs.length){const s=[...dirs].sort((a,b)=>b[1]-a[1]);L.push(`По напрямках: ${s.map(([l,e])=>`${l} ${yrPct(e)}`).join(', ')}.`);}
+  const tD=yrSum(done,D,'ttl');
+  [['dpt','ДП техніка'],['acc','АСС + Home']].forEach(([k,l])=>{const a=yrSum(done,D,k),b=yrSum(done,D,k+'P');if(!a||!b)return;
+    const gm=done.filter(m=>D[m][k+'S']&&D[m][k+'A']),vs=gm.length?yrSum(gm,D,k+'S')/yrSum(gm,D,k+'A')-1:null;
+    const lo=done.filter(m=>D[m][k+'P']&&D[m][k]/D[m][k+'P']<.95).map(m=>YR_MON[+m.slice(5)-1].toLowerCase());
+    L.push(`${l}: ${yrMln(a)} млн, план ${yrPct(a/b)}, частка в обороті ${tD?yrPct(a/tD):'—'}${vs!=null?`, до середнього магазину ${vs>=0?'+':''}${yrPct(vs)}${gm.length<done.length?` (${gm.length} з ${done.length} міс.)`:''}`:''}${lo.length?`; нижче 95% плану: ${lo.join(', ')}`:''}.`);});
+  {const a=yrSum(done,D,'srv'),b=yrSum(done,D,'srvP');if(a&&b)L.push(`Сервіси: ${yrMln(a)} млн, план ${yrPct(a/b)}.`);}
   const g=ms.filter(m=>D[m].gfk!=null);
   if(g.length>1){const a=D[g[0]].gfk,b=D[g[g.length-1]].gfk,lead=g.filter(m=>D[m].gfkBest!=null&&D[m].gfk>D[m].gfkBest).length;
     L.push(`GFK: ${String(a).replace('.',',')}% → ${String(b).replace('.',',')}% (${yrPp(b-a)} п.п.)${lead?`; перші серед магазинів Comfy у Дніпрі ${lead} з ${g.length} міс`:''}.`);}
@@ -5123,7 +5136,7 @@ function pulseToday(pr,K){
   // свіжість звіту
   const r=periodRange(S.period);
   if(r){const days=Math.floor((Date.now()-new Date(r.to))/864e5);
-    if(days>=3)items.push({ico:'⏰',tone:'warn',html:`Останній звіт продажів закінчується <b>${new Date(r.to).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}</b> — ${days} дн. тому. Завантаж свіжий, щоб цифри були точні.`,btn:`<label class="pill on">Завантажити<input type="file" accept=".xlsx,.xls" multiple hidden onchange="handleAnyFiles(this.files);this.value=''"></label>`});}
+    if(days>=3)items.push({ico:'⏰',tone:'warn',html:`Останній звіт продажів закінчується <b>${new Date(r.to).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})}</b> — ${days} дн. тому. Завантаж свіжий, щоб цифри були точні.`,btn:`<label class="pill on">Завантажити<input type="file" accept=".xlsx,.xlsm,.xls" multiple hidden onchange="handleAnyFiles(this.files);this.value=''"></label>`});}
   // план на місяць
   const m=planDefaultMonth(),p=P_PLANS[m];
   if(!p||!(+p.dpt||+p.acc))items.push({ico:'📅',tone:'warn',html:`План на <b>${monthLabel(m)}</b> ще не введено — без нього немає кілець плану і темпу продавців.`,btn:`<button class="pill on" onclick="S.planMonth=${js(m)};S.planTab='setup';go('targets')">Ввести план</button>`});
@@ -6347,7 +6360,7 @@ function renderQuality(){
   const empty=(what,desc)=>`${tabs}<div class="empty" style="padding:40px 20px">
       <div style="font-family:var(--f-display);font-size:18px;font-weight:600;color:var(--t1);margin-bottom:8px">Завантаж ${what}</div>
       <div style="max-width:460px;margin:0 auto 18px">${desc}</div>
-      <label class="btn-tag"><input type="file" accept=".xlsx,.xls" multiple hidden onchange="handleAnyFiles(this.files)">Обрати файл</label>
+      <label class="btn-tag"><input type="file" accept=".xlsx,.xlsm,.xls" multiple hidden onchange="handleAnyFiles(this.files)">Обрати файл</label>
     </div>`;
 
   // ═══ Верхній рівень ═══
@@ -6720,8 +6733,8 @@ function handleAccFile(file){
 
 // Один вхід для будь-якого звіту: тип визначається автоматично (як у боті)
 async function handleAnyFiles(files){
-  const list=[...(files||[])].filter(f=>/\.xlsx?$/i.test(f.name));
-  if(!list.length){toast('Потрібен файл Excel (.xlsx або .xls)','err');return;}
+  const list=[...(files||[])].filter(f=>/\.xls[xm]?$/i.test(f.name));
+  if(!list.length){toast('Потрібен файл Excel (.xlsx, .xlsm або .xls)','err');return;}
   try{await needXLSX();}catch(e){toast(e.message,'err');return;}
   if(S.viewMonth)monthOff(true);
   try{snapCapture();}catch(e){}
@@ -6751,7 +6764,7 @@ async function handleAnyFiles(files){
         all.filter(x=>x.sellers.length&&(isOld(x)||(cur.length&&x!==cur[cur.length-1]))).forEach(x=>{const mk=importOldMain(x);if(mk)imported.push(mk);});
         if(!cur.length)continue;
         m=cur[cur.length-1];}
-      S.sellers=m.sellers;S.cats=m.cats;S.storeCats=m.storeCats||[];S.store=m.store||null;S.period=m.period||f.name.replace(/\.(xlsx|xls)$/i,'');
+      S.sellers=m.sellers;S.cats=m.cats;S.storeCats=m.storeCats||[];S.store=m.store||null;S.period=m.period||f.name.replace(/\.(xlsx|xlsm|xls)$/i,'');
       applyPeriod(S.period);
       cfgNoteSkipped(m.skippedBiz);
       afterReport('main');
