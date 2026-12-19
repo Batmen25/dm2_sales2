@@ -1,7 +1,7 @@
 // Sales OS: сайт відкривається з іконки і без інтернету.
 // Сторінку завжди беремо свіжу з мережі; копію з кешу показуємо, лише коли мережі немає.
 // Запити до інших сайтів (синхронізація, Telegram, бібліотеки) не чіпаємо.
-const CACHE = 'sales-os-v1';
+const CACHE = 'sales-os-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
