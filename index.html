@@ -1278,6 +1278,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .yr-form .yr-chk input{min-width:0}
 @media (max-width:640px){.yr-tile-v{font-size:26px}.yr-scroll{padding:4px 8px 12px}}
 @media print{.yr-noprint,.hub-tabs{display:none!important}.yr-card,.yr-tile{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.yr-chart svg{max-height:none!important}.yr-tiles{grid-template-columns:repeat(3,1fr)}}
+.yr-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle;flex:none}
 </style>
 </head>
 <body>
@@ -1286,7 +1287,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.30</div>
+    <div class="sb-tag">Sales OS · версія 5.31</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -4525,7 +4526,8 @@ const YR_SEED=(()=>{
 function yrAll(){
   const o={};
   Object.entries(YR_SEED).forEach(([k,v])=>o[k]={...v});
-  Object.entries((YR&&YR.months)||{}).forEach(([k,v])=>{o[k]={...(o[k]||{}),...v};if(v.gfkBiz)o[k].gfkBiz={...((o[k]||{}).gfkBiz||{}),...v.gfkBiz};});
+  yrBizSeedInto(o);
+  Object.entries((YR&&YR.months)||{}).forEach(([k,v])=>{const b=o[k]||{};o[k]={...b,...v};['gfkBiz','bizT','bizC'].forEach(f=>{if(v[f])o[k][f]={...(b[f]||{}),...v[f]};});});
   return o;
 }
 function yrPut(mk,fields){
@@ -4540,7 +4542,7 @@ function mergeYear(a,b){
     const x=(a.months||{})[k],y=(b.months||{})[k];
     if(!x||!y){o[k]=x||y;return;}
     const[old,nw]=(x.at||0)<=(y.at||0)?[x,y]:[y,x];
-    o[k]={...old,...nw,gfkBiz:{...(old.gfkBiz||{}),...(nw.gfkBiz||{})}};});
+    o[k]={...old,...nw,gfkBiz:{...(old.gfkBiz||{}),...(nw.gfkBiz||{})}};['bizT','bizC'].forEach(f=>{if(old[f]||nw[f])o[k][f]={...(old[f]||{}),...(nw[f]||{})};});});
   return{months:o,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
 }
 
@@ -4605,6 +4607,7 @@ function yrFromFile(buf){
   let r=null;
   try{r=parseStorePlanFile(buf);}catch(e){r=null;}
   if(!r)try{r=parseGfkFile(buf);}catch(e){r=null;}
+  if(!r)try{r=parseLocationFile(buf);}catch(e){r=null;}
   if(!r)return null;
   Object.entries(r.months).forEach(([k,f])=>yrPut(k,f));
   const ks=Object.keys(r.months).sort();
@@ -4701,7 +4704,7 @@ function renderYear(){
   const tile=(t,v,sub,col)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v"${col?` style="color:${col}"`:''}>${v}</div><div class="yr-tile-s">${sub}</div></div>`;
   const tiles=`<div class="yr-tiles">
     ${tile('Оборот',`${yrMln(ttl)} <small>млн ₴</small>`,`план виконано на <b style="color:${yrExecCol(exec)}">${yrPct(exec)}</b>${yoy!=null?` · до ${prevY}: <b style="color:${yoy>=0?'var(--green)':'var(--red)'}">${yoy>=0?'+':''}${yrPct(yoy)}</b>`:''}${best?`<br>кращий місяць: ${YR_MON[+best.slice(5)-1].toLowerCase()}, ${yrMln(D[best].ttl)} млн`:''}`)}
-    ${tile('Частка GFK',g1!=null?String(g1).replace('.',',')+'%':'—',g1!=null&&gfkMs.length>1?`${YR_MON[+gfkMs[0].slice(5)-1].toLowerCase()} ${String(g0).replace('.',',')}% → ${YR_MON[+gfkMs[gfkMs.length-1].slice(5)-1].toLowerCase()} ${String(g1).replace('.',',')}% · <b style="color:${g1>=g0?'var(--green)':'var(--red)'}">${yrPp(g1-g0)} п.п.</b>`:'GFK за період ще немає',g1!=null?'var(--t1)':'var(--t3)')}
+    ${tile('Частка GFK',g1!=null?String(g1).replace('.',',')+'%':'—',g1!=null&&gfkMs.length>1?`${YR_MON[+gfkMs[0].slice(5)-1].toLowerCase()} ${String(g0).replace('.',',')}% → ${YR_MON[+gfkMs[gfkMs.length-1].slice(5)-1].toLowerCase()} ${String(g1).replace('.',',')}% · <b style="color:${g1>=g0?'var(--green)':'var(--red)'}">${yrPp(g1-g0)} п.п.</b>`:gfkMs.length===1?`дані лише за ${monthLabel(gfkMs[0]).toLowerCase()}`:'GFK за період ще немає',g1!=null?'var(--t1)':'var(--t3)')}
     ${tile('ДП + АСС проти середнього',dpaVs!=null?`${dpaVs>=0?'+':''}${yrPct(dpaVs)}`:'—',dpaVs!=null?`${yrMln(dpa)} млн проти ${yrMln(dpaAvg)} млн · вище середнього ${dpaUp} з ${dpaMs.length} міс.`:'немає звітів за повні місяці',dpaVs==null?'var(--t3)':dpaVs>=0?'var(--green)':'var(--red)')}
   </div>`;
   // Виконання плану по напрямках — теплова таблиця
@@ -4736,6 +4739,7 @@ function renderYear(){
     ${(()=>{const L=yrHighlights(ms,D,perLbl);S._yrCopy={title:`Підсумки ДМ2: ${perLbl}`,lines:L};return L.length?`<div class="card yr-card wk-focus"><div class="card-h"><span class="card-t">Головне: ${perLbl}</span><button class="pill yr-noprint" onclick="copyLines(S._yrCopy.title,S._yrCopy.lines)">📋 Копіювати текст</button></div><ul>${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';})()}
     <div class="card yr-card"><div class="card-h"><span class="card-t">Оборот і план по місяцях, млн ₴</span><span class="yr-legend"><i style="background:var(--blue-bd)"></i>план виконано <i style="background:var(--amber-bd)"></i>не виконано <i class="yr-plan"></i>план${hasPrev?` <i class="yr-prev"></i>${prevY}`:''}</span></div>${yrTurnover(ms,D,prev,prevY)}</div>
     <div class="card yr-card"><div class="card-h"><span class="card-t">Виконання плану по напрямках</span><span class="yr-legend">${D[lastM]&&D[lastM].partial?'* місяць ще йде':''}</span></div>${heat}</div>
+    ${yrBizCards(ms,D)}
     ${gfkCard}${locCard}${dpaCard}
     <p class="yr-note">Джерела: «Виконання плану по магазинах», «GFK Дніпро», таблиця «локація центр», «Продажі за категоріями у розрізі магазинів». Нові місяці додаються самі, коли завантажуєш ці файли через «Завантажити звіт»; GFK і локацію можна внести вручну кнопкою «✎ Внести місяць».</p>
   </div>`;
@@ -4877,6 +4881,104 @@ function renderWeek(){
     ${catCard}${sellerCard}
     <p class="yr-note">Цифри зі звітів «Продажі за категоріями» і «Щоденний звіт АСС», які вже завантажені на сайт. Фокус складено автоматично: перед планеркою переглянь і поправ.</p>
   </div>`;
+}
+
+
+// ── Бізнеси: оборот М2 і частка в локації центр (таблиця «локація центр»)
+// bizT — оборот М2 по бізнесах, bizC — оборот конкурентів у локації (М1 + Foxtrot до серпня 2026, далі лише Foxtrot)
+const YR_BIZ=['Телеком','КТ','АВ','ВПТ','ДПТ','АСС','Сервіси'];
+const YR_BIZ_COL={'Телеком':'#23B868','КТ':'#3B82F6','АВ':'#8B5CF6','ВПТ':'#F59E0B','ДПТ':'#EF6C4A','АСС':'#14B8A6','Сервіси':'#94A3B8'};
+const YR_BIZ_SEED={ // [М2, конкуренти] у тис. ₴, порядок як у YR_BIZ
+  '01':[[13629,5033],[11929,5071],[2203,2809],[3338,5005],[7467,4346],[6001,2754],[1407,644]],
+  '02':[[13696,6164],[9800,5339],[1551,2565],[4304,5997],[7126,4238],[6056,2525],[1380,668]],
+  '03':[[21853,8845],[12180,5653],[2259,3702],[4613,9068],[10278,6473],[6581,3123],[1825,892]],
+  '04':[[12511,5194],[9624,4514],[1621,3921],[3992,7268],[8388,5161],[5069,2342],[1120,700]],
+  '05':[[20459,7069],[10094,4372],[2230,3663],[5523,9667],[8711,5493],[6152,2377],[1877,882]],
+  '06':[[20744,7858],[9852,5884],[2126,4427],[5404,11445],[9483,6520],[5876,2548],[1658,1018]],
+  '07':[[20062,7434],[11088,6070],[2955,5168],[5861,9077],[9097,6657],[6558,2805],[1703,772]],
+  '08':[[25598,7590],[16508,4865],[2783,5053],[5844,11449],[11394,7873],[6978,2732],[2768,856]],
+  '09':[[19777,5220],[7398,2129],[2459,882],[2576,2396],[5188,2772],[3759,1466],[1186,496]],
+  '10':[[29655,7784],[13583,2123],[3169,2353],[6847,3395],[8654,3840],[6111,1511],[2156,643]],
+  '11':[[31134,11803],[12258,3436],[5372,2341],[5946,4212],[9823,4280],[7483,3462],[2415,603]],
+  '12':[[9193,7070],[5145,1824],[1382,1519],[2228,1568],[3870,3014],[3312,1676],[885,257]]};
+function yrBizSeedInto(o){
+  Object.entries(YR_BIZ_SEED).forEach(([m,arr])=>{const k='2026-'+m;if(!o[k])return;const T={},C={};
+    arr.forEach((v,i)=>{if(v){T[YR_BIZ[i]]=v[0]*1000;C[YR_BIZ[i]]=v[1]*1000;}});o[k].bizT=T;o[k].bizC=C;});
+  if(o['2026-12'])o['2026-12'].bizAsOf='18.12.2026';
+}
+// Розбір вивантаження «локація центр» (.xlsx): аркуш на місяць, блоки М1 / M2 / Foxtrot з рядком «Місяць»
+function parseLocationFile(buf){
+  const wb=XLSX.read(buf,{type:'array'}),out={};let found=false;
+  const MON=[/^с[іi]ч|^cіч|^ciч/i,/^лют/i,/^бер/i,/^кв[іi]т/i,/^трав/i,/^черв/i,/^лип/i,/^серп/i,/^вер/i,/^жовт/i,/^лист/i,/^груд/i];
+  const names=[...wb.SheetNames].sort((a,b)=>(/повна/i.test(a)?1:0)-(/повна/i.test(b)?1:0));
+  for(const name of names){
+    const ym=name.trim().match(/^(\S+)\s+(\d{4})/);if(!ym)continue;
+    const mi=MON.findIndex(re=>re.test(ym[1].replace(/^C/,'С')));if(mi<0)continue;
+    const mk=`${ym[2]}-${String(mi+1).padStart(2,'0')}`;
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,raw:true,defval:''});
+    const blocks=[];
+    rows.forEach((r,h)=>{if(!r.some(c=>String(c).trim()==='Телеком'))return;
+      r.forEach((c,ci)=>{if(String(c).trim()!=='дата')return;
+        const lab=String(((rows[h-2]||[])[ci])||'').trim();
+        const kind=/fox/i.test(lab)?'fox':/^[MМ]1/.test(lab)?'m1':'m2';
+        let mr=-1;for(let k=h+1;k<rows.length;k++){if(/^м[іi]сяць$/i.test(String((rows[k]||[])[ci]||'').trim())){mr=k;break;}if(k>h+60)break;}
+        if(mr<0)return;
+        const end=r.findIndex((x,j)=>j>ci&&String(x).trim()==='дата');
+        const idx=b=>{const j=r.findIndex((x,jj)=>jj>ci&&(end<0||jj<end)&&String(x).trim()===b);return j;};
+        const v={tot:yrNum(rows[mr][ci+1])};YR_BIZ.forEach(b=>{const j=idx(b);if(j>=0){const n=yrNum(rows[mr][j]);if(n!=null)v[b]=n;}});
+        blocks.push({kind,v});});});
+    const m2=blocks.find(b=>b.kind==='m2');if(!m2)continue;
+    const others=blocks.filter(b=>b.kind!=='m2'),T={},C={};
+    YR_BIZ.forEach(b=>{if(m2.v[b]==null)return;T[b]=m2.v[b];C[b]=others.reduce((a,o)=>a+(o.v[b]||0),0);});
+    const ct=others.reduce((a,o)=>a+(o.v.tot||0),0);
+    const f={bizT:T,bizC:C,locFox:!others.some(o=>o.kind==='m1')};
+    if(m2.v.tot&&ct)f.loc=Math.round(m2.v.tot/(m2.v.tot+ct)*1000)/10;
+    out[mk]=f;found=true;
+  }
+  return found?{type:'loc',months:out}:null;
+}
+function yrBizCards(ms,D){
+  const bm=ms.filter(m=>D[m].bizT&&Object.keys(D[m].bizT).length);
+  if(!bm.length)return'';
+  const biz=YR_BIZ.filter(b=>bm.some(m=>D[m].bizT[b]!=null));
+  const mon=m=>YR_MON[+m.slice(5)-1]+(D[m].partial?'*':'');
+  // Стовпчики з накопиченням: оборот М2 по бізнесах
+  const W=Math.max(340,bm.length*62),Hh=240,pl=34,pr=10,pt=18,pb=26,step=(W-pl-pr)/bm.length,bw=Math.min(36,step*.6);
+  const tot=m=>biz.reduce((a,b)=>a+(D[m].bizT[b]||0),0),hi=Math.max(...bm.map(tot),1)*1.06;
+  const Y=v=>pt+(1-v/hi)*(Hh-pt-pb);
+  const grid=[0,.5,1].map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(hi*t)}" y2="${Y(hi*t)}" stroke="var(--bd)"/><text x="${pl-6}" y="${Y(hi*t)+3}" text-anchor="end" class="yr-ax">${Math.round(hi*t/1e6)}</text>`).join('');
+  const bars=bm.map((m,i)=>{let acc=0;const x=pl+step*i+(step-bw)/2;
+    const segs=biz.map(b=>{const v=D[m].bizT[b]||0;if(!v)return'';const y1=Y(acc),y2=Y(acc+v);acc+=v;
+      return`<rect x="${x}" y="${y2}" width="${bw}" height="${Math.max(1,y1-y2-1)}" fill="${YR_BIZ_COL[b]}" opacity="${D[m].partial?.55:1}"><title>${mon(m)} · ${b}: ${yrMln(v)} млн</title></rect>`;}).join('');
+    return`<g>${segs}<text x="${x+bw/2}" y="${Y(acc)-6}" text-anchor="middle" class="yr-val" fill="var(--t1)">${yrMln(acc)}</text><text x="${x+bw/2}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${mon(m)}</text></g>`;}).join('');
+  const legend=biz.map(b=>`<i style="background:${YR_BIZ_COL[b]}"></i>${b}`).join(' ');
+  // Таблиця обороту
+  const done=bm.filter(m=>!D[m].partial);
+  const sumB=b=>done.reduce((a,m)=>a+(D[m].bizT[b]||0),0),sumAll=biz.reduce((a,b)=>a+sumB(b),0);
+  const mx=Math.max(1,...bm.flatMap(m=>biz.map(b=>D[m].bizT[b]||0)));
+  const tCell=(b,m)=>{const v=D[m].bizT[b];if(v==null)return'<td class="yr-c">—</td>';return`<td class="yr-c" style="background:color-mix(in srgb,${YR_BIZ_COL[b]} ${Math.round(6+v/mx*40)}%,transparent);font-weight:600">${yrMln(v)}</td>`;};
+  const chg=b=>{const f=done.find(m=>D[m].bizT[b]),l=[...done].reverse().find(m=>D[m].bizT[b]);if(!f||!l||f===l)return'—';const d=D[l].bizT[b]/D[f].bizT[b]-1;return`<span style="color:${d>=0?'var(--green)':'var(--red)'}">${d>=0?'+':''}${Math.round(d*100)}%</span>`;};
+  const tTable=`<div class="yr-scroll"><table class="yr-heat"><thead><tr><th></th>${bm.map(m=>`<th>${mon(m)}</th>`).join('')}<th>Разом*</th><th>Частка</th><th title="Перший повний місяць періоду → останній">${(()=>{const f=bm.filter(m=>!D[m].partial);return f.length>1?mon(f[0])+'→'+mon(f[f.length-1]):'Зміна';})()}</th></tr></thead><tbody>
+    ${biz.map(b=>`<tr><th><i class="yr-dot" style="background:${YR_BIZ_COL[b]}"></i>${b}</th>${bm.map(m=>tCell(b,m)).join('')}<td class="yr-c">${yrMln(sumB(b))}</td><td class="yr-c">${sumAll?yrPct(sumB(b)/sumAll):'—'}</td><td class="yr-c">${chg(b)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+  // Частка в локації по бізнесах
+  const sh=(b,m)=>{const t=D[m].bizT[b],c=(D[m].bizC||{})[b];return t!=null&&c!=null&&t+c>0?t/(t+c)*100:null;};
+  const shCell=(v,part,brk)=>{const bl=brk?' style="border-left:2px dashed var(--bd3)"':'';if(v==null)return`<td class="yr-c"${bl}>—</td>`;
+    const bg=v>=75?'var(--green-bg)':v>=60?'var(--blue-bg)':v>=45?'var(--amber-bg)':'var(--red-bg)',col=v>=60?'var(--green)':v>=45?'var(--amber)':'var(--red)';
+    return`<td class="yr-c" style="background:${part?'transparent':bg};color:${part?'var(--t3)':col}${brk?';border-left:2px dashed var(--bd3)':''}">${Math.round(v)}%</td>`;};
+  const brkI=bm.findIndex((m,i)=>i>0&&D[m].locFox&&!D[bm[i-1]].locFox);
+  const sChg=b=>{const seg=bm.filter((m,i)=>!D[m].partial&&(brkI<0||i>=brkI));const f=seg[0],l=seg[seg.length-1];if(!f||!l||f===l)return'—';const a=sh(b,f),c=sh(b,l);if(a==null||c==null)return'—';const d=c-a;return`<span style="color:${d>=0?'var(--green)':'var(--red)'}">${yrPp(d)}</span>`;};
+  const sTable=`<div class="yr-scroll"><table class="yr-heat"><thead><tr><th></th>${bm.map((m,i)=>`<th${i===brkI?' style="border-left:2px dashed var(--bd3)"':''}>${mon(m)}</th>`).join('')}<th title="${brkI>0?'Зміна з вересня (рахуємо лише проти Foxtrot)':'Перший → останній повний місяць'}">${(()=>{const f=bm.filter((m,i)=>!D[m].partial&&(brkI<0||i>=brkI));return f.length>1?mon(f[0])+'→'+mon(f[f.length-1])+', п.п.':'Зміна, п.п.';})()}</th></tr></thead><tbody>
+    <tr class="yr-sub"><th>Весь магазин</th>${bm.map((m,i)=>shCell(D[m].loc,D[m].partial,i===brkI)).join('')}<td class="yr-c"></td></tr>
+    ${biz.map(b=>`<tr><th><i class="yr-dot" style="background:${YR_BIZ_COL[b]}"></i>${b}</th>${bm.map((m,i)=>shCell(sh(b,m),D[m].partial,i===brkI)).join('')}<td class="yr-c">${sChg(b)}</td></tr>`).join('')}
+  </tbody></table></div>`;
+  const partNote=bm.some(m=>D[m].partial)?` * ${bm.filter(m=>D[m].partial).map(m=>YR_MON[+m.slice(5)-1].toLowerCase()).join(', ')} — місяць ще йде, у «Разом» не входить.`:' * «Разом» — сума повних місяців.';
+  return`<div class="card yr-card"><div class="card-h"><span class="card-t">Оборот М2 по бізнесах, млн ₴</span><span class="yr-legend">${legend}</span></div>
+      ${yrSvg(W,Hh,grid+bars,'Оборот М2 по бізнесах по місяцях')}${tTable}
+      <p class="yr-note">Джерело: таблиця «локація центр».${partNote}</p></div>
+    <div class="card yr-card"><div class="card-h"><span class="card-t">Частка М2 в локації центр по бізнесах</span><span class="yr-legend">${brkI>0?'до пунктиру: проти М1 і Foxtrot · після: лише проти Foxtrot':bm.some(m=>D[m].locFox)?'проти Foxtrot':'проти М1 і Foxtrot'}</span></div>
+      ${sTable}
+      <p class="yr-note">Зелений — 75% і вище, світло-зелений — 60–75%, жовтий — 45–60%, червоний — нижче 45%.${brkI>0?' Зміну рахуємо з вересня, бо до нього частка рахувалась проти двох магазинів.':''}</p></div>`;
 }
 
 // ═══ НАВІГАЦІЯ: 7 розділів, старі екрани — вкладками ═══
@@ -6563,7 +6665,7 @@ async function handleAnyFiles(files){
   for(const f of list){
     try{
       const buf=new Uint8Array(await f.arrayBuffer());
-      {const y=yrFromFile(buf);if(y){toast(`${y.type==='gfk'?'GFK':'Виконання плану'}: ${y.months.map(monthLabel).join(', ')} — додано в «Підсумки року»`,'ok',6000);render();continue;}}
+      {const y=yrFromFile(buf);if(y){toast(`${y.type==='gfk'?'GFK':y.type==='loc'?'Локація центр':'Виконання плану'}: ${y.months.map(monthLabel).join(', ')} — додано в «Підсумки року»`,'ok',6000);render();continue;}}
       let acc=null;try{acc=parseAccFile(buf);if(!acc.periods.length||!Object.keys(acc.store).length)acc=null;}catch(e){acc=null;}
       // Звіт АСС лише за минулі місяці — в архів, поточний АСС не чіпаємо
       if(acc){const lm=liveMonthAll(),last=accLatestMonth(acc);
