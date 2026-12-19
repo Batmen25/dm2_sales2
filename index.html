@@ -1229,6 +1229,19 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
   .tm-row .tm-sc{grid-column:3;grid-row:1/3;align-self:center}
 }
 
+
+.wk-focus ol,.wk-focus ul{margin:0;padding:12px 20px 14px 38px;font-size:14px;line-height:1.55;color:var(--t1)}
+.wk-focus li{margin:3px 0}
+.wk-info{padding:12px 20px;font-size:14px;color:var(--t1)}.wk-info p{margin:4px 0}
+.wk-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:14px 20px}
+.wk-row{display:grid;grid-template-columns:minmax(90px,1.2fr) 1fr auto 52px;gap:8px;align-items:center;font-size:13px;padding:5px 0}
+.wk-row .wk-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t1)}
+.wk-row small{color:var(--t3);text-align:right}
+.wk-bar{height:10px;background:var(--bg3);border-radius:5px;overflow:hidden}.wk-bar i{display:block;height:100%;border-radius:5px}
+.wk-t td:first-child{text-align:left;font-weight:600;color:var(--t1);white-space:nowrap}
+.wk-sel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t3);font-weight:600}
+.wk-sel select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--bd2);border-radius:var(--r);background:var(--bg1);color:var(--t1)}
+@media (max-width:640px){.wk-cols{grid-template-columns:1fr}}
 /* Підсумки року */
 .yr-wrap{max-width:1100px}
 .yr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
@@ -4720,6 +4733,7 @@ function renderYear(){
   return`<div class="yr-wrap">${head}${S.yrEdit?yrEditForm(D):''}
     <div class="yr-title"><h2>Підсумки: ${perLbl}</h2><span>ДМ2 (Мост-2)${partNote?' · '+partNote:''}</span></div>
     ${tiles}
+    ${(()=>{const L=yrHighlights(ms,D,perLbl);S._yrCopy={title:`Підсумки ДМ2: ${perLbl}`,lines:L};return L.length?`<div class="card yr-card wk-focus"><div class="card-h"><span class="card-t">Головне: ${perLbl}</span><button class="pill yr-noprint" onclick="copyLines(S._yrCopy.title,S._yrCopy.lines)">📋 Копіювати текст</button></div><ul>${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';})()}
     <div class="card yr-card"><div class="card-h"><span class="card-t">Оборот і план по місяцях, млн ₴</span><span class="yr-legend"><i style="background:var(--blue-bd)"></i>план виконано <i style="background:var(--amber-bd)"></i>не виконано <i class="yr-plan"></i>план${hasPrev?` <i class="yr-prev"></i>${prevY}`:''}</span></div>${yrTurnover(ms,D,prev,prevY)}</div>
     <div class="card yr-card"><div class="card-h"><span class="card-t">Виконання плану по напрямках</span><span class="yr-legend">${D[lastM]&&D[lastM].partial?'* місяць ще йде':''}</span></div>${heat}</div>
     ${gfkCard}${locCard}${dpaCard}
@@ -4757,6 +4771,114 @@ function yrSaveForm(){
   yrPut(mk,f);S.yrEdit=false;toast(`Дані за ${monthLabel(mk)} збережено`,'ok');render();
 }
 
+// ── Головне за період (рік або квартал) — текстом, щоб скопіювати в захист чи чат
+function yrHighlights(ms,D,perLbl){
+  const done=ms.filter(m=>!D[m].partial),L=[];
+  const f=yrSum(done,D,'ttl'),p=yrSum(done,D,'ttlP');
+  if(f&&p){const b=done.reduce((x,m)=>!x||D[m].ttl>D[x].ttl?m:x,null);
+    L.push(`Оборот ${yrMln(f)} млн ₴, план виконано на ${yrPct(f/p)}${b?`; кращий місяць — ${monthLabel(b).split(' ')[0]} (${yrMln(D[b].ttl)} млн)`:''}.`);}
+  const dirs=[['dpt','ДП техніка'],['acc','АСС + Home'],['srv','Сервіси']].map(([k,l])=>{const a=yrSum(done,D,k),b=yrSum(done,D,k+'P');return a&&b?[l,a/b]:null;}).filter(Boolean);
+  if(dirs.length){const s=[...dirs].sort((a,b)=>b[1]-a[1]);L.push(`По напрямках: ${s.map(([l,e])=>`${l} ${yrPct(e)}`).join(', ')}.`);}
+  const g=ms.filter(m=>D[m].gfk!=null);
+  if(g.length>1){const a=D[g[0]].gfk,b=D[g[g.length-1]].gfk,lead=g.filter(m=>D[m].gfkBest!=null&&D[m].gfk>D[m].gfkBest).length;
+    L.push(`GFK: ${String(a).replace('.',',')}% → ${String(b).replace('.',',')}% (${yrPp(b-a)} п.п.)${lead?`; перші серед магазинів Comfy у Дніпрі ${lead} з ${g.length} міс`:''}.`);}
+  const da=done.filter(m=>D[m].dpa&&D[m].dpaAvg);
+  if(da.length){const a=yrSum(da,D,'dpa'),b=yrSum(da,D,'dpaAvg');L.push(`ДП + АСС: ${yrPct(a/b-1).replace(/^(?!-)/,'+')} до середнього магазину, вище середнього ${da.filter(m=>D[m].dpa>D[m].dpaAvg).length} з ${da.length} міс.`);}
+  const lc=ms.filter(m=>D[m].loc!=null);
+  if(lc.length)L.push(`Частка в локації: ${lc.map(m=>`${YR_MON[+m.slice(5)-1].toLowerCase()} ${String(D[m].loc).replace('.',',')}%`).slice(-3).join(', ')}${lc.some(m=>D[m].locFox)?' (з вересня — проти Foxtrot)':''}.`);
+  const weak=done.filter(m=>D[m].ttlP&&D[m].ttl/D[m].ttlP<.95).map(m=>`${YR_MON[+m.slice(5)-1].toLowerCase()} ${yrPct(D[m].ttl/D[m].ttlP)}`);
+  if(weak.length)L.push(`Не дотягнули до 95% плану: ${weak.join(', ')}.`);
+  return L;
+}
+function copyLines(title,lines){
+  const t=[title,...lines.map(l=>'• '+l)].join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Скопійовано — встав у чат або документ','ok'),()=>{prompt('Скопіюй текст:',t);});
+}
+
+// ═══ ЗВІТ ТИЖНЯ: зі звітів продажів і АСС, які вже є на сайті ═══
+function wkEntries(){
+  const H=(S.history||[]).filter(e=>e.type==='main'&&e.sellers&&e.sellers.length&&periodRange(e.period));
+  return H.sort((a,b)=>periodRange(a.period).to-periodRange(b.period).to);
+}
+function wkCats(e){const o={};[storeDptOf(e),storeAccOf(e)].forEach(g=>Object.entries(g||{}).forEach(([c,v])=>{o[c]=(o[c]||0)+(v[0]||0);}));return o;}
+function wkRev(e){const c=wkCats(e),t=Object.values(c).reduce((a,v)=>a+v,0);return t||e.totals.rev;}
+function renderWeek(){
+  const list=wkEntries();
+  if(!list.length)return`<div class="empty" style="padding:40px 20px"><div style="font-size:34px;margin-bottom:10px">🗓</div><div style="font-size:15px;font-weight:600;color:var(--t1);margin-bottom:6px">Звіт тижня з'явиться після першого звіту продажів</div><div>Завантаж «Продажі за категоріями» за тиждень. З другим тижнем з'явиться порівняння.</div></div>`;
+  const weeks=list.filter(e=>periodRange(e.period).kind==='week');
+  const pool=weeks.length?weeks:list;
+  const cur=pool.find(e=>e.period===S.wkPeriod)||pool[pool.length-1];
+  const prev=comparablePrev(S.history,'main',cur.period);
+  const pr=periodRange(cur.period),days=pr.days;
+  const rev=wkRev(cur),prevRev=prev?wkRev(prev):null,dRev=prevRev?rev/prevRev-1:null;
+  const vs=cur.totals.vs,dVs=prev&&prev.totals.vs!=null&&vs!=null?(vs-prev.totals.vs)*100:null;
+  const asp=cur.totals.asp,dAsp=prev&&prev.totals.asp?asp/prev.totals.asp-1:null;
+  const col=v=>v==null?'var(--t3)':v>=0?'var(--green)':'var(--red)';
+  const sg=v=>v==null?'':(v>=0?'+':'')+yrPct(v);
+  const tile=(t,v,sub,c)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v"${c?` style="color:${c}"`:''}>${v}</div><div class="yr-tile-s">${sub}</div></div>`;
+  const tiles=`<div class="yr-tiles">
+    ${tile('Виторг ДП + АСС',`${yrMln(rev)} <small>млн ₴</small>`,`${fmt(rev/days)} ₴ на день${dRev!=null?` · до минулого: <b style="color:${col(dRev)}">${sg(dRev)}</b>`:''}`)}
+    ${tile('Проти середнього магазину',vs!=null?sg(vs):'—',dVs!=null?`було ${sg(prev.totals.vs)} · <b style="color:${col(dVs)}">${yrPp(dVs)} п.п.</b>`:'у тих самих категоріях',col(vs))}
+    ${tile('Середня ціна покупки',`${fmt(asp)} <small>₴</small>`,dAsp!=null?`до минулого: <b style="color:${col(dAsp)}">${sg(dAsp)}</b>`:'',null)}
+  </div>`;
+  // Категорії: що виросло і що просіло
+  let catCard='',catUp=[],catDown=[];
+  if(prev){
+    const a=wkCats(cur),b=wkCats(prev),k=days/(periodRange(prev.period).days||days);
+    const rows=Object.keys({...a,...b}).map(c=>{const x=a[c]||0,y=(b[c]||0)*k;return{c,x,y,d:x-y,p:y?x/y-1:null};}).filter(r=>Math.max(r.x,r.y)>=50000);
+    catUp=[...rows].sort((p,q)=>q.d-p.d).slice(0,4).filter(r=>r.d>0);
+    catDown=[...rows].sort((p,q)=>p.d-q.d).slice(0,4).filter(r=>r.d<0);
+    const mx=Math.max(1,...[...catUp,...catDown].map(r=>Math.abs(r.d)));
+    const bar=r=>`<div class="wk-row"><span class="wk-n">${esc(r.c)}</span><span class="wk-bar"><i style="width:${Math.max(4,Math.abs(r.d)/mx*100)}%;background:${r.d>=0?'var(--blue-bd)':'var(--red)'}"></i></span><b style="color:${r.d>=0?'var(--green)':'var(--red)'}">${r.d>=0?'+':'−'}${fmtK(Math.abs(r.d))} ₴</b><small>${r.p!=null?sg(r.p):'нова'}</small></div>`;
+    catCard=`<div class="card yr-card"><div class="card-h"><span class="card-t">Категорії: зміна до минулого періоду</span><span class="yr-legend">${days!==periodRange(prev.period).days?'перераховано на однакову кількість днів':'₴ і %'}</span></div>
+      <div class="wk-cols"><div><div class="yr-sub-t" style="padding:0 0 6px">▲ Виросли</div>${catUp.map(bar).join('')||'<p class="yr-note" style="margin:0">—</p>'}</div>
+      <div><div class="yr-sub-t" style="padding:0 0 6px">▼ Просіли</div>${catDown.map(bar).join('')||'<p class="yr-note" style="margin:0">—</p>'}</div></div></div>`;
+  }
+  // Продавці
+  const ss=[...cur.sellers].filter(s=>!isHidden(s.name)&&s.revenue>0).sort((a,b)=>b.revVs-a.revVs);
+  const pv=n=>prev&&(prev.sellers.find(x=>x.name===n)||{}).revVs;
+  const chg=ss.map(s=>({s,d:pv(s.name)!=null?(s.revVs-pv(s.name))*100:null}));
+  const up=chg.filter(x=>x.d!=null).sort((a,b)=>b.d-a.d).slice(0,3).filter(x=>x.d>0),down=chg.filter(x=>x.d!=null).sort((a,b)=>a.d-b.d).slice(0,3).filter(x=>x.d<0);
+  const sRow=s=>{const d=chg.find(x=>x.s===s).d;return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${esc(s.full||s.name)}</td><td class="yr-c" style="color:${col(s.revVs)}">${sg(s.revVs)}</td><td class="yr-c" style="color:${d==null?'var(--t3)':col(d)}">${d==null?'—':yrPp(d)+' п.п.'}</td><td class="yr-c">${fmtK(s.revenue)} ₴</td></tr>`;};
+  const sellerCard=`<div class="card yr-card"><div class="card-h"><span class="card-t">Продавці проти середнього продавця</span><span class="yr-legend">натисни — картка продавця</span></div>
+    <div class="yr-scroll"><table class="yr-heat wk-t"><thead><tr><th style="text-align:left">Продавець</th><th>vs середній</th><th>Зміна</th><th>Виторг</th></tr></thead><tbody>${ss.map(sRow).join('')}</tbody></table></div></div>`;
+  // АСС (останній звіт АСС)
+  const acc=[...(S.history||[])].reverse().find(e=>(e.type==='acctop'||e.type==='acc')&&e.store&&e.store.acc_pct!=null);
+  const accLine=acc?`Частка АСС+Home ${yrPct(acc.store.acc_pct)}${acc.avg&&acc.avg.acc_pct!=null?` (середній магазин ${yrPct(acc.avg.acc_pct)})`:''}${acc.store.credit!=null?`, кредит ${yrPct(acc.store.credit)}`:''} — звіт ${esc(acc.label||acc.period)}.`:'';
+  // План місяця: з «Виконання плану по магазинах»
+  const mk=monthKeyOf(pr.to),Y=yrAll()[mk];let planLine='';
+  if(Y&&Y.ttl&&Y.ttlP){const N=new Date(+mk.slice(0,4),+mk.slice(5),0).getDate(),dd=Y.partial&&Y.asOf?+String(Y.asOf).split('.')[0]||pr.lastDay:N;
+    const left=Math.max(0,N-dd),need=left?(Y.ttlP-Y.ttl)/left:0;
+    planLine=`План ${monthLabel(mk)}: ${yrMln(Y.ttl)} з ${yrMln(Y.ttlP)} млн (${yrPct(Y.ttl/Y.ttlP)}), минуло ${dd} з ${N} днів${left&&need>0?`; щоб закрити, треба ${yrMln(need)} млн на день`:''}.`;}
+  // Фокус
+  const focus=[];
+  if(catDown[0])focus.push(`${catDown[0].c}: просіли на ${fmtK(Math.abs(catDown[0].d))} ₴ — розібрати на планерці, що заважає продажам.`);
+  if(down[0])focus.push(`${down[0].s.full||down[0].s.name}: ${yrPp(down[0].d)} п.п. до минулого — 1:1 цього тижня.`);
+  if(up[0])focus.push(`${up[0].s.full||up[0].s.name}: ${yrPp(up[0].d)} п.п. — похвалити в чаті команди.`);
+  if(acc&&acc.avg&&acc.avg.acc_pct!=null&&acc.store.acc_pct<acc.avg.acc_pct)focus.push(`Частка АСС нижча за середній магазин — комплект до кожної техніки.`);
+  if(planLine&&Y&&Y.ttl/Y.ttlP<.95)focus.push(`Темп плану місяця нижчий за потрібний — найсильніші продавці на вихідні.`);
+  const lines=[
+    `Виторг ДП+АСС ${yrMln(rev)} млн ₴${dRev!=null?` (${sg(dRev)} до минулого)`:''}, ${vs!=null?`${sg(vs)} до середнього магазину`:''}.`,
+    ...(catUp.length?[`Виросли: ${catUp.slice(0,3).map(r=>`${r.c} +${fmtK(r.d)} ₴`).join(', ')}.`]:[]),
+    ...(catDown.length?[`Просіли: ${catDown.slice(0,3).map(r=>`${r.c} −${fmtK(-r.d)} ₴`).join(', ')}.`]:[]),
+    ...(up.length?[`Ростуть: ${up.map(x=>x.s.name).join(', ')}.`]:[]),
+    ...(down.length?[`Просідають: ${down.map(x=>x.s.name).join(', ')}.`]:[]),
+    ...(accLine?[accLine]:[]),...(planLine?[planLine]:[]),
+    ...focus.map(f=>'Фокус: '+f)];
+  S._wkCopy={title:`Огляд тижня ДМ2: ${cur.period}`,lines};
+  const opts=pool.slice(-10).reverse().map(e=>`<option value="${esc(e.period)}"${e===cur?' selected':''}>${esc(e.period)}</option>`).join('');
+  return`<div class="yr-wrap">
+    <div class="yr-top yr-noprint"><label class="wk-sel">Період <select onchange="S.wkPeriod=this.value;render()">${opts}</select></label>
+      <div class="pills" style="margin:0"><button class="pill" onclick="copyLines(S._wkCopy.title,S._wkCopy.lines)">📋 Копіювати текст</button></div></div>
+    <div class="yr-title"><h2>Огляд тижня: ${esc(cur.period)}</h2><span>${prev?`порівняння з ${esc(prev.period)}`:'попереднього звіту такого ж періоду ще немає'}${!weeks.length?' · тижневих звітів немає, показано останній звіт':''}</span></div>
+    ${tiles}
+    ${planLine||accLine?`<div class="card yr-card"><div class="wk-info">${planLine?`<p>🎯 ${planLine}</p>`:''}${accLine?`<p>🧩 ${accLine}</p>`:''}</div></div>`:''}
+    ${focus.length?`<div class="card yr-card wk-focus"><div class="card-h"><span class="card-t">Фокус на наступний тиждень</span></div><ol>${focus.map(f=>`<li>${esc(f)}</li>`).join('')}</ol></div>`:''}
+    ${catCard}${sellerCard}
+    <p class="yr-note">Цифри зі звітів «Продажі за категоріями» і «Щоденний звіт АСС», які вже завантажені на сайт. Фокус складено автоматично: перед планеркою переглянь і поправ.</p>
+  </div>`;
+}
+
 // ═══ НАВІГАЦІЯ: 7 розділів, старі екрани — вкладками ═══
 const fmtM=n=>n==null?'—':Math.abs(n)>=1e6?(Math.round(n/1e4)/100).toString().replace('.',',')+' млн':fmtK(n);
 const HUBS=[
@@ -4764,7 +4886,7 @@ const HUBS=[
   {id:'sellers',label:'Продавці',tabs:[['sellers','Продавці']]},
   {id:'kpi',label:'KPI і якість',tabs:[['kpi','KPI'],['quality','Якість допродажів'],['structure','Структура'],['categories','Категорії'],['matrix','Матриця']]},
   {id:'trends',label:'Динаміка',tabs:[['trends','Динаміка']]},
-  {id:'year',label:'Підсумки року',tabs:[['year','Підсумки року']]},
+  {id:'year',label:'Підсумки року',tabs:[['year','Рік і квартали'],['week','Огляд тижня']]},
   {id:'targets',label:'Плани продажу',tabs:[['targets','Плани']]},
   {id:'feedback',label:'Фідбек',tabs:[['feedback','Фідбек']]},
   {id:'meetings',label:'1:1 і ритм',tabs:[['meetings','Зустрічі 1:1'],['plan','План дій'],['rhythm','Ритм тижня']]},
@@ -6506,11 +6628,12 @@ window.addEventListener('error',e=>{if(e&&e.target&&e.target!==window)return;err
 window.addEventListener('unhandledrejection',e=>errToast(e));
 function renderInner(){
   renderKPI();
-  const titles={year:'Підсумки року',overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях',settings:'Налаштування'};
+  const titles={year:'Підсумки року',week:'Огляд тижня',overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях',settings:'Налаштування'};
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
   if(sub)sub.textContent=S.view==='year'?'Оборот і план, GFK, локація — по місяцях, з динамікою'
+    :S.view==='week'?'Що змінилось за тиждень і на чому фокус — одним екраном'
     :S.view==='settings'?'Продавці, бізнеси й категорії — змінюються тут, без правки коду'
     :S.view==='meetings'||S.view==='rhythm'?'Записи й галочки синхронізуються між пристроями'
     :n?`Звіт ${S.period||''}, ${n} продавців`:'Завантаж звіт продажів, щоб побачити аналітику';
@@ -6533,6 +6656,7 @@ function renderInner(){
   else if(S.view==='meetings')el.innerHTML=renderMeetings();
   else if(S.view==='trends')el.innerHTML=renderTrends();
   else if(S.view==='year')el.innerHTML=renderYear();
+  else if(S.view==='week')el.innerHTML=renderWeek();
   else if(S.view==='feedback')el.innerHTML=renderFeedback();
   else if(S.view==='targets')el.innerHTML=renderTargets();
   else if(S.view==='settings')el.innerHTML=renderSettings();
