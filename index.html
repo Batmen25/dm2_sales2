@@ -491,7 +491,7 @@ button,input,select,textarea{font-family:inherit}
 .btn-tag:hover{background:var(--tag-deep)}
 .btn-tag svg{width:16px;height:16px}
 .page-head{margin:12px 0 22px;align-items:flex-end}
-.page-title{font-family:var(--f-display);font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.page-title{font-family:var(--f-display);font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
 .page-sub{font-size:14px;color:var(--t2);margin-top:6px}
 .btn{border-radius:var(--r);border-color:var(--bd2);color:var(--t2);font-size:13px;padding:7px 12px;background:var(--bg2)}
 .btn:hover{background:var(--bg3);color:var(--t1)}
@@ -750,7 +750,7 @@ tbody tr:hover td{background:var(--bg3)}
 .pr-s{font-size:12px;color:var(--t3)}
 /* пульт */
 .pu-strip{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0 0 16px;padding:12px 18px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r3);box-shadow:var(--shadow)}
-.pu-strip div{display:flex;flex-direction:column}.pu-strip dt{font-size:12px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.pu-strip dd{margin:0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.pu-strip div{display:flex;flex-direction:column}.pu-strip dt{font-size:12px;color:var(--t3);font-weight:600;text-transform:uppercase;letter-spacing:.04em}.pu-strip dd{margin:2px 0 0;font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:700;font-variant-numeric:tabular-nums}
 .pu-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
 .pu-plan{margin-bottom:16px}
 .pu-plan .pr-rings{max-width:860px}
@@ -760,7 +760,9 @@ tbody tr:hover td{background:var(--bg3)}
 .td-list{display:flex;flex-direction:column}
 .td-it{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:12px 18px;border-top:1px solid var(--bd)}
 .td-it:first-child{border-top:0}
-.td-ico{font-size:20px;line-height:1.3}
+.td-ico{line-height:1;color:var(--t2);padding-top:2px}.td-ico .ui-ic{width:20px;height:20px}
+.td-it.bad .td-ico{color:var(--red)}.td-it.good .td-ico{color:var(--green)}.td-it.warn .td-ico{color:var(--amber)}
+.ui-ic{width:1.05em;height:1.05em;vertical-align:-.15em;flex-shrink:0}
 .td-tx{font-size:14px;line-height:1.5;color:var(--t1)}.td-tx a{color:inherit}
 .td-btn{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .td-it.bad .td-tx b{color:var(--red)}
@@ -777,11 +779,12 @@ tbody tr:hover td{background:var(--bg3)}
 .av{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;flex:0 0 auto}
 .li-sc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:22px;border-radius:7px;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums}
 /* плитки KPI з іконкою */
-.kp-tile span i{font-style:normal;margin-right:5px}
+.kp-tile span .ui-ic{margin-right:5px;opacity:.75}
 /* головна дія */
 .act-box{display:flex;gap:14px;align-items:center;margin:0 18px 16px;padding:14px 16px;border-radius:14px;background:var(--amber-bg);border:1px solid var(--amber-bd)}
 .act-box.good{background:var(--green-bg);border-color:var(--green-bd)}
-.act-ico{font-size:34px;line-height:1}
+.act-ico{line-height:1;color:var(--amber)}.act-ico .ui-ic{width:32px;height:32px;stroke-width:1.3}
+.act-box.good .act-ico{color:var(--green)}
 .act-k{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}.act-box.good .act-k{color:var(--green)}
 .act-t{font-size:17px;font-weight:800;line-height:1.3;margin:2px 0}
 .act-s{font-size:13px;font-weight:600;color:var(--t2)}
@@ -813,7 +816,7 @@ tbody tr:hover td{background:var(--bg3)}
   .tm-row{grid-template-columns:18px minmax(0,1fr) 44px;padding:10px 14px}.tm-row .av,.tm-row .tm-chip{display:none}
   .act-box{margin:0 14px 14px}.act-t{font-size:15px}
   .hub-tabs{margin:-6px 0 14px}
-  .pu-strip{gap:8px 18px;padding:10px 14px}.pu-strip dd{font-size:16px}
+  .pu-strip{gap:8px 18px;padding:10px 14px}.pu-strip dd{font-size:21px}
 }
 
 .kp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding:4px 18px 18px}
@@ -1001,7 +1004,7 @@ td.pc-zero{color:var(--t3)}
   .mob-up{padding:0 14px;height:38px;display:flex;align-items:center;border:0;border-radius:var(--r);background:var(--tag);color:var(--tag-ink);font-size:14px;font-weight:600}
   .main{margin-left:0;padding:70px 14px calc(var(--bnav) + 24px + env(safe-area-inset-bottom))}
   .page-head{margin:6px 0 16px}
-  .page-title{font-size:20px}
+  .page-title{font-size:19px}
   .page-sub{font-size:13px}
   .bnav{display:flex;height:calc(var(--bnav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--bg1);border-top:1px solid var(--bd);overflow:visible}
   .bnav-item{flex:1 1 0;min-width:0;font-size:12px;font-weight:500;color:var(--t3);gap:4px;padding:0 2px;position:relative}
@@ -1051,7 +1054,7 @@ body.arch-mode button.tb-period .dot{background:var(--amber)!important}
 body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .arch-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 16px;margin-bottom:14px;border-radius:var(--r3);background:var(--amber-bg);border:1px solid var(--amber-bd)}
 .arch-banner .ab-l{display:flex;align-items:center;gap:12px;min-width:0}
-.arch-banner .ab-ico{font-size:22px;line-height:1}
+.arch-banner .ab-ico{line-height:1}.arch-banner .ab-ico .ui-ic{width:22px;height:22px}
 .arch-banner b{display:block;font-size:15px;color:var(--t1)}
 .arch-banner small{display:block;font-size:12.5px;color:var(--t2);margin-top:2px}
 .arch-banner .ab-act{display:flex;gap:8px;align-items:center}
@@ -1071,6 +1074,11 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 @media(min-width:769px){#month-sheet{align-items:center}#month-sheet .m-modal-box{border-radius:16px;max-width:480px}}
 @media(max-width:768px){.arch-banner{padding:12px 14px}.arch-banner .ab-act{width:100%}.arch-banner .ab-act .btn-tag{flex:1;justify-content:center}}
 @media print{.arch-banner .ab-act{display:none}}
+.ps-per{display:none}@media print{.ps-per{display:inline}}
+/* Ініціали на кольорових аватарках: затемнення поверх будь-якого кольору продавця, щоб білі букви читались (контраст ≥4.5) */
+.av,.sched-avatar,.emp-avatar-big,.cfg-av{background-image:linear-gradient(rgba(0,0,0,.26),rgba(0,0,0,.26))!important}
+/* Кнопки під палець на телефоні: посилання в тексті й стрілки місяця не менші за 44 px */
+@media(max-width:768px){.sched-note a,.week-lbl a{display:inline-block;padding:12px 4px;margin:-12px -4px}.pl-month .pill{min-width:44px;min-height:44px;font-size:18px}}
 
 /* сортування таблиці категорій */
 .cat-table th.sortable{white-space:nowrap}
@@ -1209,7 +1217,10 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 /* Вкладки, що не влазять на телефоні: тінь-підказка «гортай» і більші кнопки під палець */
 @media(max-width:768px){
   .hub-tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);scroll-snap-type:x proximity}
+  .hub-tabs{-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+  .hub-tabs.mid{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 78%,transparent)}
   .hub-tabs.end{-webkit-mask-image:none;mask-image:none}
+  .hub-tabs.mid.end{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
   .hub-tab{min-height:40px;scroll-snap-align:start}
   .pill,.qtab,.m-tab,.seg button,.fb-st{min-height:40px;display:inline-flex;align-items:center;justify-content:center}
   .sched-note a,.week-lbl a{display:inline-block;padding:6px 2px;margin:-6px 0}
@@ -1287,7 +1298,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.31</div>
+    <div class="sb-tag">Sales OS · версія 5.32</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1918,7 +1929,7 @@ function renderSyncBox(){
 function applyPeriod(periodStr){
   ['sbPeriod','mobPeriod'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=periodStr;});
   const ps=document.getElementById('pageSub');
-  if(ps)ps.textContent=`Звіт ${periodStr}, ${S.sellers.length} продавців`;
+  if(ps)ps.innerHTML=`<span class="ps-per">Звіт ${esc(periodStr||'')}, </span>${S.sellers.length} продавців у звіті`;
   const dot=document.getElementById('dataStatusDot');
   if(dot)dot.style.background='var(--green)';
 }
@@ -3254,14 +3265,14 @@ const catPace=(c,pr)=>pr.dD&&c.qty?{pace:(c.factQty||0)/Math.max(c.qty*pr.dD/pr.
 
 function renderTargets(){
   const k=planMonth(),p=curPlan(),ready=p&&(+p.dpt||+p.acc)&&p.base;
-  if(S.planTab==='archive')return`<div class="pl-top"><div class="pl-month"><b style="text-align:left">📆 Архів місяців</b></div><div class="pills" style="margin:0"><button class="pill on" onclick="S.planTab='progress';render()">← До плану</button></div></div>`+renderArchive();
+  if(S.planTab==='archive')return`<div class="pl-top"><div class="pl-month"><b style="text-align:left">${ic('cal')} Архів місяців</b></div><div class="pills" style="margin:0"><button class="pill on" onclick="S.planTab='progress';render()">← До плану</button></div></div>`+renderArchive();
   if(!ready)S.planTab='setup';
   const setup=S.planTab==='setup';
   const head=`<div class="pl-top">
     <div class="pl-month"><button class="pill" onclick="S.planMonth=monthShift(planMonth(),-1);render()" aria-label="Попередній місяць">‹</button>
       <b>${monthLabel(k)}</b><button class="pill" onclick="S.planMonth=monthShift(planMonth(),1);render()" aria-label="Наступний місяць">›</button></div>
     <div class="pills" style="margin:0">${ready?(setup?`<button class="btn-tag" style="font-size:13px;padding:8px 16px" onclick="S.planTab='progress';render()">Готово</button>`
-      :`<button class="pill" onclick="planCopyAll()">Скопіювати плани всім</button><button class="pill" onclick="S.planTab='setup';render()">⚙ Налаштувати</button>`):''}<button class="pill${S.planTab==='archive'?' on':''}" onclick="S.planTab=S.planTab==='archive'?'progress':'archive';render()">📆 Архів</button></div>
+      :`<button class="pill" onclick="planCopyAll()">Скопіювати плани всім</button><button class="pill" onclick="S.planTab='setup';render()">${ic('gear')} Налаштувати</button>`):''}<button class="pill${S.planTab==='archive'?' on':''}" onclick="S.planTab=S.planTab==='archive'?'progress':'archive';render()">${ic('cal')} Архів</button></div>
   </div>`;
   return head+(setup?renderPlanSetup():renderPlanProgress());
 }
@@ -3630,7 +3641,7 @@ function renderTeamFeedback(){
   const n=blocks.length;
   return`<p class="q-meta">${n} ${n===1?'повідомлення':n<5?'повідомлення':'повідомлень'} для чату команди — кожне окремо: картинка й коментар. Коментар можна поправити, галочкою — вибрати, що надсилати.</p>
     <div class="tb-bar">
-      ${grp?`<button class="btn-tag" onclick="teamSendGroup(this)">📣 Надіслати в групу</button>`:''}
+      ${grp?`<button class="btn-tag" onclick="teamSendGroup(this)">${ic('mega')} Надіслати в групу</button>`:''}
       ${syncCfg()?`<button class="${grp?'pill':'btn-tag'}" onclick="teamSendBot(this)">Надіслати мені в Telegram</button>`:''}
       ${canShareFiles?`<button class="${syncCfg()?'pill':'btn-tag'}" onclick="teamShare()">Поділитися</button>`:''}
       <button class="pill" onclick="teamCopy()">Скопіювати текст</button>
@@ -3672,10 +3683,10 @@ async function teamSendBlocks(btn,to,label){
 // У групу: перше натискання просить підтвердження, друге — надсилає
 async function teamSendGroup(btn){
   if(!btn.dataset.sure){btn.dataset.sure='1';btn.textContent='Точно в групу? Натисни ще раз';
-    setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.textContent='📣 Надіслати в групу';}},5000);return;}
+    setTimeout(()=>{if(btn.isConnected&&btn.dataset.sure){delete btn.dataset.sure;btn.innerHTML=ic('mega')+' Надіслати в групу';}},5000);return;}
   delete btn.dataset.sure;
   await teamSendBlocks(btn,'team','в групу «'+((S.teamChat&&S.teamChat.title)||'команди')+'»');
-  btn.textContent='📣 Надіслати в групу';
+  btn.innerHTML=ic('mega')+' Надіслати в групу';
 }
 async function teamSendBot(btn){const old=btn.textContent;await teamSendBlocks(btn,null,'тобі в Telegram — перешли в чат команди');btn.textContent=old;}
 
@@ -3980,6 +3991,38 @@ function imgPreview(title,url,fname,text,variants){
 }
 // ═══ КОРОТКА КАРТКА ПРОДАВЦЯ (вертикальна, для Telegram) ═══
 const KPI_ICO={pl_dpt:'🏠',dpt_pct:'🧹',credit:'💳',pl_acc:'🎧',acc_pct:'🛍',chem_core:'🧴',sm_basket:'📱',lt_basket:'💻',vpt_basket:'🫧',tab_basket:'📲',tv_basket:'📺'};
+
+// Іконки інтерфейсу: однакові лінійні SVG замість емодзі (емодзі лишаються лише в текстах і картинках для продавців)
+const UI_IC={
+  cal:'<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/>',
+  clock:'<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/>',
+  star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',
+  send:'<path d="M14 2 7 9M14 2l-4.5 12L7 9 2 6.5z"/>',
+  coins:'<ellipse cx="6.5" cy="5" rx="4.5" ry="2"/><path d="M2 5v3c0 1.1 2 2 4.5 2s4.5-.9 4.5-2V5"/><path d="M5 10.9v1.1c0 1.1 2 2 4.5 2s4.5-.9 4.5-2V9c0-.9-1.3-1.7-3-1.9"/>',
+  down:'<path d="M1.5 4.5l4.5 4.5 3-3 5.5 5.5"/><path d="M14.5 8v3.5H11"/>',
+  check:'<circle cx="8" cy="8" r="6"/><path d="M5.3 8.2l1.8 1.8 3.6-3.8"/>',
+  image:'<rect x="2" y="2.5" width="12" height="11" rx="1.5"/><circle cx="5.8" cy="6.2" r="1.2"/><path d="M14 10.5l-3.5-3.5L3 13.5"/>',
+  mega:'<path d="M2 6.5v3h2.5L10 13V3L4.5 6.5z"/><path d="M12.5 5.5a3.5 3.5 0 0 1 0 5"/>',
+  scale:'<path d="M8 2v12M4.5 14h7M3 4.5h10"/><path d="M3 4.5 1 9a2 2 0 0 0 4 0zM13 4.5 11 9a2 2 0 0 0 4 0z"/>',
+  home:'<path d="M2 7.5 8 2.5l6 5"/><path d="M3.5 6.5V14h9V6.5"/>',
+  pie:'<path d="M8 2a6 6 0 1 0 6 6H8z"/><path d="M10 1.8A6 6 0 0 1 14.2 6H10z"/>',
+  card:'<rect x="1.5" y="3.5" width="13" height="9" rx="1.5"/><path d="M1.5 6.5h13M4 10h3"/>',
+  phones:'<path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><rect x="2" y="9.5" width="3" height="4.5" rx="1"/><rect x="11" y="9.5" width="3" height="4.5" rx="1"/>',
+  bag:'<path d="M3 5h10l-.8 9H3.8z"/><path d="M5.5 7V4a2.5 2.5 0 0 1 5 0v3"/>',
+  drop:'<path d="M8 1.8s4.5 4.8 4.5 8a4.5 4.5 0 0 1-9 0c0-3.2 4.5-8 4.5-8z"/>',
+  mobile:'<rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.5h2"/>',
+  laptop:'<rect x="3" y="3" width="10" height="7.5" rx="1"/><path d="M1.5 13h13"/>',
+  wash:'<rect x="2.5" y="1.5" width="11" height="13" rx="1.5"/><circle cx="8" cy="9" r="3"/><path d="M5 4h1"/>',
+  tv:'<rect x="1.5" y="3" width="13" height="8.5" rx="1"/><path d="M5.5 14h5"/>',
+  target:'<circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/>',
+  gear:'<circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/>',
+  chat:'<path d="M2 3.5h12v7H7l-3 2.5v-2.5H2z"/>'
+};
+const UI_EMO={'📅':'cal','📆':'cal','⏰':'clock','🕰':'clock','👏':'star','📨':'send','💰':'coins','💸':'coins','🐢':'down','✅':'check','🖼':'image','📣':'mega','⚖️':'scale',
+  '🏠':'home','🧹':'pie','💳':'card','🎧':'phones','🛍':'bag','🧴':'drop','📱':'mobile','💻':'laptop','🫧':'wash','📲':'mobile','📺':'tv','🎯':'target','⚙':'gear','💬':'chat'};
+// ic('cal') або ic('📅') → SVG; невідоме емодзі повертається як є
+function ic(k,cls=''){const n=UI_IC[k]?k:UI_EMO[k];if(!n)return k==null?'':String(k);
+  return`<svg class="ui-ic${cls?' '+cls:''}" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_IC[n]}</svg>`;}
 function cvWrap(x,t,maxW,font){x.font=font;const ws=String(t).split(' '),L=[];let cur='';
   ws.forEach(w=>{const n=cur?cur+' '+w:w;if(x.measureText(n).width>maxW&&cur){L.push(cur);cur=w;}else cur=n;});if(cur)L.push(cur);return L;}
 function cvRing(x,cx,cy,r,lw,pct,exp,color){
@@ -4093,7 +4136,7 @@ function cfgSetPhrase(k,v){v=String(v||'').trim();cfgEdit(c=>{c.phrases=c.phrase
 function renderPhrasesCard(){
   const lbl=k=>{const d=KPI_DEFS.find(x=>x.k===k);return d?d.label:k;};
   return`<section class="card"><div class="card-h"><span class="card-t">Фрази для продавців</span><span class="panel-note">потрапляють у фідбек, картку і зустріч 1:1</span></div>
-    <div class="cfg-list">${PHRASE_KEYS.map(k=>{const p=phraseFor(k),own=!!((CFG&&CFG.phrases)||{})[k];return`<div class="ph-row"><div class="ph-h"><span>${KPI_ICO[k]||'💬'}</span><b>${esc(lbl(k))}</b>${own?`<button class="pill" onclick="cfgSetPhrase(${js(k)},'')">Як було</button>`:''}</div>
+    <div class="cfg-list">${PHRASE_KEYS.map(k=>{const p=phraseFor(k),own=!!((CFG&&CFG.phrases)||{})[k];return`<div class="ph-row"><div class="ph-h"><span>${ic(KPI_ICO[k]||'💬')}</span><b>${esc(lbl(k))}</b>${own?`<button class="pill" onclick="cfgSetPhrase(${js(k)},'')">Як було</button>`:''}</div>
       <textarea class="fb-text" rows="2" onchange="cfgSetPhrase(${js(k)},this.value)">${esc(p.say)}</textarea><small>✅ Коли: ${esc(p.when)}</small></div>`;}).join('')}</div>
     <p class="cfg-note">Перепиши фразу своїми словами — так, як говорять у вашому магазині. Зберігається, коли виходиш із поля.</p></section>`;
 }
@@ -4162,7 +4205,7 @@ function kudosCustom(){
 function renderKudos(){
   KUDOS_SUG=kudosSuggest();
   const team=teamNames(),fd=d=>d==null?'':d===0?'сьогодні':d+' дн. тому';
-  const sug=KUDOS_SUG.slice(0,9).map((o,i)=>{const d=kudosDays(o.seller);return`<div class="kd-card"><div class="kd-ico">${o.ico}</div><div class="kd-tx"><b>${esc(o.seller)}</b><span>${esc(o.big)} · ${esc(o.label)}</span><small>${esc(o.sub)}${d!=null&&d<7?` · <i>хвалили ${fd(d)}</i>`:''}</small></div><button class="btn-tag" onclick="kudosOpenIdx(${i})">🖼 Картка</button></div>`;}).join('');
+  const sug=KUDOS_SUG.slice(0,9).map((o,i)=>{const d=kudosDays(o.seller);return`<div class="kd-card"><div class="kd-ico">${o.ico}</div><div class="kd-tx"><b>${esc(o.seller)}</b><span>${esc(o.big)} · ${esc(o.label)}</span><small>${esc(o.sub)}${d!=null&&d<7?` · <i>хвалили ${fd(d)}</i>`:''}</small></div><button class="btn-tag" onclick="kudosOpenIdx(${i})">${ic('image')} Картка</button></div>`;}).join('');
   const nobody=team.filter(n=>{const d=kudosDays(n);return d==null||d>30;});
   return`<p class="q-meta">Похвала працює, коли вона швидка і конкретна: одна цифра і «дякую». Сайт сам знаходить приводи у звітах. Картинку — продавцю в Telegram або в чат команди.</p>
     ${sug?`<div class="kd-grid">${sug}</div>`:'<div class="empty" style="padding:24px">У звітах поки немає явних приводів. Похвали за те, що бачиш у залі, — форма нижче.</div>'}
@@ -4171,7 +4214,7 @@ function renderKudos(){
       <select id="kd-ico" class="m-select">${KUDOS_ICO.map(e=>`<option>${e}</option>`).join('')}</select>
       <input id="kd-big" class="m-input" placeholder="Цифра (необов’язково), напр. 5 шт">
       <input id="kd-text" class="m-input" placeholder="За що: напр. зібрав комплект до кожного ноутбука">
-      <button class="btn-tag" onclick="kudosCustom()">🖼 Зробити картку</button></div></section>
+      <button class="btn-tag" onclick="kudosCustom()">${ic('image')} Зробити картку</button></div></section>
     ${nobody.length?`<p class="q-meta">Більше місяця без похвали: <b>${nobody.map(esc).join(', ')}</b>.</p>`:''}`;
 }
 
@@ -4196,9 +4239,9 @@ function renderBalance(){
     <div class="bl-n"><div class="sched-avatar" style="background:${sellerColor(b.n)}">${mSellerInitials(b.n)}</div><b>${esc(b.n)}</b>${b.mood?`<span title="настрій на останній 1:1">${MOOD[b.mood]}</span>`:''}</div>
     <div class="bl-k"><small>Фідбек</small>${chip(b.fb,7,14)}</div>
     <div class="bl-k"><small>1:1</small>${chip(b.mt,10,20)}</div>
-    <div class="bl-k"><small>👏 за 30 дн</small><span class="bl-dots">${b.k30?'<i></i>'.repeat(Math.min(5,b.k30)):'<span class="bl-c lo">0</span>'}</span></div>
+    <div class="bl-k"><small>${ic('star')} за 30 дн</small><span class="bl-dots">${b.k30?'<i></i>'.repeat(Math.min(5,b.k30)):'<span class="bl-c lo">0</span>'}</span></div>
     <div class="bl-a">${b.agr?`<small>Домовленість${b.agr.check?` · перевірка ${b.agr.check.split('-').reverse().slice(0,2).join('.')}`:''}</small><span class="${b.agr.late?'bl-late':''}">${esc(b.agr.text.split('\n')[0].slice(0,90))}</span>`:'<small>Домовленості немає</small>'}</div>
-    <div class="bl-btn"><button class="pill" onclick="mrStart(${js(b.n)})">▶ 1:1</button>${b.strong?`<button class="pill" onclick="S.fbTab='kudos';render()">👏</button>`:''}</div></div>`).join('');
+    <div class="bl-btn"><button class="pill" onclick="mrStart(${js(b.n)})">▶ 1:1</button>${b.strong?`<button class="pill" onclick="S.fbTab='kudos';render()" aria-label="Похвалити">${ic('star')}</button>`:''}</div></div>`).join('');
   const warn=B.filter(b=>(b.kd==null||b.kd>21)&&b.strong).slice(0,3).map(b=>`<div class="bl-warn">⚠️ <b>${esc(b.n)}</b>: давно без похвали. Є за що: <b>${esc(b.strong)}</b>. <a href="#" onclick="S.fbTab='kudos';render();return false">Похвалити</a></div>`).join('');
   const late=B.filter(b=>b.mt==null||b.mt>20).map(b=>b.n);
   return`<p class="q-meta">Хороший ритм: фідбек щотижня після звіту, 1:1 раз на 1–2 тижні, похвала частіше, ніж зауваження.</p>${warn}
@@ -4245,8 +4288,8 @@ function mrRender(){
   if(MR.saved){
     const g=MR.saved;
     body=`<div class="mr-done"><div style="font-size:56px">🤝</div><h3>Зустріч збережено</h3><p>${esc(g.agree||'')}</p>
-      <div class="mr-acts"><button class="btn-tag" onclick="agreeCardOpen(${js(g.id)})">🖼 Картка «Наша домовленість»</button>
-      ${MR.prev==='yes'?`<button class="pill" onclick="mrKudos()">👏 Похвалити за виконану домовленість</button>`:''}
+      <div class="mr-acts"><button class="btn-tag" onclick="agreeCardOpen(${js(g.id)})">${ic('image')} Картка «Наша домовленість»</button>
+      ${MR.prev==='yes'?`<button class="pill" onclick="mrKudos()">${ic('star')} Похвалити за виконану домовленість</button>`:''}
       <button class="pill" onclick="mrClose()">Закрити</button></div></div>`;
   }else if(MR.step===0){
     body=`<div class="mr-mood">${MOOD.map((e,i)=>`<button class="${MR.mood===i+1?'on':''}" onclick="mrSet('mood',${i+1})" aria-label="настрій ${i+1}">${e}</button>`).join('')}</div>
@@ -4262,10 +4305,10 @@ function mrRender(){
     body=`${a.good.length?`<div class="mr-lbl">👍 Що виходить</div>${chips(a.good,'ok')}`:''}
       ${MR.act&&!MR.act.good?`<div class="mr-lbl">🎯 Головне</div><span class="mr-chip lo">${MR.act.ico} ${esc(MR.act.text)} — ${esc(MR.act.sub)}</span>`:''}
       ${a.weak.length?`<div class="mr-lbl">Над чим працюємо</div>${chips(a.weak.slice(0,3),'avg')}`:''}
-      ${a.plan.length?`<div class="mr-lbl">📅 План</div>${chips(a.plan.slice(0,2),'avg')}`:''}
+      ${a.plan.length?`<div class="mr-lbl">${ic('cal')} План</div>${chips(a.plan.slice(0,2),'avg')}`:''}
       ${a.qs[0]?`<div class="mr-q">❓ ${esc(a.qs[0])}</div>`:''}
       ${ph?`<div class="mr-ph"><b>💬 Фраза для клієнта:</b> «${esc(ph.say)}»<small>✅ Коли: ${esc(ph.when)} · 🎭 Тренування: ${esc(ph.drill)}</small></div>`:''}
-      <div class="mr-acts"><button class="pill" onclick="fbCardOpen(${js(n)})">🖼 Показати картку продавцю</button></div>
+      <div class="mr-acts"><button class="pill" onclick="fbCardOpen(${js(n)})">${ic('image')} Показати картку продавцю</button></div>
       <textarea id="mr-nums" class="m-textarea" placeholder="Що сказав продавець про свої цифри">${esc(MR.nums)}</textarea>`;
   }else if(MR.step===3){
     body=`<div class="mr-asks">${MR_ASK.map(q=>`<button class="pill" onclick="mrAsk(${JSON.stringify(q).replace(/"/g,'&quot;')})">${esc(q)}</button>`).join('')}</div>
@@ -4276,7 +4319,7 @@ function mrRender(){
       <label class="m-form-label">📏 Як перевіримо (показник зі звіту, необов’язково)</label>
       <div class="mr-row"><select id="mr-metric" class="m-select"><option value="">— без показника —</option>${ms.map(m=>`<option value="${m.k}"${m.k===MR.metric?' selected':''}>${esc(m.label)}</option>`).join('')}</select>
         <input id="mr-target" class="m-input" inputmode="decimal" placeholder="ціль, %" value="${esc(MR.target)}" style="max-width:110px"></div>
-      <label class="m-form-label">📅 Дата перевірки</label><input id="mr-check" type="date" class="m-input" value="${esc(MR.check)}">`;
+      <label class="m-form-label">${ic('cal')} Дата перевірки</label><input id="mr-check" type="date" class="m-input" value="${esc(MR.check)}">`;
   }
   const s=MR.step;
   w.innerHTML=`<div class="mr-box-w">
@@ -4369,7 +4412,7 @@ function renderKpi(){
   const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller=${js(r.name)};go('sellers');return false">${r.rank?`<span class="kp-rk-m">${r.rank}.</span>`:''}${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk kp-rkc">${r.rank||'—'}</td>
     ${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${r.v[d.base]!=null?r.v[d.base]:''}</td>`:'')+(r.v[d.k]==null?'<td class="pc-zero">·</td>':`<td class="${KPI_TD[r.t[d.k]]}" title="${esc(d.label)}">${kpiVal(d,r.v[d.k])}</td>`)).join('')).join('')}</tr>`).join('');
   return`<section class="card"><div class="card-h"><span class="card-t">Мій магазин проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div><div class="kp-tiles">${tiles}</div></section>
-    <section class="card"><div class="card-h"><span class="card-t">KPI продавців</span><button class="pill" onclick="kpiImgOpen()">🖼 Картинка для чату</button></div>
+    <section class="card"><div class="card-h"><span class="card-t">KPI продавців</span><button class="pill" onclick="kpiImgOpen()">${ic('image')} Картинка для чату</button></div>
     <div style="overflow-x:auto"><table class="pen-table kp-table"><thead>${head1}${head2}</thead><tbody>${bench('Магазин',K.store)}${Object.keys(K.avg).length?bench('Середній маг. А',K.avg):''}${body}</tbody></table></div>
     <p class="q-meta" style="margin:10px 18px 14px">Колір — порівняно з магазином (план — з графіком на сьогодні). Бал — середнє по KPI: 5 — набагато вище магазину, 4 — вище, 3 — на рівні, 2 — нижче, 1 — сильно нижче. Це орієнтовний бал Sales OS, не офіційна формула компанії. Проникнення рахується, якщо продано від 2 шт техніки.</p></section>`;
 }
@@ -5032,7 +5075,7 @@ function planRingsHTML(x,size){
 }
 // Плитки KPI: значення, порівняння, колір
 function kpiTilesHTML(items){
-  return`<div class="kp-tiles">${items.map(t=>`<div class="kp-tile ${t.cls}" title="${esc(t.title||'')}"><span>${t.ico?`<i>${t.ico}</i>`:''}${esc(t.label)}</span><b>${t.val}</b><small>${t.sub}</small></div>`).join('')}</div>`;
+  return`<div class="kp-tiles">${items.map(t=>`<div class="kp-tile ${t.cls}" title="${esc(t.title||'')}"><span>${t.ico?ic(t.ico):''}${esc(t.label)}</span><b>${t.val}</b><small>${t.sub}</small></div>`).join('')}</div>`;
 }
 function sellerKpiTiles(K,kr){
   if(!kr)return'';
@@ -5052,7 +5095,7 @@ function storeKpiTiles(K){
 }
 function actionBoxHTML(a){
   if(!a)return'';
-  return`<div class="act-box${a.good?' good':''}"><div class="act-ico" aria-hidden="true">${a.ico}</div><div><div class="act-k">${a.good?'Так тримати':'Головне на тиждень'}</div><div class="act-t">${esc(a.text)}</div><div class="act-s">${esc(a.sub)}</div></div></div>`;
+  return`<div class="act-box${a.good?' good':''}"><div class="act-ico" aria-hidden="true">${ic(a.ico)}</div><div><div class="act-k">${a.good?'Так тримати':'Головне на тиждень'}</div><div class="act-t">${esc(a.text)}</div><div class="act-s">${esc(a.sub)}</div></div></div>`;
 }
 const avatarHTML=(n,sz)=>`<span class="av" style="background:${sellerColor(n)};${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.38)}px`:''}">${esc(mSellerInitials(n))}</span>`;
 
@@ -5096,18 +5139,18 @@ function pulseToday(pr,K){
   }
   if(!items.length)items.push({ico:'✅',html:'На сьогодні все під контролем: план у темпі, фідбек надіслано.',btn:''});
   return`<section class="card"><div class="card-h"><span class="card-t">Сьогодні</span><span class="panel-note">${new Date().toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})}</span></div>
-    <div class="td-list">${items.map(i=>`<div class="td-it${i.tone?' '+i.tone:''}"><div class="td-ico" aria-hidden="true">${i.ico}</div><div class="td-tx">${i.html}</div>${i.btn?`<div class="td-btn">${i.btn}</div>`:''}</div>`).join('')}</div></section>`;
+    <div class="td-list">${items.map(i=>`<div class="td-it${i.tone?' '+i.tone:''}"><div class="td-ico" aria-hidden="true">${ic(i.ico)}</div><div class="td-tx">${i.html}</div>${i.btn?`<div class="td-btn">${i.btn}</div>`:''}</div>`).join('')}</div></section>`;
 }
 // Підказка біля продавця: де втрачає / в чому сильний / що підтягнути (у кожного)
 function teamChip(K,name){
   if(!K||!K.rows.length)return'';
   const w=kpiWeak(K,name,1)[0];
-  if(w)return`<span class="chip-dn">${esc(w.d.short)} ${kpiVal(w.d,w.v)}${w.c.uah?` · −${fmtK(w.c.uah)} ₴`:''}</span>`;
+  if(w)return`<span class="chip-dn">▼ ${esc(w.d.short)} ${kpiVal(w.d,w.v)}${w.c.uah?` · −${fmtK(w.c.uah)} ₴`:''}</span>`;
   const st=kpiStrong(K,name,1)[0];
-  if(st)return`<span class="chip-up">💪 ${esc(st.d.short)} ${kpiVal(st.d,st.v)}</span>`;
+  if(st)return`<span class="chip-up">▲ ${esc(st.d.short)} ${kpiVal(st.d,st.v)}</span>`;
   const r=K.rows.find(x=>x.name===name);if(!r)return'';
   const m=K.defs.filter(d=>!d.info&&d.kind!=='pace'&&r.v[d.k]!=null&&K.store[d.k]>0).map(d=>({d,v:r.v[d.k],q:r.v[d.k]/K.store[d.k]})).sort((a,b)=>a.q-b.q)[0];
-  return m?`<span class="chip-mid">↗ ${esc(m.d.short)} ${kpiVal(m.d,m.v)}</span>`:'';
+  return m?`<span class="chip-mid">→ ${esc(m.d.short)} ${kpiVal(m.d,m.v)}</span>`:'';
 }
 // Єдина оцінка продавця: бал KPI. Якщо звіту АСС нема — запасний варіант за виторгом (тир)
 function sellerGrade(K,s){
@@ -5137,7 +5180,7 @@ function pulseMoney(){
     const b=by[r.s.name]=by[r.s.name]||{name:r.s.name,full:r.s.full,n:0};b.n+=r.missed;});
   if(n<5)return'';
   const top=Object.values(by).sort((a,b)=>b.n-a.n).slice(0,3);
-  return`<button class="pu-money" onclick="S.qualityTab='attach';go('quality')"><span class="pm-l"><small>💰 Недодано аксесуарів проти рівня магазину</small><span>${uah>=1000?fmt(n)+' шт · ':''}найбільше: ${top.map(t=>esc(_sh(t.full||t.name).split(' ')[0])+' '+Math.round(t.n)).join(', ')}</span></span><b>${uah>=1000?'≈ '+fmtM(uah)+' ₴':fmt(n)+' шт'}</b></button>`;
+  return`<button class="pu-money" onclick="S.qualityTab='attach';go('quality')"><span class="pm-l"><small>${ic('coins')} Недодано аксесуарів проти рівня магазину</small><span>${uah>=1000?fmt(n)+' шт · ':''}найбільше: ${top.map(t=>esc(_sh(t.full||t.name).split(' ')[0])+' '+Math.round(t.n)).join(', ')}</span></span><b>${uah>=1000?'≈ '+fmtM(uah)+' ₴':fmt(n)+' шт'}</b></button>`;
 }
 function renderPulse(){
   if(!S.sellers||!S.sellers.length)return renderEmptyState();
@@ -5189,7 +5232,7 @@ function sellerDetailHTML(s,sellers){
     ${D&&D.action?actionBoxHTML(D.action):''}
     ${x&&(x.dpt||x.acc)?`<div class="sp-sec">${planRingsHTML(x,112)}</div>`:''}
     ${kr?`<div class="sp-sec"><div class="sp-lbl">KPI проти магазину</div>${sellerKpiTiles(K,kr)}</div>`:''}
-    <div class="sp-act"><button class="btn-tag" onclick="fbCardOpen(${js(s.name)})">🖼 Картка для продавця</button><button class="pill" onclick="S.fbFilter='all';go('feedback')">Текст фідбеку</button><button class="pill" onclick="go('meetings');mOpenModal(${js(s.name)})">Повістка 1:1</button><button class="pill" onclick="openGoalModal({seller:${js(s.name)}})">+ Ціль</button></div>
+    <div class="sp-act"><button class="btn-tag" onclick="fbCardOpen(${js(s.name)})">${ic('image')} Картка для продавця</button><button class="pill" onclick="S.fbFilter='all';go('feedback')">Текст фідбеку</button><button class="pill" onclick="go('meetings');mOpenModal(${js(s.name)})">Повістка 1:1</button><button class="pill" onclick="openGoalModal({seller:${js(s.name)}})">+ Ціль</button></div>
   </section>`;
   const Q=S.accData&&S.accData.kind==='acc2'&&S.accData.groups?S.accData:null;
   const qa=Q&&Q.sellers.find(z=>z.name===s.name);
@@ -5388,7 +5431,7 @@ function syncMonthUI(){
 function archBannerHTML(){
   if(!S.viewMonth)return'';
   const r=periodRange(S.period),full=r&&r.kind==='month';
-  return`<div class="arch-banner"><div class="ab-l"><span class="ab-ico">📆</span><div><b>Архів: ${monthLabel(S.viewMonth)}</b><small>${S.viewAccOnly?`Лише звіт АСС (${esc(periodLabelShort(S.period))}) — дивись «KPI і якість» і «Динаміку»`:`Звіт ${esc(periodLabelShort(S.period))}${full?'':' (місяць не повний)'}`} · тільки перегляд${S.viewCompact?' · скорочені дані (без бенчмарку по категоріях)':''}</small></div></div>
+  return`<div class="arch-banner"><div class="ab-l"><span class="ab-ico">${ic('cal')}</span><div><b>Архів: ${monthLabel(S.viewMonth)}</b><small>${S.viewAccOnly?`Лише звіт АСС (${esc(periodLabelShort(S.period))}) — дивись «KPI і якість» і «Динаміку»`:`Звіт ${esc(periodLabelShort(S.period))}${full?'':' (місяць не повний)'}`} · тільки перегляд${S.viewCompact?' · скорочені дані (без бенчмарку по категоріях)':''}</small></div></div>
     <div class="ab-act"><button class="pill" onclick="openMonths()">Інший місяць</button><button class="btn-tag" onclick="monthOff()">До поточного</button></div></div>`;
 }
 function archPulseCard(mk){
@@ -5401,7 +5444,7 @@ function renderFeedback(){
   const names=allSellerNames();
   if(!names.length)return renderEmptyState();
   const ft=S.fbTab||'people';
-  const tabs=`<div class="pills" style="margin-bottom:14px">${[['people','Особисто продавцям'],['kudos','👏 Похвала'],['balance','⚖️ Баланс'],['team','📣 Чат команди']].map(([k,l])=>`<button class="pill${ft===k?' on':''}" onclick="S.fbTab='${k}';render()">${l}</button>`).join('')}</div>`;
+  const tabs=`<div class="pills" style="margin-bottom:14px">${[['people','Особисто продавцям'],['kudos',ic('star')+' Похвала'],['balance',ic('scale')+' Баланс'],['team',ic('mega')+' Чат команди']].map(([k,l])=>`<button class="pill${ft===k?' on':''}" onclick="S.fbTab='${k}';render()">${l}</button>`).join('')}</div>`;
   if(ft==='team')return tabs+renderTeamFeedback();
   if(ft==='kudos')return tabs+renderKudos();
   if(ft==='balance')return tabs+renderBalance();
@@ -5427,7 +5470,7 @@ function renderFeedbackPeople(names){
       <div class="fbq-top"><b style="font-size:17px">${esc(cur.f)}</b><span class="q-meta" style="margin:0">${i+1} з ${list.length}</span></div>
       <div class="fbq-dots">${dots}</div>
       <textarea class="fb-text" rows="${Math.min(22,cur.text.split('\n').length+1)}">${esc(cur.text)}</textarea>
-      <div class="fb-act"><button class="btn-tag" onclick="fbCopy(${js(cur.n)},this)">Скопіювати і далі →</button><button class="pill" onclick="fbCardOpen(${js(cur.n)},this)">🖼 Картка</button>${navigator.share?`<button class="pill" onclick="fbShare(${js(cur.n)},this)">Поділитися</button>`:''}${order.length>1?`<button class="pill" onclick="fbSkipNext(${js(cur.n)})">Пропустити</button>`:''}</div>
+      <div class="fb-act"><button class="btn-tag" onclick="fbCopy(${js(cur.n)},this)">Скопіювати і далі →</button><button class="pill" onclick="fbCardOpen(${js(cur.n)},this)">${ic('image')} Картка</button>${navigator.share?`<button class="pill" onclick="fbShare(${js(cur.n)},this)">Поділитися</button>`:''}${order.length>1?`<button class="pill" onclick="fbSkipNext(${js(cur.n)})">Пропустити</button>`:''}</div>
     </section>`:`<div class="empty" style="padding:30px">✓ Усім ${list.length} уже надіслано. Новий звіт — нові тексти.</div>`}
     <p class="q-meta" style="margin-top:10px">«Скопіювати і далі» — копіює текст, ставить «Надіслано» і відкриває наступного. Тексти з останніх звітів (${esc(src||'—')}).</p>`;
   }
@@ -5437,7 +5480,7 @@ function renderFeedbackPeople(names){
     ${shown.length?`<div class="fb-grid">${shown.map(x=>`<section class="fb${x.sent?' sent':''}" data-n="${esc(x.n)}">
       <div class="fb-h"><b>${esc(x.f)}</b><button class="fb-st" onclick="fbToggle(${js(x.n)})" title="Змінити позначку">${x.sent?`✓ Надіслано ${fmtD(x.sent)}`:'Не надіслано'}</button></div>
       <textarea class="fb-text" rows="${Math.min(22,x.text.split('\n').length+1)}">${esc(x.text)}</textarea>
-      <div class="fb-act"><button class="btn-tag" onclick="fbCopy(${js(x.n)},this)">Скопіювати</button><button class="pill" onclick="fbCardOpen(${js(x.n)},this)">🖼 Картка</button>${navigator.share?`<button class="pill" onclick="fbShare(${js(x.n)},this)">Поділитися</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(x.n)}})">+ Ціль</button></div>
+      <div class="fb-act"><button class="btn-tag" onclick="fbCopy(${js(x.n)},this)">Скопіювати</button><button class="pill" onclick="fbCardOpen(${js(x.n)},this)">${ic('image')} Картка</button>${navigator.share?`<button class="pill" onclick="fbShare(${js(x.n)},this)">Поділитися</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(x.n)}})">+ Ціль</button></div>
     </section>`).join('')}</div>`:`<div class="empty" style="padding:30px">Усім уже надіслано. Новий звіт — нові тексти.</div>`}`;
 }
 function fbText(btn){return btn.closest('.fb').querySelector('.fb-text').value;}
@@ -6499,14 +6542,14 @@ function mRenderLogEntry(log){
     </div>
     ${log.discuss?`<div class="log-section">💬 Обговорили</div><div class="log-text">${esc(log.discuss)}</div>`:''}
     ${log.agree?`<div class="log-section">🤝 Домовились</div><div class="log-text">${esc(log.agree)}</div>`:''}
-    ${log.deadline?`<div><span class="log-deadline">📅 ${log.check?'':'Дедлайн: '}${esc(log.deadline)}</span>${log.result?` <span class="log-deadline">${{yes:'✅ виконано',part:'🟡 частково',no:'❌ не виконано'}[log.result]||''}</span>`:''}</div>`:''}
-    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${log.agree?`<button class="pill" onclick="agreeCardOpen(${js(log.id)})">🖼 Картка домовленості</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(log.seller)},note:${js(log.agree||'')}})">+ Ціль із цієї зустрічі</button></div>
+    ${log.deadline?`<div><span class="log-deadline">${ic('cal')} ${log.check?'':'Дедлайн: '}${esc(log.deadline)}</span>${log.result?` <span class="log-deadline">${{yes:'✅ виконано',part:'🟡 частково',no:'❌ не виконано'}[log.result]||''}</span>`:''}</div>`:''}
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${log.agree?`<button class="pill" onclick="agreeCardOpen(${js(log.id)})">${ic('image')} Картка домовленості</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(log.seller)},note:${js(log.agree||'')}})">+ Ціль із цієї зустрічі</button></div>
   </div>`;
 }
 
 function renderMeetings(){
   const tabs=`<div class="m-tabs">
-    <button class="m-tab${S.meetingsTab==='schedule'?' on':''}" onclick="S.meetingsTab='schedule';render()">📅 Графік</button>
+    <button class="m-tab${S.meetingsTab==='schedule'?' on':''}" onclick="S.meetingsTab='schedule';render()">${ic('cal')} Графік</button>
     <button class="m-tab${S.meetingsTab==='history'?' on':''}" onclick="S.meetingsTab='history';render()">📋 Журнал</button>
     <button class="m-tab${S.meetingsTab==='goals'?' on':''}" onclick="S.meetingsTab='goals';render()">🎯 Цілі${G_GOALS.filter(g=>g.status==='active').length?` (${G_GOALS.filter(g=>g.status==='active').length})`:''}</button>
   </div>
@@ -6734,11 +6777,12 @@ function renderInner(){
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
-  if(sub)sub.textContent=S.view==='year'?'Оборот і план, GFK, локація — по місяцях, з динамікою'
+  if(sub)sub.innerHTML=S.view==='year'?'Оборот і план, GFK, локація — по місяцях, з динамікою'
     :S.view==='week'?'Що змінилось за тиждень і на чому фокус — одним екраном'
     :S.view==='settings'?'Продавці, бізнеси й категорії — змінюються тут, без правки коду'
     :S.view==='meetings'||S.view==='rhythm'?'Записи й галочки синхронізуються між пристроями'
-    :n?`Звіт ${S.period||''}, ${n} продавців`:'Завантаж звіт продажів, щоб побачити аналітику';
+    // період уже є вгорі сторінки — тут лише при друку
+    :n?`<span class="ps-per">Звіт ${esc(S.period||'')}, </span>${n} продавців у звіті`:'Завантаж звіт продажів, щоб побачити аналітику';
   const dot=document.getElementById('dataStatusDot');if(dot)dot.style.background=n?'var(--green)':'var(--t3)';
   const el=document.getElementById('content');
   if(!el)return;
@@ -6765,7 +6809,7 @@ function renderInner(){
   if(S._strip)el.insertAdjacentHTML('afterbegin',S._strip);
   if(tabsH){el.insertAdjacentHTML('afterbegin',tabsH);
     const ht=el.querySelector('.hub-tabs'),on=ht&&ht.querySelector('.hub-tab.on');
-    if(ht){const upd=()=>ht.classList.toggle('end',ht.scrollLeft+ht.clientWidth>=ht.scrollWidth-4);
+    if(ht){const upd=()=>{ht.classList.toggle('end',ht.scrollLeft+ht.clientWidth>=ht.scrollWidth-4);ht.classList.toggle('mid',ht.scrollLeft>4);};
       if(on&&ht.scrollWidth>ht.clientWidth)ht.scrollLeft=Math.max(0,on.offsetLeft-ht.clientWidth/2+on.offsetWidth/2);
       upd();ht.addEventListener('scroll',upd,{passive:true});}}
   if(S.viewMonth)el.insertAdjacentHTML('afterbegin',archBannerHTML());
@@ -6828,7 +6872,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     <textarea id="m-f-discuss" class="m-textarea" placeholder="Теми, ситуації, що аналізували..."></textarea>
     <label class="m-form-label">🤝 Про що домовились</label>
     <textarea id="m-f-agree" class="m-textarea" placeholder="Конкретні кроки, задачі, зобов'язання..."></textarea>
-    <label class="m-form-label">📅 Дедлайн / наступний крок (необов'язково)</label>
+    <label class="m-form-label"><svg class="ui-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg> Дедлайн / наступний крок (необов'язково)</label>
     <input type="text" id="m-f-deadline" class="m-input" placeholder="напр. До п'ятниці провести тренінг">
     <div class="m-btn-row">
       <button class="m-btn m-btn-cancel" onclick="mCloseModal()">Скасувати</button>
