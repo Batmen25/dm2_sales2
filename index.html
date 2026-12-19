@@ -1075,6 +1075,10 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 @media(max-width:768px){.arch-banner{padding:12px 14px}.arch-banner .ab-act{width:100%}.arch-banner .ab-act .btn-tag{flex:1;justify-content:center}}
 @media print{.arch-banner .ab-act{display:none}}
 .ps-per{display:none}@media print{.ps-per{display:inline}}
+.sl-one .search-wrap{max-width:360px;margin-bottom:12px}
+.sp-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:-4px 0 12px}
+.sp-nav button{min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--bd2);background:var(--bg2);color:var(--t1);font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-nav button:last-child{text-align:right}.sp-nav small{font-size:12px;color:var(--t3);font-variant-numeric:tabular-nums}
 /* Ініціали на кольорових аватарках: затемнення поверх будь-якого кольору продавця, щоб білі букви читались (контраст ≥4.5) */
 .av,.sched-avatar,.emp-avatar-big,.cfg-av{background-image:linear-gradient(rgba(0,0,0,.26),rgba(0,0,0,.26))!important}
 /* Кнопки під палець на телефоні: посилання в тексті й стрілки місяця не менші за 44 px */
@@ -2250,11 +2254,16 @@ function renderEmptyState(){
   </div>`;
 }
 
+// Порядок продавців у розділі «Продавці»: за балом KPI, далі за виторгом
+function sellerOrder(K=kpiNow()){
+  const rk=n=>{const r=K.rows.find(x=>x.name===n);return r&&r.rank?r.rank:99;};
+  return(S.sellers||[]).filter(s=>s.revenue>0).sort((a,b)=>rk(a.name)-rk(b.name)||b.revenue-a.revenue);
+}
 function renderSellers(){
   if(!S.sellers||!S.sellers.length) return renderEmptyState();
-  const K=kpiNow(),rk=n=>{const r=K.rows.find(x=>x.name===n);return r&&r.rank?r.rank:99;},kr=n=>K.rows.find(x=>x.name===n);
+  const K=kpiNow(),kr=n=>K.rows.find(x=>x.name===n);
   const pr=planPrFor(planDefaultMonth());
-  const sellers=S.sellers.filter(s=>s.revenue>0).sort((a,b)=>rk(a.name)-rk(b.name)||b.revenue-a.revenue);
+  const sellers=sellerOrder(K);
   const q=S.search.toLowerCase();
   const filtered=q?sellers.filter(s=>s.full.toLowerCase().includes(q)):sellers;
   const list=filtered.map(s=>`
@@ -2273,13 +2282,16 @@ function renderSellers(){
       <span class="sg-h"><span>${esc(_sh(s.full))}</span>${r&&r.score!=null?`<span class="li-sc ${scoreCls(r.score)}">${kpiScoreT(r.score)}</span>`:''}</span>
       <span class="sg-sub">${fmt(s.revenue)} ₴ · ${s.units} шт · чек ${fmt(s.asp)} ₴</span>${teamChip(K,s.name)}</button>`;}).join('')}</div></div></section>`;
 
+  const searchH=`<div class="search-wrap">
+          <svg class="search-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
+          <input class="search" placeholder="Пошук продавця..." value="${esc(S.search)}" oninput="S.search=this.value;const p=this.selectionStart;render();const i=document.querySelector('.search');if(i){i.focus();i.setSelectionRange(p,p);}">
+        </div>`;
+  // На ПК без відкритої картки — одна сітка на всю ширину (список зліва її лише дублював)
+  if(!S.selSeller&&!isMobile())return`<div class="sl-one">${searchH}${detail}</div>`;
   return `
     <div class="split">
       <div>
-        <div class="search-wrap">
-          <svg class="search-icon" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
-          <input class="search" placeholder="Пошук продавця..." value="${esc(S.search)}" oninput="S.search=this.value;const p=this.selectionStart;render();const i=document.querySelector('.search');if(i){i.focus();i.setSelectionRange(p,p);}">
-        </div>
+        ${searchH}
         <div class="list-panel"><div class="list-head">Продавці</div>${list}</div>
       </div>
       <div class="detail-panel-wrap">${detail}</div>
@@ -5197,7 +5209,10 @@ function renderPulse(){
       <div class="pu-pad">${planRingsHTML({dpt:+p.dpt||0,acc:+p.acc||0,dptFact:pr.storeDptFact,accFact:pr.storeAccFact,dptPace:pr.dptPace,accPace:pr.accPace},140)}</div></section>`
     :'';   // план не введено — нагадування є в блоці «Сьогодні»
   const kpiT=K.rows.length?`<section class="card"><div class="card-h"><span class="card-t">Мої KPI проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div>${storeKpiTiles(K)}</section>`:'';
-  return strip+money+plan+`<div class="pu-grid"><div class="pu-col">${S.viewMonth?archPulseCard(S.viewMonth):pulseToday(pr,K)}${kpiT}</div><div class="pu-col">${pulseTeam(pr,K)}</div></div>`;
+  const today=S.viewMonth?archPulseCard(S.viewMonth):pulseToday(pr,K);
+  // На телефоні список справ — одразу під цифрами, щоб не гортати до нього через план
+  if(isMobile())return strip+today+money+plan+`<div class="pu-grid"><div class="pu-col">${kpiT}</div><div class="pu-col">${pulseTeam(pr,K)}</div></div>`;
+  return strip+money+plan+`<div class="pu-grid"><div class="pu-col">${today}${kpiT}</div><div class="pu-col">${pulseTeam(pr,K)}</div></div>`;
 }
 
 // ═══ КАРТКА ПРОДАВЦЯ ═══
@@ -6637,8 +6652,12 @@ function sellerClick(name){
     const sellers=S.sellers.filter(s=>s.revenue>0).sort((a,b)=>b.revenue-a.revenue);
     const s=sellers.find(x=>x.name===name);
     if(s){
-      document.getElementById('mobOverlayContent').innerHTML=sellerDetailHTML(s,sellers);
-      document.getElementById('mobOverlay').classList.add('visible');
+      // Стрілки «попередній / наступний» — у тому ж порядку, що й список продавців
+      const ord=sellerOrder(),i=ord.findIndex(x=>x.name===name),pv=ord[i-1],nx=ord[i+1];
+      const nav=ord.length>1&&i>=0?`<div class="sp-nav">${pv?`<button onclick="sellerClick(${js(pv.name)})" aria-label="Попередній продавець">‹ ${esc(pv.name)}</button>`:'<span></span>'}<small>${i+1} з ${ord.length}</small>${nx?`<button onclick="sellerClick(${js(nx.name)})" aria-label="Наступний продавець">${esc(nx.name)} ›</button>`:'<span></span>'}</div>`:'';
+      const box=document.getElementById('mobOverlay');
+      document.getElementById('mobOverlayContent').innerHTML=nav+sellerDetailHTML(s,sellers);
+      box.classList.add('visible');box.scrollTop=0;
     }
   } else {
     S.selSeller=S.selSeller===name?null:name;
@@ -6647,6 +6666,8 @@ function sellerClick(name){
   }
 }
 
+let _wasMob=isMobile();
+window.addEventListener('resize',()=>{const m=isMobile();if(m!==_wasMob){_wasMob=m;if(!m)closeMobOverlay();render();}},{passive:true});
 function closeMobOverlay(){
   const o=document.getElementById('mobOverlay');if(o)o.classList.remove('visible');
 }
