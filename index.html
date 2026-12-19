@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F1F2F4">
 <title>ДМ2 Мост-2 — Sales OS</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sales OS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1222,6 +1228,43 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
   .tm-row .tm-chip .chip-up,.tm-row .tm-chip .chip-dn,.tm-row .tm-chip .chip-mid{white-space:normal}
   .tm-row .tm-sc{grid-column:3;grid-row:1/3;align-self:center}
 }
+
+/* Підсумки року */
+.yr-wrap{max-width:1100px}
+.yr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.yr-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 2px 12px}
+.yr-title h2{font-size:20px;font-weight:700;color:var(--t1);margin:0}
+.yr-title span{font-size:13px;color:var(--t3)}
+.yr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.yr-tile{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r3);padding:16px 18px}
+.yr-tile-t{font-size:12px;font-weight:600;color:var(--t3);text-transform:uppercase;letter-spacing:.3px}
+.yr-tile-v{font-size:30px;font-weight:700;color:var(--t1);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.yr-tile-v small{font-size:14px;font-weight:600;color:var(--t3)}
+.yr-tile-s{font-size:13px;color:var(--t2);line-height:1.5}
+.yr-chart{overflow-x:auto;padding:12px 10px 6px}
+.yr-chart svg{min-width:340px;display:block}
+.yr-ax{font-size:11px;fill:var(--t3);font-family:Geologica,system-ui,sans-serif}
+.yr-val{font-size:11px;font-weight:700;font-family:Geologica,system-ui,sans-serif}
+.yr-legend{font-size:12px;color:var(--t3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.yr-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.yr-legend i.yr-plan{width:14px;height:3px;border-radius:2px;background:var(--t1)}
+.yr-legend i.yr-prev{width:14px;height:0;border-top:2px dashed var(--t3);border-radius:0}
+.yr-scroll{overflow-x:auto;padding:4px 14px 14px}
+.yr-heat{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.yr-heat th{font-weight:600;color:var(--t3);font-size:12px;padding:4px 6px;text-align:center;white-space:nowrap}
+.yr-heat tbody th{text-align:left;color:var(--t1)}
+.yr-heat .yr-c{text-align:center;padding:7px 6px;border-radius:6px;font-weight:700;min-width:44px}
+.yr-heat .yr-sub th,.yr-heat .yr-sub .yr-c{font-weight:500;color:var(--t3);font-size:12px}
+.yr-sub-t{font-size:12px;font-weight:700;color:var(--t1);padding:6px 20px 0}
+.yr-note{font-size:12px;color:var(--t3);margin:0 20px 12px;line-height:1.5}
+.yr-wrap>.yr-note{margin:4px 2px 20px}
+.yr-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;padding:14px 20px}
+.yr-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--t3);font-weight:600}
+.yr-form input,.yr-form select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--bd2);border-radius:var(--r);background:var(--bg1);color:var(--t1);min-width:120px}
+.yr-form .yr-chk{flex-direction:row;align-items:center;gap:6px;padding-bottom:10px}
+.yr-form .yr-chk input{min-width:0}
+@media (max-width:640px){.yr-tile-v{font-size:26px}.yr-scroll{padding:4px 8px 12px}}
+@media print{.yr-noprint,.hub-tabs{display:none!important}.yr-card,.yr-tile{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.yr-chart svg{max-height:none!important}.yr-tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -1230,7 +1273,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.29</div>
+    <div class="sb-tag">Sales OS · версія 5.30</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1242,6 +1285,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
     <button class="ni" data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg>KPI і якість</button>
     <button class="ni" data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg>Плани продажу</button>
     <button class="ni" data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg>Динаміка</button>
+    <button class="ni" data-v="year" onclick="go('year')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="12" height="11.5" rx="1.5"/><path d="M2 6h12M5 1v3M11 1v3"/><path d="M5 11.5V9.5M8 11.5V8M11 11.5V9"/></svg>Підсумки року</button>
     <div class="nav-group">Сервіс</div>
     <button class="ni" data-v="settings" onclick="go('settings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>Налаштування</button>
     <span id="planBadge" style="display:none"></span>
@@ -1319,6 +1363,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
       <button data-v="kpi" onclick="go('kpi')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.5"/></svg><span><b>KPI і якість</b><small>KPI · Якість · Структура · Категорії · Матриця</small></span></button>
       <button data-v="targets" onclick="go('targets')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 14V9M6 14V6M10 14V8M14 14V3"/><path d="M1.5 14.5h13"/></svg><span><b>Плани продажу</b><small>Виконання · Налаштування · Архів</small></span></button>
       <button data-v="trends" onclick="go('trends')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 13.5h13"/><path d="M2.5 10.5l3.5-3.5 3 2.5 4.5-5"/><path d="M10.5 4.5h3v3"/></svg><span><b>Динаміка</b><small>Зміни між звітами</small></span></button>
+      <button data-v="year" onclick="go('year')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="12" height="11.5" rx="1.5"/><path d="M2 6h12M5 1v3M11 1v3"/><path d="M5 11.5V9.5M8 11.5V8M11 11.5V9"/></svg><span><b>Підсумки року</b><small>Оборот і план · GFK · Локація · Квартали</small></span></button>
       <button data-v="settings" onclick="go('settings')"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg><span><b>Налаштування</b><small>Продавці · Бізнеси · Категорії АСС</small></span></button>
     </div>
     <div class="m-btn-row" style="margin-top:14px"><button class="m-btn m-btn-cancel" onclick="toggleTheme()" id="moreTheme">Темна тема</button></div>
@@ -1504,6 +1549,7 @@ const S={
 const BIZ_DEFAULT={'ДП техніка':'dpt','Краса та догляд':'dpt','Аксесуари':'acc','Посуд':'acc','Побутова хімія':'acc'};
 // Категорії аксесуарів — потрібні лише для звітів без колонки «Бізнес»
 const ACC_CATS_DEFAULT=['Навушники','Акустична система',"Миша комп'ютерна",'Миша комп.','Гарнітура комп\'ютерна','Гарнітура комп.','Ігровий маніпулятор','Клавіатура комп\'ютерна','Клавіатура','Кріплення для телевізора','Батарея мобільна','З/пристрій для мобільного пристрою','З/пристрій для моб.','Чохол для мобільного пристрою','Чохол для моб.'];
+let YR={months:{},updatedAt:0};   // підсумки року: цифри магазину по місяцях
 let CFG=null;   // налаштування: {biz,accCats,sellers:{[ім'я]:{full,color,hidden,manual}},updatedAt}
 let BIZ_GROUP={},MY_BIZ=[],ACC_CATS=new Set();
 function applySettings(){
@@ -1686,7 +1732,7 @@ function updateBackupHint(){
 // Зберігає галочки, ритм тижня і записи 1:1
 let _saveTimer=null;
 function currentState(){
-  return{checks:S.checks,rhythmChecks:S.rhythmChecks,rhythmWeek:S.rhythmWeek||getWeekKey(),meetings:M_LOGS,meetingsDone:M_DONE,goals:G_GOALS,feedbackSent:FB_SENT,fbSnap:FB_SNAP,plans:P_PLANS,coefs:P_COEFS,archive:A_ARCH,schedule:M_SCHED,settings:CFG,kudos:KUDOS,deleted:M_DELETED,updatedAt:S.stateAt||0};
+  return{checks:S.checks,rhythmChecks:S.rhythmChecks,rhythmWeek:S.rhythmWeek||getWeekKey(),meetings:M_LOGS,meetingsDone:M_DONE,goals:G_GOALS,feedbackSent:FB_SENT,fbSnap:FB_SNAP,plans:P_PLANS,coefs:P_COEFS,archive:A_ARCH,schedule:M_SCHED,settings:CFG,kudos:KUDOS,year:YR,deleted:M_DELETED,updatedAt:S.stateAt||0};
 }
 function saveState(fromUser=true){
   if(fromUser){S.stateAt=Date.now();S.dirty=true;}
@@ -1780,11 +1826,11 @@ function mergeState(a,b){
   const del=new Set(deleted),map=new Map();
   const mergeList=(x,y)=>{const map=new Map();[...(x||[]),...(y||[])].forEach(m=>{if(!m||del.has(String(m.id)))return;const k=String(m.id),o=map.get(k);if(!o||(m.updatedAt||0)>=(o.updatedAt||0))map.set(k,m);});return[...map.values()];};
   const n=(a.updatedAt||0)>=(b.updatedAt||0)?a:b;
-  return{checks:n.checks||{},rhythmChecks:n.rhythmChecks||{},rhythmWeek:n.rhythmWeek||null,meetingsDone:n.meetingsDone||{},meetings:mergeList(a.meetings,b.meetings),goals:mergeList(a.goals,b.goals),kudos:mergeList(a.kudos,b.kudos),feedbackSent:{...(a.feedbackSent||{}),...(b.feedbackSent||{}),...(n.feedbackSent||{})},fbSnap:(()=>{const o={...(a.fbSnap||{})};Object.entries(b.fbSnap||{}).forEach(([k,v])=>{if(!o[k]||(v.at||'')>(o[k].at||''))o[k]=v;});return o;})(),plans:mergePlans(a.plans,b.plans),coefs:((a.coefs||{}).updatedAt||0)>=((b.coefs||{}).updatedAt||0)?(a.coefs||b.coefs||null):b.coefs,archive:mergeArchive(a.archive,b.archive),schedule:(((a.schedule||{}).updatedAt||0)>=((b.schedule||{}).updatedAt||0)?a.schedule:b.schedule)||null,settings:(((a.settings||{}).updatedAt||0)>=((b.settings||{}).updatedAt||0)?a.settings:b.settings)||null,deleted,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+  return{checks:n.checks||{},rhythmChecks:n.rhythmChecks||{},rhythmWeek:n.rhythmWeek||null,meetingsDone:n.meetingsDone||{},meetings:mergeList(a.meetings,b.meetings),goals:mergeList(a.goals,b.goals),kudos:mergeList(a.kudos,b.kudos),year:mergeYear(a.year,b.year),feedbackSent:{...(a.feedbackSent||{}),...(b.feedbackSent||{}),...(n.feedbackSent||{})},fbSnap:(()=>{const o={...(a.fbSnap||{})};Object.entries(b.fbSnap||{}).forEach(([k,v])=>{if(!o[k]||(v.at||'')>(o[k].at||''))o[k]=v;});return o;})(),plans:mergePlans(a.plans,b.plans),coefs:((a.coefs||{}).updatedAt||0)>=((b.coefs||{}).updatedAt||0)?(a.coefs||b.coefs||null):b.coefs,archive:mergeArchive(a.archive,b.archive),schedule:(((a.schedule||{}).updatedAt||0)>=((b.schedule||{}).updatedAt||0)?a.schedule:b.schedule)||null,settings:(((a.settings||{}).updatedAt||0)>=((b.settings||{}).updatedAt||0)?a.settings:b.settings)||null,deleted,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
 }
 function applyState(st){
   S.checks=st.checks||{};S.rhythmChecks=st.rhythmChecks||{};S.rhythmWeek=st.rhythmWeek||S.rhythmWeek;
-  M_LOGS=st.meetings||[];M_DONE=st.meetingsDone||{};M_DELETED=st.deleted||[];FB_SENT=st.feedbackSent||{};FB_SNAP=st.fbSnap||{};G_GOALS=st.goals||[];KUDOS=st.kudos||[];P_PLANS=st.plans||{};P_COEFS=st.coefs||null;A_ARCH=mergeArchive(A_ARCH,st.archive);M_SCHED=st.schedule||M_SCHED;if(st.settings&&(!CFG||(st.settings.updatedAt||0)>=(CFG.updatedAt||0))){CFG=st.settings;applySettings();}S.stateAt=st.updatedAt||0;
+  M_LOGS=st.meetings||[];M_DONE=st.meetingsDone||{};M_DELETED=st.deleted||[];FB_SENT=st.feedbackSent||{};FB_SNAP=st.fbSnap||{};G_GOALS=st.goals||[];KUDOS=st.kudos||[];if(st.year)YR=mergeYear(YR,st.year);P_PLANS=st.plans||{};P_COEFS=st.coefs||null;A_ARCH=mergeArchive(A_ARCH,st.archive);M_SCHED=st.schedule||M_SCHED;if(st.settings&&(!CFG||(st.settings.updatedAt||0)>=(CFG.updatedAt||0))){CFG=st.settings;applySettings();}S.stateAt=st.updatedAt||0;
 }
 let _pushTimer=null,_pulling=false;
 function schedulePush(){if(!syncCfg())return;clearTimeout(_pushTimer);_pushTimer=setTimeout(pushState,1500);}
@@ -1883,6 +1929,7 @@ function applyData(d){
   M_DELETED=st.deleted||[];
   G_GOALS=Array.isArray(st.goals)?st.goals:[];
   KUDOS=Array.isArray(st.kudos)?st.kudos:[];
+  YR=st.year&&st.year.months?st.year:{months:{},updatedAt:0};
   FB_SENT=st.feedbackSent||{};
   FB_SNAP=st.fbSnap||{};
   P_PLANS=st.plans&&typeof st.plans==='object'?st.plans:{};
@@ -4422,6 +4469,294 @@ function renderSettings(){
   return`<div class="cfg-wrap">${sellersCard}${renderPhrasesCard()}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
 }
 
+// ═══ ПІДСУМКИ РОКУ: цифри магазину по місяцях (оборот і план, GFK, локація, ДП+АСС проти середнього) ═══
+// Стан: YR={months:{'2026-01':{...}},updatedAt}. Поля місяця (гривні — цілі числа, частки — відсотки):
+// ttl/ttlP — виторг TTL факт/план; onl — інтернет Pick-Up; dpt/dptP — ДП техніка; acc/accP — АСС+Home; srv/srvP — сервіси;
+// gfk — частка GFK ДМ2, gfkBest — кращий інший магазин Comfy у Дніпрі, gfkBiz — частки GFK по бізнесах;
+// loc — частка в локації, locFox — з вересня 2026 рахується лише проти Foxtrot; dpa/dpaAvg — ДП+АСС магазину і середнього магазину;
+// partial/asOf — місяць ще йде; approx — число виведене з квартальних підсумків.
+const YR_STORE_RX=/Мост-2|ДМ2/i;
+const YR_MON=['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру'];
+const YR_GFK_BIZ=['Инн и Телеком','ENT + КТ','КБТ','МБТ','АВ','ACC','Краса та догляд'];
+// 2026: «Виконання плану по магазинах» (12 місяців), «GFK Дніпро 2026» (січ–жов), «локація центр», «Продажі за категоріями у розрізі магазинів»
+const YR_SEED=(()=>{
+  const plan={ // ttl,ttlP,onl,dpt,dptP,acc,accP,srv,srvP
+    '01':[47953317,42924724,15606840,7468424,7008990,6002521,4932779,1404465,1421338],
+    '02':[45021594,40215270,13546834,7136809,6835526,6048531,4953883,1385123,1200107],
+    '03':[61617833,50178091,19566158,10288085,9098899,6583466,6103930,1827227,1498270],
+    '04':[44493395,51700705,13117427,8515216,8543398,5130589,5175364,1135734,1634355],
+    '05':[56709829,48950894,16327799,8749795,9463550,6185213,5758183,1880056,1323038],
+    '06':[57992099,59092706,17297271,9493261,8301656,5931802,6305255,1660359,2006047],
+    '07':[59378704,59741221,15781125,9094769,9917650,6560186,6509188,1704187,1700584],
+    '08':[74338045,69892181,20444498,11430760,9269642,7004983,8114672,2768137,2103029],
+    '09':[65027976,71683323,23334350,8278552,10786527,5394544,7214253,2040996,2140373],
+    '10':[73750854,74293246,23361908,8718183,9255236,6207226,6071304,2207263,2134349],
+    '11':[83782697,117927557,27816924,9825024,15108028,7546347,7942135,2429039,3215732],
+    '12':[37216662,105826695,12068062,5218492,12765281,4311992,11077471,1076849,2739125]};
+  const gfk=[7.5,8.1,8.6,7.5,8.5,8.6,9.0,10.0,10.0,10.7],best=[12.2,11.5,11.6,11.4,12.3,11.9,13.3,10.5,7.2,7.5];
+  const biz=[[5.7,7.7,8.3,7.3,7.8,8.8,8.7,10.4,11.0,11.2],[9.6,7.2,10.2,8.6,10.2,8.9,10.6,12.1,11.6,12.6],[4.9,7.2,5.8,5.0,6.7,5.8,6.5,5.8,5.7,7.1],
+    [10.2,10.0,9.9,8.5,10.6,10.8,10.0,11.6,10.2,11.2],[6.6,7.0,7.9,5.8,6.8,7.1,9.3,7.4,8.8,9.2],[8.4,9.7,9.1,8.3,8.9,10.1,9.2,9.5,9.4,8.7],[13.3,16.7,13.8,17.2,14.1,16.4,16.2,17.4,14.7,17.3]];
+  const loc=[62.2,60.2,61.4,59.7,62.0,58.5,59.8,60.4,71.9,74.7,69.5,67.8];
+  const dpa=[[12616654,11806000],[12111392,11410818],[15675788,13706864],[12696696,11767043],[13665466,12697125],[14317518,12243365],
+    [14494363,12780169],[17380043,14939369],[12626000,10681000,1],[13921000,11902000,1],[16878943,17198441],[9269126,9096358]];
+  const o={};
+  Object.keys(plan).sort().forEach((m,i)=>{const v=plan[m];
+    const r={ttl:v[0],ttlP:v[1],onl:v[2],dpt:v[3],dptP:v[4],acc:v[5],accP:v[6],srv:v[7],srvP:v[8],loc:loc[i],locFox:i>=8,dpa:dpa[i][0],dpaAvg:dpa[i][1]};
+    if(dpa[i][2])r.approx=['dpa'];
+    if(i<10){r.gfk=gfk[i];r.gfkBest=best[i];r.gfkBiz={};YR_GFK_BIZ.forEach((b,j)=>r.gfkBiz[b]=biz[j][i]);}
+    if(i===8)r.locNote='у таблиці «локація центр» внесено не всі дні';
+    if(i===11){r.partial=true;r.asOf='18.12.2026';}
+    o['2026-'+m]=r;});
+  return o;})();
+
+function yrAll(){
+  const o={};
+  Object.entries(YR_SEED).forEach(([k,v])=>o[k]={...v});
+  Object.entries((YR&&YR.months)||{}).forEach(([k,v])=>{o[k]={...(o[k]||{}),...v};if(v.gfkBiz)o[k].gfkBiz={...((o[k]||{}).gfkBiz||{}),...v.gfkBiz};});
+  return o;
+}
+function yrPut(mk,fields){
+  if(!/^\d{4}-\d{2}$/.test(mk))return;
+  const cur=(YR.months[mk])||{};
+  YR.months[mk]={...cur,...fields,at:Date.now()};
+  YR.updatedAt=Date.now();saveState();
+}
+function mergeYear(a,b){
+  a=a||{};b=b||{};const o={};
+  new Set([...Object.keys(a.months||{}),...Object.keys(b.months||{})]).forEach(k=>{
+    const x=(a.months||{})[k],y=(b.months||{})[k];
+    if(!x||!y){o[k]=x||y;return;}
+    const[old,nw]=(x.at||0)<=(y.at||0)?[x,y]:[y,x];
+    o[k]={...old,...nw,gfkBiz:{...(old.gfkBiz||{}),...(nw.gfkBiz||{})}};});
+  return{months:o,updatedAt:Math.max(a.updatedAt||0,b.updatedAt||0)};
+}
+
+// ── Розбір файлів: «Виконання плану по магазинах», «GFK Дніпро», повний місяць «Продажі за категоріями»
+const yrNum=v=>{if(typeof v==='number')return v;const s=String(v==null?'':v).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%','');const n=parseFloat(s);return isFinite(n)?n:null;};
+function yrRows(buf){const wb=XLSX.read(buf,{type:'array'});return wb.SheetNames.map(n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}));}
+function parseStorePlanFile(buf){
+  const sheets=yrRows(buf);
+  for(const rows of sheets){
+    const flat=rows.slice(0,8).map(r=>r.join(' ')).join(' ');
+    if(!/Виконання плану по магазинах/i.test(flat))continue;
+    const pm=flat.match(/з\s*(\d{2})\.(\d{2})\.(\d{4})\s*по\s*(\d{2})\.(\d{2})\.(\d{4})/);
+    if(!pm)continue;
+    const mk=pm[3]+'-'+pm[2],last=new Date(+pm[6],+pm[5],0).getDate();
+    const hdr=rows.findIndex(r=>r.some(c=>String(c).trim()==='Показник'));
+    if(hdr<0)continue;
+    const H=rows[hdr].map(c=>String(c).trim()),iS=H.indexOf('Магазин'),iP=H.indexOf('Показник'),iF=H.indexOf('Факт',iP);
+    const body=rows.slice(hdr+1).filter(r=>String(r[iP]||'').trim());
+    const stores=[...new Set(body.map(r=>String(r[iS]||'').trim()))];
+    const store=stores.find(s=>YR_STORE_RX.test(s))||stores[0];
+    const get=re=>{const r=body.find(x=>String(x[iS]).trim()===store&&re.test(String(x[iP]).trim()));return r?[yrNum(r[iF]),yrNum(r[iF+1]),yrNum(r[iF+6])]:null;};
+    const ttl=get(/^Виторг TTL/i),dpt=get(/ДП техн/i),acc=get(/Aкс \+ Home$|Акс \+ Home$/i),srv=get(/Сер TLL|Сер TTL/i);
+    if(!ttl)continue;
+    const f={ttl:ttl[0],ttlP:ttl[1]};
+    if(ttl[2]!=null)f.onl=ttl[2];
+    if(dpt){f.dpt=dpt[0];f.dptP=dpt[1];}
+    if(acc){f.acc=acc[0];f.accP=acc[1];}
+    if(srv){f.srv=srv[0];f.srvP=srv[1];}
+    const today=new Date(),y=+pm[3],m=+pm[2];
+    if(today.getFullYear()===y&&today.getMonth()+1===m&&today.getDate()<last){f.partial=true;f.asOf=today.toLocaleDateString('uk-UA');}
+    else{f.partial=false;f.asOf=null;}
+    return{type:'plan',months:{[mk]:f},store};
+  }
+  return null;
+}
+function parseGfkFile(buf){
+  const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+  const mk=t=>{const m=String(t).trim().toLowerCase().match(/^([a-z]{3})(\d{2})$/);return m&&MON[m[1]]?`20${m[2]}-${String(MON[m[1]]).padStart(2,'0')}`:null;};
+  const out={};let found=false;
+  for(const rows of yrRows(buf)){
+    let mode=null,cols=null;
+    for(const r of rows){
+      const c0=String(r[0]||'').trim(),c1=String(r[1]||'').trim();
+      if(/НаименованиеСклада/i.test(c0)){
+        const biz=/Бизнес/i.test(c1);const start=biz?2:1;
+        cols=r.map((c,i)=>i>=start?mk(c):null);mode=cols.some(Boolean)?(biz?'biz':'store'):null;continue;}
+      if(!mode||!c0)continue;
+      if(/^Дніпро$/i.test(c0))continue;
+      const isUs=YR_STORE_RX.test(c0);
+      if(mode==='store'){
+        cols.forEach((k,i)=>{if(!k)return;const v=yrNum(r[i]);if(v==null)return;out[k]=out[k]||{};
+          if(isUs){out[k].gfk=v;found=true;}else out[k].gfkBest=Math.max(out[k].gfkBest||0,v);});
+      }else if(mode==='biz'&&isUs&&c1&&!/TOTAL/i.test(c1)){
+        cols.forEach((k,i)=>{if(!k)return;const v=yrNum(r[i]);if(v==null)return;out[k]=out[k]||{};(out[k].gfkBiz=out[k].gfkBiz||{})[c1]=v;});
+      }
+    }
+  }
+  Object.keys(out).forEach(k=>{if(out[k].gfk==null){delete out[k].gfkBest;if(!out[k].gfkBiz)delete out[k];}});
+  return found?{type:'gfk',months:out}:null;
+}
+function yrFromFile(buf){
+  let r=null;
+  try{r=parseStorePlanFile(buf);}catch(e){r=null;}
+  if(!r)try{r=parseGfkFile(buf);}catch(e){r=null;}
+  if(!r)return null;
+  Object.entries(r.months).forEach(([k,f])=>yrPut(k,f));
+  const ks=Object.keys(r.months).sort();
+  return{type:r.type,months:ks};
+}
+// Повний місяць звіту «Продажі за категоріями»: ДП+АСС магазину проти середнього магазину
+function yrFromMain(m){
+  const pr=m&&periodRange(m.period);
+  if(!pr||pr.kind!=='month'||!m.store||!m.store.bench)return;
+  yrPut(monthKeyOf(pr.to),{dpa:Math.round(m.store.rev),dpaAvg:Math.round(m.store.bench),approx:[]});
+}
+
+// ── Малювання
+const yrPct=v=>v==null?'—':(Math.round(v*1000)/10).toString().replace('.',',')+'%';
+const yrPp=v=>v==null?'—':(v>0?'+':'')+(Math.round(v*10)/10).toString().replace('.',',');
+const yrMln=v=>v==null?'—':(Math.round(v/1e5)/10).toString().replace('.',',');
+const yrExecCol=v=>v==null?'var(--t3)':v>=1?'var(--green)':v>=.95?'var(--amber)':'var(--red)';
+function yrSvg(W,Hh,inner,label){return`<div class="yr-chart"><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${esc(label)}" style="max-height:260px">${inner}</svg></div>`;}
+// Лінії по місяцях: series=[{vals,color,label,dash,width}], vals — числа або null (розрив лінії)
+function yrLines(ms,series,{fmtV,min,max,label,breakAt}){
+  const W=Math.max(340,ms.length*58),Hh=210,pl=34,pr=14,pt=18,pb=26;
+  const all=series.flatMap(s=>s.vals).filter(v=>v!=null);
+  let lo=min!=null?min:Math.min(...all),hi=max!=null?max:Math.max(...all);if(hi-lo<1){hi+=.5;lo-=.5;}
+  const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+  const X=i=>pl+(ms.length<2?(W-pl-pr)/2:i*(W-pl-pr)/(ms.length-1)),Y=v=>pt+(1-(v-lo)/(hi-lo))*(Hh-pt-pb);
+  const grid=[0,.5,1].map(t=>{const v=lo+(hi-lo)*t;return`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--bd)"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" class="yr-ax">${fmtV(v)}</text>`;}).join('');
+  const xl=ms.map((m,i)=>`<text x="${X(i)}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text>`).join('');
+  const brk=breakAt!=null&&breakAt>0?`<line x1="${(X(breakAt-1)+X(breakAt))/2}" x2="${(X(breakAt-1)+X(breakAt))/2}" y1="${pt-8}" y2="${Hh-pb}" stroke="var(--bd3)" stroke-dasharray="3 3"/>`:'';
+  const lines=series.map(s=>{
+    let d='',pen=false;
+    s.vals.forEach((v,i)=>{if(v==null||(breakAt!=null&&i===breakAt)){pen=false;}if(v==null)return;d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true;});
+    const dots=s.vals.map((v,i)=>v==null?'':`<g><title>${esc(s.label)} · ${YR_MON[+ms[i].slice(5)-1]}: ${fmtV(v)}</title><circle cx="${X(i)}" cy="${Y(v)}" r="${s.width>2?4:3}" fill="${s.color}" stroke="var(--bg2)" stroke-width="1.5"/></g>`).join('');
+    const lastI=s.vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();
+    const tag=s.tag&&lastI!=null?`<text x="${X(lastI)}" y="${Y(s.vals[lastI])-9}" text-anchor="middle" class="yr-val" fill="${s.color}">${fmtV(s.vals[lastI])}</text>`:'';
+    return`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>${dots}${tag}`;}).join('');
+  return yrSvg(W,Hh,grid+brk+lines+xl,label);
+}
+// Оборот: стовпчики факту + риска плану (+ тонка лінія минулого року)
+function yrTurnover(ms,D,prev,prevY){
+  const W=Math.max(340,ms.length*58),Hh=230,pl=34,pr=10,pt=26,pb=26,step=(W-pl-pr)/ms.length,bw=Math.min(34,step*.56);
+  const hi=Math.max(...ms.map(m=>Math.max(D[m].ttl||0,D[m].ttlP||0,(prev[m]||{}).ttl||0)),1)*1.08;
+  const Y=v=>pt+(1-v/hi)*(Hh-pt-pb),cx=i=>pl+step*i+step/2;
+  const grid=[0,.5,1].map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(hi*t)}" y2="${Y(hi*t)}" stroke="var(--bd)"/><text x="${pl-6}" y="${Y(hi*t)+3}" text-anchor="end" class="yr-ax">${Math.round(hi*t/1e6)}</text>`).join('');
+  const bars=ms.map((m,i)=>{const r=D[m],ex=r.ttlP?r.ttl/r.ttlP:null,x=cx(i)-bw/2,y=Y(r.ttl||0);
+    const col=r.partial?'var(--bd3)':ex==null?'var(--blue-bd)':ex>=1?'var(--blue-bd)':'var(--amber-bd)';
+    const tip=`${YR_MON[+m.slice(5)-1]} ${m.slice(0,4)}${r.partial?` (на ${r.asOf})`:''}\nФакт: ${yrMln(r.ttl)} млн\nПлан: ${yrMln(r.ttlP)} млн\nВиконання: ${yrPct(ex)}`;
+    return`<g><title>${esc(tip)}</title><rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2,Hh-pb-y)}" rx="4" fill="${col}"/>
+      ${r.ttlP?`<line x1="${x-5}" x2="${x+bw+5}" y1="${Y(r.ttlP)}" y2="${Y(r.ttlP)}" stroke="var(--t1)" stroke-width="2.5" stroke-linecap="round"/>`:''}
+      <text x="${cx(i)}" y="${Math.min(y,Y(r.ttlP||0))-7}" text-anchor="middle" class="yr-val" fill="${r.partial?'var(--t3)':yrExecCol(ex)}">${r.partial?'…':ex!=null?Math.round(ex*100)+'%':''}</text>
+      <text x="${cx(i)}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text></g>`;}).join('');
+  const pv=ms.map((m,i)=>(prev[m]||{}).ttl!=null?[cx(i),Y(prev[m].ttl)]:null);
+  const pl2=pv.some(Boolean)?`<path d="${pv.map((p,i)=>p?(i&&pv[i-1]?'L':'M')+p[0]+','+p[1]:'').join('')}" fill="none" stroke="var(--t3)" stroke-width="1.5" stroke-dasharray="4 3"/>${pv.map((p,i)=>p?`<g><title>${prevY} · ${YR_MON[+ms[i].slice(5)-1]}: ${yrMln(prev[ms[i]].ttl)} млн</title><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--t3)"/></g>`:'').join('')}`:'';
+  return yrSvg(W,Hh,grid+bars+pl2,'Оборот магазину проти плану по місяцях');
+}
+function yrDiverge(ms,vals,label){
+  const W=Math.max(340,ms.length*58),Hh=190,pl=34,pr=10,pt=20,pb=26,step=(W-pl-pr)/ms.length,bw=Math.min(30,step*.5);
+  const vs=vals.filter(v=>v!=null),hi=Math.max(3,...vs)*1.15,lo=Math.min(-3,...vs)*1.3;
+  const Y=v=>pt+(1-(v-lo)/(hi-lo))*(Hh-pt-pb),z=Y(0);
+  const bars=ms.map((m,i)=>{const v=vals[i],cx=pl+step*i+step/2;if(v==null)return`<text x="${cx}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text>`;
+    const y=Y(v),col=v>=0?'var(--blue-bd)':'var(--red)';
+    return`<g><title>${YR_MON[+m.slice(5)-1]}: ${yrPp(v)}% до середнього магазину</title><rect x="${cx-bw/2}" y="${Math.min(y,z)}" width="${bw}" height="${Math.max(2,Math.abs(z-y))}" rx="3" fill="${col}" opacity=".9"/>
+      <text x="${cx}" y="${v>=0?y-6:y+13}" text-anchor="middle" class="yr-val" fill="${v>=0?'var(--green)':'var(--red)'}">${yrPp(v)}</text>
+      <text x="${cx}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text></g>`;}).join('');
+  return yrSvg(W,Hh,`<line x1="${pl}" x2="${W-pr}" y1="${z}" y2="${z}" stroke="var(--bd3)"/><text x="${pl-6}" y="${z+3}" text-anchor="end" class="yr-ax">0</text>`+bars,label);
+}
+function yrSum(ms,D,k){let s=0,n=0;ms.forEach(m=>{const v=D[m][k];if(v!=null){s+=v;n++;}});return n?s:null;}
+function yrPeriodMonths(D,year,per){
+  const ms=Object.keys(D).filter(k=>k.startsWith(year+'-')).sort();
+  if(per==='year')return ms;
+  const q=+per.slice(1);return ms.filter(k=>Math.ceil(+k.slice(5)/3)===q);
+}
+function renderYear(){
+  const D=yrAll(),years=[...new Set(Object.keys(D).map(k=>k.slice(0,4)))].sort();
+  if(!years.length)return`<div class="empty">Немає даних. Завантаж «Виконання плану по магазинах».</div>`;
+  const year=years.includes(S.yrYear)?S.yrYear:years[years.length-1];
+  const allMs=yrPeriodMonths(D,year,'year');
+  const qs=['Q1','Q2','Q3','Q4'].filter(q=>allMs.some(k=>Math.ceil(+k.slice(5)/3)===+q[1]));
+  const per=S.yrPer&&(S.yrPer==='year'||qs.includes(S.yrPer))?S.yrPer:'year';
+  const ms=yrPeriodMonths(D,year,per);
+  const prevY=String(+year-1),prev={};ms.forEach(m=>{const pk=prevY+m.slice(4);if(D[pk])prev[m]=D[pk];});
+  const hasPrev=Object.keys(prev).length>0;
+  const done=ms.filter(m=>!D[m].partial);
+  const perLbl=per==='year'?`${year} рік`:`${per} ${year}`;
+  // Плитки
+  const ttl=yrSum(ms,D,'ttl'),ttlPd=yrSum(done,D,'ttlP'),ttlD=yrSum(done,D,'ttl');
+  const exec=ttlPd?ttlD/ttlPd:null;
+  const prevTtl=hasPrev?ms.reduce((a,m)=>a+((prev[m]||{}).ttl||0),0):null;
+  const yoy=prevTtl?ttl/prevTtl-1:null;
+  const best=ms.reduce((b,m)=>!D[m].partial&&(!b||(D[m].ttl||0)>(D[b].ttl||0))?m:b,null);
+  const gfkMs=ms.filter(m=>D[m].gfk!=null),g0=gfkMs.length?D[gfkMs[0]].gfk:null,g1=gfkMs.length?D[gfkMs[gfkMs.length-1]].gfk:null;
+  const dpaMs=done.filter(m=>D[m].dpa&&D[m].dpaAvg),dpa=yrSum(dpaMs,D,'dpa'),dpaAvg=yrSum(dpaMs,D,'dpaAvg');
+  const dpaVs=dpa&&dpaAvg?dpa/dpaAvg-1:null,dpaUp=dpaMs.filter(m=>D[m].dpa>D[m].dpaAvg).length;
+  const lastM=ms[ms.length-1],partNote=lastM&&D[lastM].partial?`${YR_MON[+lastM.slice(5)-1]} — на ${D[lastM].asOf}, у виконання плану не входить`:'';
+  const tile=(t,v,sub,col)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v"${col?` style="color:${col}"`:''}>${v}</div><div class="yr-tile-s">${sub}</div></div>`;
+  const tiles=`<div class="yr-tiles">
+    ${tile('Оборот',`${yrMln(ttl)} <small>млн ₴</small>`,`план виконано на <b style="color:${yrExecCol(exec)}">${yrPct(exec)}</b>${yoy!=null?` · до ${prevY}: <b style="color:${yoy>=0?'var(--green)':'var(--red)'}">${yoy>=0?'+':''}${yrPct(yoy)}</b>`:''}${best?`<br>кращий місяць: ${YR_MON[+best.slice(5)-1].toLowerCase()}, ${yrMln(D[best].ttl)} млн`:''}`)}
+    ${tile('Частка GFK',g1!=null?String(g1).replace('.',',')+'%':'—',g1!=null&&gfkMs.length>1?`${YR_MON[+gfkMs[0].slice(5)-1].toLowerCase()} ${String(g0).replace('.',',')}% → ${YR_MON[+gfkMs[gfkMs.length-1].slice(5)-1].toLowerCase()} ${String(g1).replace('.',',')}% · <b style="color:${g1>=g0?'var(--green)':'var(--red)'}">${yrPp(g1-g0)} п.п.</b>`:'GFK за період ще немає',g1!=null?'var(--t1)':'var(--t3)')}
+    ${tile('ДП + АСС проти середнього',dpaVs!=null?`${dpaVs>=0?'+':''}${yrPct(dpaVs)}`:'—',dpaVs!=null?`${yrMln(dpa)} млн проти ${yrMln(dpaAvg)} млн · вище середнього ${dpaUp} з ${dpaMs.length} міс.`:'немає звітів за повні місяці',dpaVs==null?'var(--t3)':dpaVs>=0?'var(--green)':'var(--red)')}
+  </div>`;
+  // Виконання плану по напрямках — теплова таблиця
+  const dirs=[['ttl','Оборот'],['dpt','ДП техніка'],['acc','АСС + Home'],['srv','Сервіси']];
+  const cell=(f,p,part)=>{if(!f||!p)return'<td class="yr-c">—</td>';const e=f/p;const bg=part?'transparent':e>=1.05?'var(--green-bg)':e>=1?'var(--blue-bg)':e>=.95?'var(--amber-bg)':'var(--red-bg)';
+    return`<td class="yr-c" style="background:${bg};color:${part?'var(--t3)':yrExecCol(e)}" title="${yrMln(f)} млн з ${yrMln(p)} млн">${Math.round(e*100)}%</td>`;};
+  const heat=`<div class="yr-scroll"><table class="yr-heat"><thead><tr><th></th>${ms.map(m=>`<th>${YR_MON[+m.slice(5)-1]}${D[m].partial?'*':''}</th>`).join('')}<th>${per==='year'?'Рік':per}</th></tr></thead><tbody>
+    ${dirs.map(([k,l])=>`<tr><th>${l}</th>${ms.map(m=>cell(D[m][k],D[m][k+'P'],D[m].partial)).join('')}${cell(yrSum(done,D,k),yrSum(done,D,k+'P'))}</tr>`).join('')}
+    <tr class="yr-sub"><th>Частка АСС+Home в обороті</th>${ms.map(m=>`<td class="yr-c">${D[m].acc&&D[m].ttl?yrPct(D[m].acc/D[m].ttl):'—'}</td>`).join('')}<td class="yr-c">${yrSum(done,D,'acc')&&ttlD?yrPct(yrSum(done,D,'acc')/ttlD):'—'}</td></tr>
+    <tr class="yr-sub"><th>Частка інтернет Pick-Up</th>${ms.map(m=>`<td class="yr-c">${D[m].onl&&D[m].ttl?yrPct(D[m].onl/D[m].ttl):'—'}</td>`).join('')}<td class="yr-c">${yrSum(done,D,'onl')&&ttlD?yrPct(yrSum(done,D,'onl')/ttlD):'—'}</td></tr>
+  </tbody></table></div>`;
+  // GFK
+  const gfkCard=gfkMs.length?`<div class="card yr-card"><div class="card-h"><span class="card-t">Частка ринку GFK</span><span class="yr-legend"><i style="background:var(--blue-bd)"></i>ДМ2 <i style="background:var(--t3)"></i>кращий інший магазин Comfy у Дніпрі</span></div>
+    ${yrLines(ms,[{vals:ms.map(m=>D[m].gfkBest==null?null:D[m].gfkBest),color:'var(--t3)',label:'Кращий інший магазин',dash:'4 3',width:1.5},{vals:ms.map(m=>D[m].gfk==null?null:D[m].gfk),color:'var(--blue-bd)',label:'ДМ2',width:3,tag:true}],{fmtV:v=>(Math.round(v*10)/10).toString().replace('.',',')+'%',label:'Частка GFK по місяцях'})}
+    ${yrGfkBiz(ms,D)}</div>`:'';
+  // Локація
+  const locMs=ms.filter(m=>D[m].loc!=null);
+  const brk=ms.findIndex((m,i)=>i>0&&D[m].locFox&&!D[ms[i-1]].locFox);
+  const locCard=locMs.length?`<div class="card yr-card"><div class="card-h"><span class="card-t">Частка М2 в локації центр</span><span class="yr-legend">${brk>0?'до риски: проти М1 і Foxtrot · після: лише проти Foxtrot':ms.some(m=>D[m].locFox)?'проти Foxtrot':'проти М1 і Foxtrot'}</span></div>
+    ${yrLines(ms,[{vals:ms.map(m=>D[m].loc==null?null:D[m].loc),color:'var(--blue-bd)',label:'Частка М2',width:3,tag:true}],{fmtV:v=>(Math.round(v*10)/10).toString().replace('.',',')+'%',label:'Частка в локації по місяцях',breakAt:brk>0?brk:null})}
+    ${ms.filter(m=>D[m].locNote).map(m=>`<p class="yr-note">${YR_MON[+m.slice(5)-1]}: ${esc(D[m].locNote)}.</p>`).join('')}</div>`:'';
+  // ДП+АСС проти середнього
+  const dpaCard=ms.some(m=>D[m].dpa&&D[m].dpaAvg)?`<div class="card yr-card"><div class="card-h"><span class="card-t">ДП + АСС проти середнього магазину</span><span class="yr-legend">% різниці виторгу</span></div>
+    ${yrDiverge(ms,ms.map(m=>D[m].dpa&&D[m].dpaAvg?(D[m].dpa/D[m].dpaAvg-1)*100:null),'ДП і АСС проти середнього магазину')}
+    ${ms.some(m=>(D[m].approx||[]).includes('dpa'))?`<p class="yr-note">${ms.filter(m=>(D[m].approx||[]).includes('dpa')).map(m=>YR_MON[+m.slice(5)-1]).join(', ')}: пораховано з квартальних підсумків, файл за ці місяці не читається. Завантаж «Продажі за категоріями» за ці місяці, і цифри уточняться.</p>`:''}</div>`:'';
+  const pills=(arr,cur,key)=>arr.map(([v,l])=>`<button class="pill${v===cur?' on':''}" onclick="S.${key}=${js(v)};render()">${l}</button>`).join('');
+  const head=`<div class="yr-top yr-noprint"><div class="pills" style="margin:0">${years.length>1?pills(years.map(y=>[y,y]),year,'yrYear')+'<span style="width:14px"></span>':''}${pills([['year','Рік'],...qs.map(q=>[q,q])],per,'yrPer')}</div>
+    <div class="pills" style="margin:0"><button class="pill" onclick="S.yrEdit=!S.yrEdit;render()">✎ Внести місяць</button></div></div>`;
+  return`<div class="yr-wrap">${head}${S.yrEdit?yrEditForm(D):''}
+    <div class="yr-title"><h2>Підсумки: ${perLbl}</h2><span>ДМ2 (Мост-2)${partNote?' · '+partNote:''}</span></div>
+    ${tiles}
+    <div class="card yr-card"><div class="card-h"><span class="card-t">Оборот і план по місяцях, млн ₴</span><span class="yr-legend"><i style="background:var(--blue-bd)"></i>план виконано <i style="background:var(--amber-bd)"></i>не виконано <i class="yr-plan"></i>план${hasPrev?` <i class="yr-prev"></i>${prevY}`:''}</span></div>${yrTurnover(ms,D,prev,prevY)}</div>
+    <div class="card yr-card"><div class="card-h"><span class="card-t">Виконання плану по напрямках</span><span class="yr-legend">${D[lastM]&&D[lastM].partial?'* місяць ще йде':''}</span></div>${heat}</div>
+    ${gfkCard}${locCard}${dpaCard}
+    <p class="yr-note">Джерела: «Виконання плану по магазинах», «GFK Дніпро», таблиця «локація центр», «Продажі за категоріями у розрізі магазинів». Нові місяці додаються самі, коли завантажуєш ці файли через «Завантажити звіт»; GFK і локацію можна внести вручну кнопкою «✎ Внести місяць».</p>
+  </div>`;
+}
+function yrGfkBiz(ms,D){
+  const biz=[...new Set(ms.flatMap(m=>Object.keys(D[m].gfkBiz||{})))];
+  const gm=ms.filter(m=>D[m].gfkBiz);
+  if(!biz.length||!gm.length)return'';
+  const all=gm.flatMap(m=>biz.map(b=>D[m].gfkBiz[b])).filter(v=>v!=null),hi=Math.max(...all),lo=Math.min(...all);
+  const c=v=>{if(v==null)return'<td class="yr-c">—</td>';const t=(v-lo)/((hi-lo)||1);return`<td class="yr-c" style="background:color-mix(in srgb,var(--blue-bd) ${Math.round(8+t*42)}%,transparent)">${String(v).replace('.',',')}</td>`;};
+  return`<div class="yr-sub-t">По бізнесах, %</div><div class="yr-scroll"><table class="yr-heat"><thead><tr><th></th>${gm.map(m=>`<th>${YR_MON[+m.slice(5)-1]}</th>`).join('')}<th>Зміна</th></tr></thead><tbody>
+    ${biz.map(b=>{const f=D[gm[0]].gfkBiz[b],l=D[gm[gm.length-1]].gfkBiz[b];return`<tr><th>${esc(b)}</th>${gm.map(m=>c(D[m].gfkBiz[b])).join('')}<td class="yr-c" style="color:${l>=f?'var(--green)':'var(--red)'};font-weight:700">${f!=null&&l!=null?yrPp(l-f):'—'}</td></tr>`;}).join('')}
+  </tbody></table></div>`;
+}
+function yrEditForm(D){
+  const now=new Date(),def=S.yrEditM||monthKeyOf(new Date(now.getFullYear(),now.getMonth()-1,1));
+  const opts=[];for(let i=0;i<15;i++){const d=new Date(now.getFullYear(),now.getMonth()-i,1),k=monthKeyOf(d);opts.push(`<option value="${k}"${k===def?' selected':''}>${monthLabel(k)}</option>`);}
+  const r=D[def]||{},v=x=>x==null?'':String(x).replace('.',',');
+  return`<div class="card yr-card yr-noprint"><div class="card-h"><span class="card-t">Внести дані місяця</span></div><div class="yr-form">
+    <label>Місяць<select id="yrM" onchange="S.yrEditM=this.value;render()">${opts.join('')}</select></label>
+    <label>Частка GFK ДМ2, %<input id="yrGfk" inputmode="decimal" value="${v(r.gfk)}" placeholder="10,7"></label>
+    <label>Кращий інший магазин GFK, %<input id="yrGfkB" inputmode="decimal" value="${v(r.gfkBest)}" placeholder="7,5"></label>
+    <label>Частка в локації, %<input id="yrLoc" inputmode="decimal" value="${v(r.loc)}" placeholder="69,5"></label>
+    <label class="yr-chk"><input type="checkbox" id="yrFox"${r.locFox!==false?' checked':''}> локація: лише проти Foxtrot</label>
+    <button class="btn-tag" onclick="yrSaveForm()">Зберегти</button>
+    <p class="yr-note" style="flex-basis:100%">Оборот, план, ДПТ, АСС і сервіси підтягуються самі з файлу «Виконання плану по магазинах». Файл «GFK Дніпро» теж можна просто завантажити.</p></div></div>`;
+}
+function yrSaveForm(){
+  const n=id=>{const x=document.getElementById(id);return x&&x.value.trim()?yrNum(x.value):null;};
+  const mk=document.getElementById('yrM').value,f={};
+  [['gfk','yrGfk'],['gfkBest','yrGfkB'],['loc','yrLoc']].forEach(([k,id])=>{const v=n(id);if(v!=null)f[k]=v;});
+  f.locFox=!!document.getElementById('yrFox').checked;
+  yrPut(mk,f);S.yrEdit=false;toast(`Дані за ${monthLabel(mk)} збережено`,'ok');render();
+}
+
 // ═══ НАВІГАЦІЯ: 7 розділів, старі екрани — вкладками ═══
 const fmtM=n=>n==null?'—':Math.abs(n)>=1e6?(Math.round(n/1e4)/100).toString().replace('.',',')+' млн':fmtK(n);
 const HUBS=[
@@ -4429,6 +4764,7 @@ const HUBS=[
   {id:'sellers',label:'Продавці',tabs:[['sellers','Продавці']]},
   {id:'kpi',label:'KPI і якість',tabs:[['kpi','KPI'],['quality','Якість допродажів'],['structure','Структура'],['categories','Категорії'],['matrix','Матриця']]},
   {id:'trends',label:'Динаміка',tabs:[['trends','Динаміка']]},
+  {id:'year',label:'Підсумки року',tabs:[['year','Підсумки року']]},
   {id:'targets',label:'Плани продажу',tabs:[['targets','Плани']]},
   {id:'feedback',label:'Фідбек',tabs:[['feedback','Фідбек']]},
   {id:'meetings',label:'1:1 і ритм',tabs:[['meetings','Зустрічі 1:1'],['plan','План дій'],['rhythm','Ритм тижня']]},
@@ -6105,6 +6441,7 @@ async function handleAnyFiles(files){
   for(const f of list){
     try{
       const buf=new Uint8Array(await f.arrayBuffer());
+      {const y=yrFromFile(buf);if(y){toast(`${y.type==='gfk'?'GFK':'Виконання плану'}: ${y.months.map(monthLabel).join(', ')} — додано в «Підсумки року»`,'ok',6000);render();continue;}}
       let acc=null;try{acc=parseAccFile(buf);if(!acc.periods.length||!Object.keys(acc.store).length)acc=null;}catch(e){acc=null;}
       // Звіт АСС лише за минулі місяці — в архів, поточний АСС не чіпаємо
       if(acc){const lm=liveMonthAll(),last=accLatestMonth(acc);
@@ -6122,6 +6459,7 @@ async function handleAnyFiles(files){
         (m.periods||[]).forEach((p,k)=>{if(k!==m.pi)all.push(parseFile(buf,k));});all.push(m);
         const isOld=x=>{const mk=periodMonth(x.period);return!!(lm&&mk&&mk<lm);};
         const cur=all.filter(x=>!isOld(x)&&x.sellers.length);
+        all.forEach(x=>{try{yrFromMain(x);}catch(e){}});
         all.filter(x=>x.sellers.length&&(isOld(x)||(cur.length&&x!==cur[cur.length-1]))).forEach(x=>{const mk=importOldMain(x);if(mk)imported.push(mk);});
         if(!cur.length)continue;
         m=cur[cur.length-1];}
@@ -6168,11 +6506,12 @@ window.addEventListener('error',e=>{if(e&&e.target&&e.target!==window)return;err
 window.addEventListener('unhandledrejection',e=>errToast(e));
 function renderInner(){
   renderKPI();
-  const titles={overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях',settings:'Налаштування'};
+  const titles={year:'Підсумки року',overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях',settings:'Налаштування'};
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
-  if(sub)sub.textContent=S.view==='settings'?'Продавці, бізнеси й категорії — змінюються тут, без правки коду'
+  if(sub)sub.textContent=S.view==='year'?'Оборот і план, GFK, локація — по місяцях, з динамікою'
+    :S.view==='settings'?'Продавці, бізнеси й категорії — змінюються тут, без правки коду'
     :S.view==='meetings'||S.view==='rhythm'?'Записи й галочки синхронізуються між пристроями'
     :n?`Звіт ${S.period||''}, ${n} продавців`:'Завантаж звіт продажів, щоб побачити аналітику';
   const dot=document.getElementById('dataStatusDot');if(dot)dot.style.background=n?'var(--green)':'var(--t3)';
@@ -6193,6 +6532,7 @@ function renderInner(){
   else if(S.view==='quality')el.innerHTML=renderQuality();
   else if(S.view==='meetings')el.innerHTML=renderMeetings();
   else if(S.view==='trends')el.innerHTML=renderTrends();
+  else if(S.view==='year')el.innerHTML=renderYear();
   else if(S.view==='feedback')el.innerHTML=renderFeedback();
   else if(S.view==='targets')el.innerHTML=renderTargets();
   else if(S.view==='settings')el.innerHTML=renderSettings();
@@ -6241,6 +6581,9 @@ if(location.hash==='#teamfb'||new URLSearchParams(location.search).get('view')==
 render();
 loadLocal();
 archRefresh();
+
+// Іконка на телефоні і робота без інтернету (PWA)
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 
 <!-- ═══ MEETINGS 1:1 MODAL ═══ -->
