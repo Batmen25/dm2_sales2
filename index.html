@@ -1302,7 +1302,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.34</div>
+    <div class="sb-tag">Sales OS · версія 5.35</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -4686,7 +4686,7 @@ const yrExecCol=v=>v==null?'var(--t3)':v>=1?'var(--green)':v>=.95?'var(--amber)'
 function yrSvg(W,Hh,inner,label){return`<div class="yr-chart"><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${esc(label)}" style="max-height:260px">${inner}</svg></div>`;}
 // Лінії по місяцях: series=[{vals,color,label,dash,width}], vals — числа або null (розрив лінії)
 function yrLines(ms,series,{fmtV,min,max,label,breakAt}){
-  const W=Math.max(340,ms.length*58),Hh=210,pl=34,pr=14,pt=18,pb=26;
+  const W=Math.max(340,ms.length*58),Hh=210,pl=44,pr=18,pt=18,pb=26;
   const all=series.flatMap(s=>s.vals).filter(v=>v!=null);
   let lo=min!=null?min:Math.min(...all),hi=max!=null?max:Math.max(...all);if(hi-lo<1){hi+=.5;lo-=.5;}
   const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
@@ -4695,12 +4695,14 @@ function yrLines(ms,series,{fmtV,min,max,label,breakAt}){
   const xl=ms.map((m,i)=>`<text x="${X(i)}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text>`).join('');
   const brk=breakAt!=null&&breakAt>0?`<line x1="${(X(breakAt-1)+X(breakAt))/2}" x2="${(X(breakAt-1)+X(breakAt))/2}" y1="${pt-8}" y2="${Hh-pb}" stroke="var(--bd3)" stroke-dasharray="3 3"/>`:'';
   const lines=series.map(s=>{
-    let d='',pen=false;
+    let d='',pen=false,bridge='';
     s.vals.forEach((v,i)=>{if(v==null||(breakAt!=null&&i===breakAt)){pen=false;}if(v==null)return;d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true;});
+    if(breakAt>0&&s.vals[breakAt-1]!=null&&s.vals[breakAt]!=null)bridge=`<line x1="${X(breakAt-1)}" y1="${Y(s.vals[breakAt-1])}" x2="${X(breakAt)}" y2="${Y(s.vals[breakAt])}" stroke="${s.color}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/>`;
+    const vals=s.labels?s.vals.map((v,i)=>v==null||i===s.vals.length-1&&s.tag?'':`<text x="${X(i)}" y="${Y(v)+(s.below?16:-9)}" text-anchor="middle" class="yr-ax" style="fill:${s.color};font-weight:700">${fmtV(v)}</text>`).join(''):'';
     const dots=s.vals.map((v,i)=>v==null?'':`<g><title>${esc(s.label)} · ${YR_MON[+ms[i].slice(5)-1]}: ${fmtV(v)}</title><circle cx="${X(i)}" cy="${Y(v)}" r="${s.width>2?4:3}" fill="${s.color}" stroke="var(--bg2)" stroke-width="1.5"/></g>`).join('');
     const lastI=s.vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();
     const tag=s.tag&&lastI!=null?`<text x="${X(lastI)}" y="${Y(s.vals[lastI])-9}" text-anchor="middle" class="yr-val" fill="${s.color}">${fmtV(s.vals[lastI])}</text>`:'';
-    return`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>${dots}${tag}`;}).join('');
+    return`${bridge}<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>${dots}${tag}${vals}`;}).join('');
   return yrSvg(W,Hh,grid+brk+lines+xl,label);
 }
 // Оборот: стовпчики факту + риска плану (+ тонка лінія минулого року)
@@ -4786,7 +4788,10 @@ function renderYear(){
   const locMs=ms.filter(m=>D[m].loc!=null);
   const brk=ms.findIndex((m,i)=>i>0&&D[m].locFox&&!D[ms[i-1]].locFox);
   const locCard=locMs.length?`<div class="card yr-card"><div class="card-h"><span class="card-t">Частка М2 в локації центр</span><span class="yr-legend">${brk>0?'до риски: проти М1 і Foxtrot · після: лише проти Foxtrot':ms.some(m=>D[m].locFox)?'проти Foxtrot':'проти М1 і Foxtrot'}</span></div>
-    ${yrLines(ms,[{vals:ms.map(m=>D[m].loc==null?null:D[m].loc),color:'var(--blue-bd)',label:'Частка М2',width:3,tag:true}],{fmtV:v=>(Math.round(v*10)/10).toString().replace('.',',')+'%',label:'Частка в локації по місяцях',breakAt:brk>0?brk:null})}
+    ${(()=>{const bs=b=>ms.map(m=>{const t=(D[m].bizT||{})[b],c=(D[m].bizC||{})[b];return t!=null&&c!=null&&t+c>0?Math.round(t/(t+c)*1000)/10:null;});
+      const dp=bs('ДПТ'),ac=bs('АСС'),has=dp.some(v=>v!=null)||ac.some(v=>v!=null);
+      return has?`<div class="yr-legend" style="padding:8px 20px 0"><i style="background:var(--blue-bd)"></i>весь магазин <i style="background:${YR_BIZ_COL['ДПТ']}"></i>ДПТ <i style="background:${YR_BIZ_COL['АСС']}"></i>АСС</div>`:'';})()}
+    ${yrLines(ms,[...[['ДПТ'],['АСС']].map(([b])=>({vals:ms.map(m=>{const t=(D[m].bizT||{})[b],c=(D[m].bizC||{})[b];return t!=null&&c!=null&&t+c>0?Math.round(t/(t+c)*1000)/10:null;}),color:YR_BIZ_COL[b],label:'Частка '+b,width:2})).filter(x=>x.vals.some(v=>v!=null)),{vals:ms.map(m=>D[m].loc==null?null:D[m].loc),color:'var(--blue-bd)',label:'Частка М2',width:3,tag:true,labels:true}],{fmtV:v=>(Math.round(v*10)/10).toString().replace('.',',')+'%',label:'Частка в локації по місяцях',breakAt:brk>0?brk:null})}
     ${ms.filter(m=>D[m].locNote).map(m=>`<p class="yr-note">${YR_MON[+m.slice(5)-1]}: ${esc(D[m].locNote)}.</p>`).join('')}</div>`:'';
   // ДП+АСС проти середнього
   const dpaCard=ms.some(m=>D[m].dpa&&D[m].dpaAvg)?`<div class="card yr-card"><div class="card-h"><span class="card-t">ДП + АСС проти середнього магазину</span><span class="yr-legend">% різниці виторгу</span></div>
