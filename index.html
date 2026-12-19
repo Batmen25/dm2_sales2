@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M8 30 L40 8 H92 V92 H40 L8 70 Z%22 fill=%22%233DDC84%22 stroke=%22%2315171C%22 stroke-width=%226%22/><circle cx=%2232%22 cy=%2250%22 r=%229%22 fill=%22%2315171C%22/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2315171C%22/><rect x=%2212%22 y=%2234%22 width=%2210%22 height=%2218%22 rx=%223%22 fill=%22%233DDC84%22 opacity=%22.55%22/><rect x=%2227%22 y=%2224%22 width=%2210%22 height=%2228%22 rx=%223%22 fill=%22%233DDC84%22 opacity=%22.8%22/><rect x=%2242%22 y=%2212%22 width=%2210%22 height=%2240%22 rx=%223%22 fill=%22%233DDC84%22/></svg>">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F1F2F4">
@@ -1302,7 +1302,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.32</div>
+    <div class="sb-tag">Sales OS · версія 5.33</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -4769,7 +4769,7 @@ function renderYear(){
   const heat=`<div class="yr-scroll"><table class="yr-heat"><thead><tr><th></th>${ms.map(m=>`<th>${YR_MON[+m.slice(5)-1]}${D[m].partial?'*':''}</th>`).join('')}<th>${per==='year'?'Рік':per}</th></tr></thead><tbody>
     ${dirs.map(([k,l])=>`<tr><th>${l}</th>${ms.map(m=>cell(D[m][k],D[m][k+'P'],D[m].partial)).join('')}${cell(yrSum(done,D,k),yrSum(done,D,k+'P'))}</tr>`).join('')}
     <tr class="yr-sub"><th>Частка АСС+Home в обороті</th>${ms.map(m=>`<td class="yr-c">${D[m].acc&&D[m].ttl?yrPct(D[m].acc/D[m].ttl):'—'}</td>`).join('')}<td class="yr-c">${yrSum(done,D,'acc')&&ttlD?yrPct(yrSum(done,D,'acc')/ttlD):'—'}</td></tr>
-    <tr class="yr-sub"><th>Частка інтернет Pick-Up</th>${ms.map(m=>`<td class="yr-c">${D[m].onl&&D[m].ttl?yrPct(D[m].onl/D[m].ttl):'—'}</td>`).join('')}<td class="yr-c">${yrSum(done,D,'onl')&&ttlD?yrPct(yrSum(done,D,'onl')/ttlD):'—'}</td></tr>
+    <tr class="yr-sub"><th>Частка ДП техніки в обороті</th>${ms.map(m=>`<td class="yr-c">${D[m].dpt&&D[m].ttl?yrPct(D[m].dpt/D[m].ttl):'—'}</td>`).join('')}<td class="yr-c">${yrSum(done,D,'dpt')&&ttlD?yrPct(yrSum(done,D,'dpt')/ttlD):'—'}</td></tr>
   </tbody></table></div>`;
   // GFK
   const gfkCard=gfkMs.length?`<div class="card yr-card"><div class="card-h"><span class="card-t">Частка ринку GFK</span><span class="yr-legend"><i style="background:var(--blue-bd)"></i>ДМ2 <i style="background:var(--t3)"></i>кращий інший магазин Comfy у Дніпрі</span></div>
