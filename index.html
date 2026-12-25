@@ -1302,7 +1302,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.35</div>
+    <div class="sb-tag">Sales OS · версія 5.36</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1746,6 +1746,8 @@ function setSaveStatus(text,ok=true){
   const lbl=document.getElementById('syncLabel');
   if(lbl)lbl.textContent=text;
   const sb=document.getElementById('syncStatus');if(sb)sb.title=text;
+  S.syncMsg={text,ok};
+  const bm=document.getElementById('backup-modal');if(bm&&!bm.classList.contains('hidden')&&syncCfg())renderSyncBox();
 }
 
 function updateBackupHint(){
@@ -1795,9 +1797,7 @@ function afterReport(type){
   saveFileData();
   archRefresh();saveState(false);
   setSaveStatus('Звіт збережено на пристрої');
-  if(syncCfg())cloudReq('/api/report',{method:'POST',body:JSON.stringify({type,data:{...data,at}})})
-    .then(r=>{if(r.history)S.history=mergeHistory(S.history,r.history);saveFileData();setSyncOk();})
-    .catch(e=>setSaveStatus('Не відправлено в хмару: '+e.message,false));
+  if(syncCfg())sendReports([type]);
 }
 
 // ═══ ІСТОРІЯ ЗВІТІВ (та сама логіка, що й у боті) ═══
@@ -1842,12 +1842,57 @@ const TG_SYNC=(()=>{try{
 function syncCfg(){const c=lsGet(LS_KEYS.sync);if(c&&c.url&&c.pin)return c;return TG_SYNC;}
 async function cloudReq(path,opt={}){
   const c=syncCfg();if(!c)throw new Error('синхронізацію не налаштовано');
-  const r=await fetch(c.url.replace(/\/+$/,'')+path,{...opt,headers:{'Content-Type':'application/json',...(c.pin?{'X-Pin':c.pin}:{}),...(c.tg?{'X-Tg-Init':c.tg}:{})}});
-  let j={};try{j=await r.json();}catch(e){}
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000);   // завислий запит не має блокувати синхронізацію
+  let r,j={};
+  try{
+    r=await fetch(c.url.replace(/\/+$/,'')+path,{...opt,signal:ac.signal,headers:{'Content-Type':'application/json',...(c.pin?{'X-Pin':c.pin}:{}),...(c.tg?{'X-Tg-Init':c.tg}:{})}});
+    try{j=await r.json();}catch(e){if(r.ok)throw e;}
+  }catch(e){throw new Error(navigator.onLine===false?'немає інтернету':'сервер не відповів');}
+  finally{clearTimeout(tm);}
   if(!r.ok)throw new Error(j.error||('помилка '+r.status));
   return j;
 }
-function setSyncOk(){setSaveStatus('☁️ Синхронізовано '+new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}));}
+// Зелений статус — лише коли в хмарі є все, включно зі звітами
+function setSyncOk(){const bad=Object.values(REP_ERR)[0];if(bad){setSaveStatus('⚠️ Звіт не дійшов до хмари: '+bad,false);return;}setSaveStatus('☁️ Синхронізовано '+new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}));}
+// ── Відправка звітів: по одному, з повторами; поки звіт не в хмарі, статус червоний ──
+const REP_TYPES=['main','acc','acctop'];
+let REP_ERR={},_repSent={},_repChain=Promise.resolve(),_repTimer=null,_repTry=0;
+// Живий звіт цього пристрою. Індекс категорій (cats) не шлемо: його будує кожен пристрій сам, а серверу менше роботи
+function localReport(type){return liveRun(()=>{
+  if(type==='main')return S.sellers.length&&S.fileAt?{sellers:S.sellers,period:S.period,storeCats:S.storeCats||[],store:S.store||null,at:S.fileAt}:null;
+  const a=type==='acc'?S.accData:S.accTop;return a&&a.at?a:null;});}
+function sendReports(types){
+  _repChain=_repChain.then(async()=>{
+    let n=0;
+    for(const type of types){
+      const data=localReport(type);
+      if(!data||_repSent[type]===data.at)continue;
+      if(n++)await new Promise(r=>setTimeout(r,1200));   // сховище сервера приймає один запис на секунду
+      setSaveStatus('☁️ Відправляю звіт…');
+      try{
+        const r=await cloudReq('/api/report',{method:'POST',body:JSON.stringify({type,data})});
+        delete REP_ERR[type];
+        liveRun(()=>{
+          // далі порівнюємо за часом сервера, щоб годинники пристроїв не впливали
+          const cur=type==='main'?S.fileAt:((type==='acc'?S.accData:S.accTop)||{}).at,at=r.at||data.at;
+          if(cur===data.at){if(type==='main')S.fileAt=at;else if(type==='acc')S.accData={...S.accData,at};else S.accTop={...S.accTop,at};}
+          _repSent[type]=at;
+          if(r.history)S.history=mergeHistory(S.history,r.history);
+          S.cloud={...(S.cloud||{}),[type]:{at,period:data.period}};
+        });
+        saveFileData();
+      }catch(e){REP_ERR[type]=e.message;}
+    }
+    clearTimeout(_repTimer);
+    if(Object.keys(REP_ERR).length){
+      if(_repTry===0)toast('Звіт не дійшов до хмари — на телефоні й у боті ще старі дані. Пробую ще раз','err',7000);
+      const wait=[4000,15000,45000][_repTry++];
+      if(wait)_repTimer=setTimeout(()=>sendReports(Object.keys(REP_ERR)),wait);
+    }else _repTry=0;
+    if(syncCfg())setSyncOk();
+  }).catch(e=>console.error(e));
+  return _repChain;
+}
 // Об'єднання стану двох пристроїв (так само, як на сервері)
 function mergeState(a,b){
   a=a||{};b=b||{};
@@ -1867,8 +1912,10 @@ async function pushState(){
   if(!syncCfg()||_pulling)return;
   try{
     setSaveStatus('☁️ Збереження…');
+    const sentAt=S.stateAt||0;
     const r=await cloudReq('/api/state',{method:'POST',body:JSON.stringify({state:currentState()})});
-    applyState(r.state);S.dirty=false;lsSet(LS_KEYS.state,{...currentState(),dirty:false});
+    S.dirty=(S.stateAt||0)>sentAt;   // щось змінили, поки запит був у дорозі
+    applyState(mergeState(currentState(),r.state));lsSet(LS_KEYS.state,{...currentState(),dirty:S.dirty});
     setSyncOk();render();
   }catch(e){setSaveStatus('⚠️ Не синхронізовано: '+e.message,false);}
 }
@@ -1878,6 +1925,7 @@ async function pullCloud(silent){
   try{
     if(!silent)setSaveStatus('☁️ Синхронізація…');
     const d=await cloudReq('/api/data');
+    const before=silent?JSON.stringify(currentState())+(S.history||[]).length:'';
     const _vm=monthSuspend();
     try{snapCapture();}catch(e){}
     let changed=false;
@@ -1893,16 +1941,16 @@ async function pullCloud(silent){
     applyState(merged);
     saveFileData();lsSet(LS_KEYS.state,{...currentState(),dirty:false});
     monthResume(_vm);
-    const needPush=S.dirty||!d.state||(local.updatedAt||0)>(d.state.updatedAt||0)||(local.meetings||[]).length!==((d.state&&d.state.meetings)||[]).length;
+    // сервер v2 зберігає також похвалу, налаштування і підсумки року
+    const ds=d.state||{},more=d.v>=2&&((merged.kudos||[]).length!==(ds.kudos||[]).length||((merged.settings||{}).updatedAt||0)>((ds.settings||{}).updatedAt||0)||((merged.year||{}).updatedAt||0)>((ds.year||{}).updatedAt||0));
+    const needPush=S.dirty||more||!d.state||(local.updatedAt||0)>(d.state.updatedAt||0)||(local.meetings||[]).length!==((d.state&&d.state.meetings)||[]).length;
     _pulling=false;
-    if(needPush)await pushState();else{S.dirty=false;setSyncOk();}
-    // Звіти, які були тільки на цьому пристрої, відправляємо в хмару
-    liveRun(()=>{
-    if(S.sellers.length&&S.fileAt&&(!d.main||new Date(S.fileAt)>new Date(d.main.at)))cloudReq('/api/report',{method:'POST',body:JSON.stringify({type:'main',data:{sellers:S.sellers,cats:S.cats,period:S.period,storeCats:S.storeCats||[],store:S.store||null,at:S.fileAt}})}).catch(()=>{});
-    if(S.accData&&S.accData.at&&(!d.acc||new Date(S.accData.at)>new Date(d.acc.at)))cloudReq('/api/report',{method:'POST',body:JSON.stringify({type:'acc',data:S.accData})}).catch(()=>{});
-    if(S.accTop&&S.accTop.at&&(!d.acctop||new Date(S.accTop.at)>new Date(d.acctop.at)))cloudReq('/api/report',{method:'POST',body:JSON.stringify({type:'acctop',data:S.accTop})}).catch(()=>{});
-    });
-    render();
+    // Звіти, які є тільки на цьому пристрої (або не дійшли раніше), відправляємо в хмару
+    S.cloud={main:d.main&&{at:d.main.at,period:d.main.period},acc:d.acc&&{at:d.acc.at},acctop:d.acctop&&{at:d.acctop.at}};
+    const todo=REP_TYPES.filter(t=>{const l=localReport(t),c=d[t];const need=!!l&&_repSent[t]!==l.at&&(!c||new Date(l.at)>new Date(c.at));if(!need)delete REP_ERR[t];return need;});
+    if(needPush)await pushState();else{S.dirty=false;if(!todo.length)setSyncOk();}
+    if(todo.length)await sendReports(todo);
+    if(!silent||changed||before!==JSON.stringify(currentState())+(S.history||[]).length)render();
     return true;
   }catch(e){
     setSaveStatus('⚠️ Хмара недоступна: '+e.message,false);
@@ -1920,8 +1968,11 @@ async function connectSync(){
 function disconnectSync(){if(!confirm('Відключити синхронізацію на цьому пристрої? Дані залишаться тут.'))return;localStorage.removeItem(LS_KEYS.sync);renderSyncBox();setSaveStatus('Лише на цьому пристрої');}
 function renderSyncBox(){
   const el=document.getElementById('sync-box');if(!el)return;
-  const c=syncCfg();
-  el.innerHTML=c?`<div style="font-size:13px;color:var(--green);font-weight:600;margin-bottom:6px">☁️ Підключено</div>
+  const c=syncCfg(),m=S.syncMsg,bad=m&&!m.ok,cl=S.cloud&&S.cloud.main,mine=localReport('main');
+  const row=(k,v)=>`<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:4px"><span style="color:var(--t2)">${k}</span><b style="color:var(--t1);text-align:right">${esc(v||'немає звіту')}</b></div>`;
+  el.innerHTML=c?`<div style="font-size:13px;color:var(--${bad?'red':'green'});font-weight:600;margin-bottom:8px">${bad?esc(m.text):'☁️ Підключено'}</div>
+    ${bad&&/код доступу/i.test(m.text)?'<div style="font-size:12px;color:var(--t2);margin-bottom:8px">Натисни «Відключити» і введи код ще раз.</div>':''}
+    ${row('На цьому пристрої',mine&&mine.period)}${S.cloud?row('У хмарі (бот і телефон)',cl&&cl.period):''}
     <div style="font-size:12px;color:var(--t3);word-break:break-all;margin-bottom:10px">${esc(c.url)}</div>
     <div class="m-btn-row" style="margin-top:0"><button class="m-btn m-btn-primary" onclick="pullCloud()">🔄 Синхронізувати зараз</button><button class="m-btn m-btn-cancel" onclick="disconnectSync()">Відключити</button></div>`
   :`<div style="font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:8px">Щоб бачити ті самі дані на телефоні й комп'ютері та отримувати звіти з Telegram-бота — встав адресу свого сервера і код доступу.</div>
@@ -1989,6 +2040,14 @@ function loadLocal(){
 // Повернувся у вкладку / на телефоні відкрив сайт знову — підтягуємо свіжі дані
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullCloud(true);});
 window.addEventListener('online',()=>pullCloud(true));
+window.addEventListener('pageshow',e=>{if(e.persisted)pullCloud(true);});
+// Сайт просто відкритий — раз на 2 хвилини перевіряємо, чи немає нового звіту. Коли щось пишеш або відкрите вікно — не заважаємо
+setInterval(()=>{
+  if(document.visibilityState!=='visible'||!syncCfg())return;
+  const a=document.activeElement;
+  if(MR||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||document.querySelector('.m-modal:not(.hidden)'))return;
+  pullCloud(true);
+},120000);
 
 // ── Резервна копія: один .json файл з усім ──
 function exportBackup(){
