@@ -1294,6 +1294,45 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 @media (max-width:640px){.yr-tile-v{font-size:26px}.yr-scroll{padding:4px 8px 12px}}
 @media print{.yr-noprint,.hub-tabs{display:none!important}.yr-card,.yr-tile{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.yr-chart svg{max-height:none!important}.yr-tiles{grid-template-columns:repeat(3,1fr)}}
 .yr-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle;flex:none}
+
+/* ═══ v5.37 — графіки й таблиці на телефоні, «Фокус дня», «Якість» ═══ */
+.nm-s{display:none}
+.nm-th{min-width:150px}
+.rc-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+.wk-info .ui-ic,.mr-lbl .ui-ic,.mr-q .ui-ic,.mr-tip .ui-ic,.bl-warn .ui-ic,.log-section .ui-ic{margin-right:4px}
+.star-medal{font-size:14px;font-weight:700;color:var(--t3)}
+.fx-card{margin-bottom:14px}
+.fx-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;width:100%;min-height:56px;padding:10px 18px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--t1);font:inherit;text-align:left;cursor:pointer}
+.fx-row:last-child{border-bottom:0}.fx-row:hover{background:var(--bg3)}
+.fx-row:focus-visible,.q-jump .pill:focus-visible{outline:2px solid var(--tag-deep);outline-offset:-2px}
+.fx-nm b{display:block;font-size:14px;font-weight:600}.fx-nm small{display:block;font-size:13px;color:var(--t2)}
+.fx-row .tm-sc{min-width:40px;padding:4px 8px;text-align:center}
+.rday-icon{font-size:13px;font-weight:700;color:var(--t2)}
+.trend-table td{white-space:nowrap}
+.fx-uah{font-size:15px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fx-go{font-size:13px;font-weight:600;color:var(--t2);white-space:nowrap}
+.q-card{overflow-x:auto}
+.q-card .q-store th,.q-card .q-store td{padding:7px 4px}
+.q-card .q-store th:first-child,.q-card .q-store td:first-child{padding-left:14px}
+.q-card .q-store th:last-child,.q-card .q-store td:last-child{padding-right:12px}
+.q-prev{display:block;font-size:12px;font-weight:500;color:var(--t3)}
+.q-jump{position:sticky;top:60px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:8px 0;background:var(--bg0)}
+.q-jump::-webkit-scrollbar{display:none}.q-jump .pill{flex:none}
+#q-main,#q-lead,#q-store,[id^="grp-"]{scroll-margin-top:124px}
+.st-chips{min-width:180px}
+@media(max-width:768px){
+  .nm-f{display:none}.nm-s{display:inline}.nm-th{min-width:0}
+  .pill .ui-ic,.m-tab .ui-ic,.qtab .ui-ic,.seg button .ui-ic{margin-right:6px}
+  .pu-strip{grid-template-columns:1fr 1fr;gap:14px 16px;display:grid}
+  .yr-chart{padding:12px 8px 6px}.yr-chart svg{min-width:0}
+  .kp-table th{min-width:0;padding:6px 3px}.kp-table td{padding:4px}
+  .kp-table td:first-child,.kp-table th:first-child{padding-left:12px}
+  .kp-nm{padding:9px 0}
+  .cfg-list .cfg-row:has(.cfg-av){flex-wrap:nowrap}.cfg-row:has(.cfg-av) .cfg-acts{width:auto;flex-wrap:nowrap}
+  .fx-row{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 14px}.fx-go{display:none}
+  .q-jump{top:58px;top:calc(58px + env(safe-area-inset-top));margin:0 0 12px}
+}
+@media print{.q-jump,.fx-go{display:none}}
 </style>
 </head>
 <body>
@@ -1302,7 +1341,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.36</div>
+    <div class="sb-tag">Sales OS · версія 5.37</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -1974,7 +2013,7 @@ function renderSyncBox(){
     ${bad&&/код доступу/i.test(m.text)?'<div style="font-size:12px;color:var(--t2);margin-bottom:8px">Натисни «Відключити» і введи код ще раз.</div>':''}
     ${row('На цьому пристрої',mine&&mine.period)}${S.cloud?row('У хмарі (бот і телефон)',cl&&cl.period):''}
     <div style="font-size:12px;color:var(--t3);word-break:break-all;margin-bottom:10px">${esc(c.url)}</div>
-    <div class="m-btn-row" style="margin-top:0"><button class="m-btn m-btn-primary" onclick="pullCloud()">🔄 Синхронізувати зараз</button><button class="m-btn m-btn-cancel" onclick="disconnectSync()">Відключити</button></div>`
+    <div class="m-btn-row" style="margin-top:0"><button class="m-btn m-btn-primary" onclick="pullCloud()">Синхронізувати зараз</button><button class="m-btn m-btn-cancel" onclick="disconnectSync()">Відключити</button></div>`
   :`<div style="font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:8px">Щоб бачити ті самі дані на телефоні й комп'ютері та отримувати звіти з Telegram-бота — встав адресу свого сервера і код доступу.</div>
     <input id="sync-url" class="m-input" placeholder="https://sales-os.....workers.dev" style="margin-bottom:8px" autocomplete="off">
     <input id="sync-pin" class="m-input" placeholder="Код доступу (SITE_PIN)" type="password" autocomplete="off">
@@ -2133,7 +2172,7 @@ function sellerDetailCore(s,sellers){
       </div>
       <div class="vs-grid">
         ${vs(s.revVs,'Виторг vs бенчм.')}
-        ${vs(s.aspVs,'ASP vs бенчм.')}
+        ${vs(s.aspVs,'Сер. чек vs бенчм.')}
         ${vs(s.unitsVs,'Штуки vs бенчм.')}
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
@@ -2158,7 +2197,7 @@ function sellerDetailCore(s,sellers){
         <div style="flex:1">Категорія</div>
         <div style="flex-shrink:0;white-space:nowrap">Шт</div>
         <div style="min-width:90px">Вир.vs</div>
-        <div style="min-width:90px">ASP vs</div>
+        <div style="min-width:90px">Сер. чек</div>
         <div style="min-width:80px;text-align:right;white-space:nowrap">Виторг ₴</div>
       </div>
       <div>${cats}</div>
@@ -2429,7 +2468,7 @@ function renderCategories(){
         <div style="padding:7px 14px;border-bottom:1px solid var(--bd);display:flex;gap:8px;font-size:12px;color:var(--t3);font-weight:700;letter-spacing:0;">
           <div style="min-width:38px"></div><div style="flex:1">Продавець</div>
           <div style="width:36px;text-align:center">Шт</div>
-          <div style="width:75px">Вир.vs</div><div style="width:70px">ASP vs</div>
+          <div style="width:75px">Вир.vs</div><div style="width:70px">Сер. чек</div>
           <div class="hide-mobile" style="min-width:88px;text-align:right">Виторг ₴</div>
         </div>
         <div>${rows}</div>
@@ -2521,10 +2560,10 @@ function renderRhythm(){
         }).join('')}
       </div>`).join('');
     const ex=day.example?`<div class="rexample">${day.example}</div>`:'';
-    const note=day.note?`<div class="rnote"><div class="rnote-icon">👉</div><div class="rnote-txt">${esc(day.note)}</div></div>`:'';
+    const note=day.note?`<div class="rnote"><div class="rnote-icon">${ic('bulb')}</div><div class="rnote-txt">${esc(day.note)}</div></div>`:'';
     return `<div class="rday${isToday?' today':''}">
       <div class="rday-head" onclick="S.rhythmOpen[${di}]=!S.rhythmOpen[${di}];render()" style="cursor:pointer">
-        <div class="rday-icon">${day.icon}</div>
+        <div class="rday-icon" aria-hidden="true">${day.short}</div>
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:8px">
             <div class="rday-name">${day.day}</div>
@@ -2582,7 +2621,6 @@ function renderFocus(){
   const pairs=[];
   S.sellers.forEach(s=>(s.cats||[]).forEach(c=>{if(c.revVs>1.5&&c.rev>5000)pairs.push({seller:s.full,name:s.name,cat:c.cat,revVs:c.revVs,rev:c.rev,units:c.units||0});}));
   pairs.sort((a,b)=>b.revVs-a.revVs);
-  const medals=['🥇','🥈','🥉','⭐','⭐'];
 
   const fc=(title,badge,bsty,items,empty)=>`<div>
     <div style="font-size:12px;font-weight:700;letter-spacing:0;color:var(--t3);margin-bottom:8px">${title}</div>
@@ -2594,14 +2632,23 @@ function renderFocus(){
     </div>`).join(''):`<div class="fc"><div style="color:var(--t3);font-size:12px">${empty}</div></div>`}
   </div>`;
 
-  return `<div class="focus-grid">
-    ${fc('Термінові дії',it=>`${G(it).kpi?'Бал KPI '+kpiScoreT(G(it).score):'Тир '+it.tier} · Увага`,'background:var(--red-bg);color:var(--red)',
-      urgent.map(s=>({...s,sub:`${weakTxt(s)}. Особиста бесіда — сьогодні.`,
-        link:`go('plan');S.selSeller='${s.name}';render()`})),'Немає критичних ситуацій')}
-    ${fc('Низький ASP','Увага ASP','background:var(--amber-bg);color:var(--amber)',
-      aspWeak.map(s=>({...s,sub:`ASP vs: ${pct(s.aspVs)}. Рекомендація: тренінг апселлу цього тижня`})),'ASP в нормі')}
+  // Сьогодні — двоє, хто втрачає найбільше гривень; решта — протягом тижня
+  const uq=urgent.map(s=>{const w=K.rows.length?kpiWeak(K,s.name,1)[0]:null;return{s,g:G(s),uah:(w&&w.c.uah)||0,
+      why:w?`${w.d.short}: ${kpiVal(w.d,w.v)}, ${w.d.kind==='pace'?'до графіка':`магазин ${kpiVal(w.d,w.ref)}`}`:weakTxt(s)};})
+    .sort((a,b)=>b.uah-a.uah||(a.g.score??0)-(b.g.score??0));
+  const uRow=x=>`<button class="fx-row" onclick="go('plan');S.selSeller=${js(x.s.name)};render()" aria-label="План дій: ${esc(x.s.full)}">
+      ${x.g.kpi?`<span class="tm-sc ${x.g.score<2.3?'pc-vlo':'pc-lo'}">${kpiScoreT(x.g.score)}</span>`:`<span class="tm-sc pc-vlo">${esc(x.s.tier)}</span>`}
+      <span class="fx-nm"><b>${esc(_sh(x.s.full))}</b><small>${esc(x.why)}</small></span>
+      <span class="fx-uah">${x.uah?`−${fmtK(x.uah)} ₴`:''}</span><span class="fx-go">План дій →</span></button>`;
+  const uCard=(t,note,list)=>list.length?`<section class="card fx-card"><div class="card-h"><span class="card-t">${t}</span><span class="panel-note">${note}</span></div>${list.map(uRow).join('')}</section>`:'';
+  const urgentHTML=uq.length?uCard('Поговорити сьогодні',uq.length>2?'найбільші втрати':'',uq.slice(0,2))+uCard('Цього тижня','за розміром втрат',uq.slice(2))
+    :'<section class="card fx-card"><div class="empty" style="padding:18px">Критичних ситуацій немає</div></section>';
+
+  return `${urgentHTML}<div class="focus-grid">
+    ${fc('Низький середній чек','Середній чек','background:var(--amber-bg);color:var(--amber)',
+      aspWeak.map(s=>({...s,sub:`${pct(s.aspVs)} до середнього продавця. Цього тижня — тренінг з дорожчих моделей`})),'Середній чек у всіх у нормі')}
     ${fc('Лідери → наставники',it=>`${G(it).kpi?'Бал KPI '+kpiScoreT(G(it).score):'Тир '+it.tier} · ${starsFallback?'Найкращий зараз':'Лідер'}`,'background:var(--green-bg);color:var(--green)',
-      stars.map(s=>({...s,sub:`${strongTxt(s)}. ${urgent.length?'Може підтягнути тих, хто в «Термінових»':'Може ділитися підходом з командою'}`})),'Поки нікого виділити')}
+      stars.map(s=>({...s,sub:`${strongTxt(s)}. ${urgent.length?'Може підтягнути тих, хто у списку вище':'Може ділитися підходом з командою'}`})),'Поки нікого виділити')}
     <div>
       <div style="font-size:12px;font-weight:700;letter-spacing:0;color:var(--t3);margin-bottom:8px">Топ категорії</div>
       <div class="card">
@@ -2618,7 +2665,7 @@ function renderFocus(){
     <div style="font-size:12px;font-weight:700;letter-spacing:0;color:var(--t3);margin-bottom:8px">Зірки тижня — видатні результати в категоріях</div>
     <div class="card">
       ${pairs.slice(0,8).map((p,i)=>`<div class="star-row">
-        <div class="star-medal">${medals[i]||'⭐'}</div>
+        <div class="star-medal">${i+1}</div>
         <div class="star-info">
           <div class="star-name">${p.seller}</div>
           <div class="star-cat">${p.cat} · ${p.units} шт · ${fmt(p.rev)} ₴</div>
@@ -2735,11 +2782,11 @@ function accSellerTrendHTML(){
     const vs=xs.map(x=>x?x[k]:null),known=vs.filter(v=>v!=null);
     const dl=known.length>1?known[known.length-1]-known[0]:null;
     const dlc=dl==null?'<td class="pc-zero">—</td>':`<td style="color:${dl>.01?'var(--green)':dl<-.01?'var(--red)':'var(--t3)'};white-space:nowrap">${dl>0?'+':''}${Math.round(dl*100)} п.п.</td>`;
-    return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${esc(s.full||s.name)}</td>${xs.map((x,i)=>cell(x?x[k]:null,M[i].e.store[k],i?vs[i-1]:null,x&&(x.acc_fact||0)<MIN)).join('')}${dlc}</tr>`;
+    return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${nmRs(s.full,s.name)}</td>${xs.map((x,i)=>cell(x?x[k]:null,M[i].e.store[k],i?vs[i-1]:null,x&&(x.acc_fact||0)<MIN)).join('')}${dlc}</tr>`;
   }).join('');
   const pills=opts.length>1?`<div class="pills" style="margin:0">${opts.map(([kk,l])=>`<button class="pill${kk===k?' on':''}" onclick="S.trendAccK=${js(kk)};render()">${esc(l)}</button>`).join('')}</div>`:'';
-  return`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>👥 ${esc(def[1])} по місяцях — продавці</span>${pills}</div>
-    <div style="overflow-x:auto"><table class="pen-table trend-table"><thead><tr><th style="text-align:left;min-width:150px">Продавець</th>${M.map(({mk,e})=>`<th title="${esc(e.label||e.period)}">${shortM(mk)}</th>`).join('')}<th>Зміна</th></tr></thead>
+  return`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span>${esc(def[1])} по місяцях — продавці</span>${pills}</div>
+    <div style="overflow-x:auto"><table class="pen-table trend-table"><thead><tr><th class="nm-th" style="text-align:left">Продавець</th>${M.map(({mk,e})=>`<th title="${esc(e.label||e.period)}">${shortM(mk)}</th>`).join('')}<th>Зміна</th></tr></thead>
     <tbody>${bench('Магазин',e=>e.store[k])}${bench('Середній маг. А',e=>e.avg&&e.avg[k])}${rows}</tbody></table></div>
     <div style="font-size:12px;color:var(--t3);margin-top:8px">${esc(def[2][0].toUpperCase()+def[2].slice(1))}. Колір — порівняно з магазином у тому ж місяці, ▲▼ — зміна до попереднього місяця, сірим — виторг АСС менше ${fmt(MIN)} ₴ (частка випадкова). «Зміна» — від першого до останнього місяця в таблиці. Минулі місяці додаються, якщо завантажити старі звіти — вони підуть в архів.</div></div>`;
 }
@@ -2755,7 +2802,7 @@ function renderTrends(){
   const hint=`<div style="font-size:12px;color:var(--t3);margin-top:12px">Кожен звіт, завантажений на сайт або надісланий Telegram-боту, автоматично додається сюди. За останні 2 місяці зберігаються всі звіти, за старіші — по одному, найповнішому за місяць. Старі звіти (наприклад, за минулі місяці року) можна просто завантажити — вони підуть в архів і сюди, поточні дані не зміняться.</div>`;
   if(mains.length<2&&accs.length<2&&!accMonthly('credit').length&&!accMonthly('acc_pct').length){
     return`<div class="empty" style="padding:40px 20px">
-      <div style="font-size:34px;margin-bottom:10px">📈</div>
+      
       <div style="font-size:15px;font-weight:600;color:var(--t1);margin-bottom:6px">Тут з'явиться динаміка по тижнях</div>
       <div>Потрібно хоча б 2 звіти. Зараз в історії: ${mains.length} звіт продажів, ${accs.length} АСС.<br>Завантаж наступний звіт — і побачиш, хто росте, а хто просідає.</div>
     </div>`;
@@ -2791,10 +2838,10 @@ function renderTrends(){
       const known=vals.filter(v=>v!=null);
       const delta=known.length>1?known[known.length-1]-known[0]:null;
       const dl=delta==null?'<td class="pc-zero">—</td>':`<td style="color:${delta>.05?'var(--green)':delta<-.05?'var(--red)':'var(--t3)'}">${delta>0?'▲ +':delta<0?'▼ ':''}${Math.round(delta*100)} п.п.</td>`;
-      return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${esc(s.full||s.name)}</td>${vals.map((v,i)=>trendCell(v,i?vals[i-1]:null)).join('')}${dl}</tr>`;
+      return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${nmRs(s.full,s.name)}</td>${vals.map((v,i)=>trendCell(v,i?vals[i-1]:null)).join('')}${dl}</tr>`;
     }).join('');
-    html+=`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title">👥 Продавці — виторг vs бенчмарк</div>
-      <div style="overflow-x:auto"><table class="pen-table trend-table"><thead><tr><th style="text-align:left;min-width:150px">Продавець</th>${cols.map(e=>`<th title="${esc(e.period)}">${shortPeriod(e.period)}</th>`).join('')}<th>Зміна</th></tr></thead>
+    html+=`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title">Продавці — виторг vs бенчмарк</div>
+      <div style="overflow-x:auto"><table class="pen-table trend-table"><thead><tr><th class="nm-th" style="text-align:left">Продавець</th>${cols.map(e=>`<th title="${esc(e.period)}">${shortPeriod(e.period)}</th>`).join('')}<th>Зміна</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
       <div style="font-size:12px;color:var(--t3);margin-top:8px">▲▼ — зміна відносно попереднього звіту. «Зміна» — від першого до останнього звіту в таблиці (у відсоткових пунктах).</div></div>`;
   }
@@ -2855,17 +2902,17 @@ function renderInsights(){
 
   const recs=[];
   const badS=sellers.filter(x=>G(x).bad);
-  if(badS.length)recs.push(`🔴 <b>${badS.map(x=>x.full).join(', ')}</b> — ${useK?'бал KPI нижче 2,8':'тир D'}. Особиста бесіда та план розвитку`);
-  if(aspLaggard.aspVs<-.1)recs.push(`🟡 <b>${aspLaggard.full}</b> — ASP нижче середнього на ${Math.round(Math.abs(aspLaggard.aspVs)*100)}%. Тренінг апселлу`);
-  if(aspLeader.aspVs>.15)recs.push(`🟢 <b>${aspLeader.full}</b> — ASP лідер (+${Math.round(aspLeader.aspVs*100)}% vs бенчм.). Поділиться технікою з командою`);
-  if(bestPair)recs.push(`⭐ <b>${bestPair.seller}</b> у категорії "<b>${bestPair.cat}</b>" — результат ${pct(bestPair.revVs)}. Виявити та тиражувати підхід`);
+  if(badS.length)recs.push(`<i class="rc-dot" style="background:var(--st-bad)"></i><b>${badS.map(x=>x.full).join(', ')}</b> — ${useK?'бал KPI нижче 2,8':'тир D'}. Особиста бесіда та план розвитку`);
+  if(aspLaggard.aspVs<-.1)recs.push(`<i class="rc-dot" style="background:var(--st-mid)"></i><b>${aspLaggard.full}</b> — середній чек нижчий за середній на ${Math.round(Math.abs(aspLaggard.aspVs)*100)}%. Тренінг з дорожчих моделей`);
+  if(aspLeader.aspVs>.15)recs.push(`<i class="rc-dot" style="background:var(--st-ok)"></i><b>${aspLeader.full}</b> — найвищий середній чек (+${Math.round(aspLeader.aspVs*100)}% vs бенчм.). Поділиться технікою з командою`);
+  if(bestPair)recs.push(`<i class="rc-dot" style="background:var(--st-ok)"></i><b>${bestPair.seller}</b> у категорії "<b>${bestPair.cat}</b>" — результат ${pct(bestPair.revVs)}. Виявити та тиражувати підхід`);
 
   return`
     <div class="insight-grid">
       ${ic('Виторг магазину',`${fmt(totRev)} ₴`,`${fmt(totUnits)} шт · середній чек ${fmt(totRev/totUnits)} ₴`,'var(--blue)')}
       ${ic(S.store&&S.store.bench?'До середнього магазину':'До бенчмарку',pct(avgVs),avgVs>0?'Магазин краще за середній':'Є простір для покращення',avgVs>0?'var(--green)':'var(--red)')}
-      ${ic('Лідер виторгу',revLeader.full,`${fmt(revLeader.revenue)} ₴ · ${revLeader.units} шт · ASP ${fmt(revLeader.asp)}`,'var(--green)')}
-      ${ic('ASP лідер',aspLeader.full,`Середній чек ${fmt(aspLeader.asp)} ₴ · ${pct(aspLeader.aspVs)} vs бенчм.`,'var(--purple)')}
+      ${ic('Лідер виторгу',revLeader.full,`${fmt(revLeader.revenue)} ₴ · ${revLeader.units} шт · середній чек ${fmt(revLeader.asp)} ₴`,'var(--green)')}
+      ${ic('Найвищий середній чек',aspLeader.full,`Середній чек ${fmt(aspLeader.asp)} ₴ · ${pct(aspLeader.aspVs)} vs бенчм.`,'var(--purple)')}
       ${ic('Лідер за штуками',unitsLeader.full,`${unitsLeader.units} шт · виторг ${fmt(unitsLeader.revenue)} ₴`,'var(--amber)')}
       ${ic('Топ категорія',topCat?.cat||'—',`${fmt(topCat?.rev||0)} ₴ · ${topCat?.units||0} шт`,'var(--blue)')}
     </div>
@@ -3330,6 +3377,8 @@ function coefSave(c){
   toast(`Коефіцієнти збережено: ${c.n} категорій`,'ok');saveState();render();
 }
 
+// Повне ім'я на ПК, коротке на телефоні — щоб у таблицях було видно більше колонок
+const nmRs=(full,short)=>`<span class="nm-f">${esc(full||short)}</span><span class="nm-s">${esc(short||full)}</span>`;
 const _sh=n=>{const p=String(n||'').split(/\s+/);return p.length>1?`${p[0]} ${p[1]}`:n;};
 const planIco=(pc)=>pc?`<span class="pl-ico ${pc.pace>=1?'ok':pc.pace>=.9?'mid':'bad'}" title="${pc.pace>=1?'випереджає темп':pc.pace>=.9?'трохи відстає':'відстає від темпу'}"></span>`:'';
 const catPace=(c,pr)=>pr.dD&&c.qty?{pace:(c.factQty||0)/Math.max(c.qty*pr.dD/pr.N,.5)}:null;
@@ -4065,6 +4114,15 @@ const KPI_ICO={pl_dpt:'🏠',dpt_pct:'🧹',credit:'💳',pl_acc:'🎧',acc_pct:
 
 // Іконки інтерфейсу: однакові лінійні SVG замість емодзі (емодзі лишаються лише в текстах і картинках для продавців)
 const UI_IC={
+  copy:'<rect x="5" y="5" width="8.5" height="9" rx="1.5"/><path d="M10.5 5V3A1.2 1.2 0 0 0 9.3 1.8H3.7A1.2 1.2 0 0 0 2.5 3v6.8A1.2 1.2 0 0 0 3.7 11H5"/>',
+  swap:'<path d="M2.5 6.5a5.5 5.5 0 0 1 10-1.5M13.5 9.5a5.5 5.5 0 0 1-10 1.5"/><path d="M12.8 2v3.2H9.6M3.2 14v-3.2h3.2"/>',
+  users:'<circle cx="6" cy="5" r="2.5"/><path d="M1 13.5c0-2.8 2.2-5 5-5s5 2.2 5 5"/><path d="M11 3a2 2 0 0 1 0 4M12.5 9c1.6.6 2.5 2 2.5 4"/>',
+  list:'<path d="M5.5 4h8M5.5 8h8M5.5 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',
+  up:'<path d="M8 13.5v-11M3.5 7 8 2.5 12.5 7"/>',
+  ask:'<circle cx="8" cy="8" r="6"/><path d="M6.2 6.3a1.8 1.8 0 1 1 2.6 1.6c-.5.3-.8.6-.8 1.2M8 11.4h.01"/>',
+  bulb:'<path d="M5.8 11a4.5 4.5 0 1 1 4.4 0v1.2H5.8zM6.5 14.2h3"/>',
+  warn:'<path d="M8 2 14.5 13.5h-13zM8 6.5v3.2M8 11.6h.01"/>',
+  x:'<path d="M4 4l8 8M12 4l-8 8"/>',
   cal:'<rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/>',
   clock:'<circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/>',
   star:'<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4.3-3.1-3 4.3-.6z"/>',
@@ -4208,7 +4266,7 @@ function renderPhrasesCard(){
   const lbl=k=>{const d=KPI_DEFS.find(x=>x.k===k);return d?d.label:k;};
   return`<section class="card"><div class="card-h"><span class="card-t">Фрази для продавців</span><span class="panel-note">потрапляють у фідбек, картку і зустріч 1:1</span></div>
     <div class="cfg-list">${PHRASE_KEYS.map(k=>{const p=phraseFor(k),own=!!((CFG&&CFG.phrases)||{})[k];return`<div class="ph-row"><div class="ph-h"><span>${ic(KPI_ICO[k]||'💬')}</span><b>${esc(lbl(k))}</b>${own?`<button class="pill" onclick="cfgSetPhrase(${js(k)},'')">Як було</button>`:''}</div>
-      <textarea class="fb-text" rows="2" onchange="cfgSetPhrase(${js(k)},this.value)">${esc(p.say)}</textarea><small>✅ Коли: ${esc(p.when)}</small></div>`;}).join('')}</div>
+      <textarea class="fb-text" rows="2" onchange="cfgSetPhrase(${js(k)},this.value)">${esc(p.say)}</textarea><small>Коли: ${esc(p.when)}</small></div>`;}).join('')}</div>
     <p class="cfg-note">Перепиши фразу своїми словами — так, як говорять у вашому магазині. Зберігається, коли виходиш із поля.</p></section>`;
 }
 
@@ -4313,10 +4371,10 @@ function renderBalance(){
     <div class="bl-k"><small>${ic('star')} за 30 дн</small><span class="bl-dots">${b.k30?'<i></i>'.repeat(Math.min(5,b.k30)):'<span class="bl-c lo">0</span>'}</span></div>
     <div class="bl-a">${b.agr?`<small>Домовленість${b.agr.check?` · перевірка ${b.agr.check.split('-').reverse().slice(0,2).join('.')}`:''}</small><span class="${b.agr.late?'bl-late':''}">${esc(b.agr.text.split('\n')[0].slice(0,90))}</span>`:'<small>Домовленості немає</small>'}</div>
     <div class="bl-btn"><button class="pill" onclick="mrStart(${js(b.n)})">▶ 1:1</button>${b.strong?`<button class="pill" onclick="S.fbTab='kudos';render()" aria-label="Похвалити">${ic('star')}</button>`:''}</div></div>`).join('');
-  const warn=B.filter(b=>(b.kd==null||b.kd>21)&&b.strong).slice(0,3).map(b=>`<div class="bl-warn">⚠️ <b>${esc(b.n)}</b>: давно без похвали. Є за що: <b>${esc(b.strong)}</b>. <a href="#" onclick="S.fbTab='kudos';render();return false">Похвалити</a></div>`).join('');
+  const warn=B.filter(b=>(b.kd==null||b.kd>21)&&b.strong).slice(0,3).map(b=>`<div class="bl-warn">${ic('warn')} <b>${esc(b.n)}</b>: давно без похвали. Є за що: <b>${esc(b.strong)}</b>. <a href="#" onclick="S.fbTab='kudos';render();return false">Похвалити</a></div>`).join('');
   const late=B.filter(b=>b.mt==null||b.mt>20).map(b=>b.n);
   return`<p class="q-meta">Хороший ритм: фідбек щотижня після звіту, 1:1 раз на 1–2 тижні, похвала частіше, ніж зауваження.</p>${warn}
-    ${late.length?`<div class="bl-warn">🗓 Давно без 1:1: <b>${late.map(esc).join(', ')}</b></div>`:''}
+    ${late.length?`<div class="bl-warn">${ic('cal')} Давно без 1:1: <b>${late.map(esc).join(', ')}</b></div>`:''}
     <div class="bl-list">${rows}</div>`;
 }
 
@@ -4343,7 +4401,7 @@ function mrStart(name){
   const w=document.createElement('div');w.id='mrWrap';w.className='mr-wrap';document.body.appendChild(w);
   clearInterval(_mrTimer);_mrTimer=setInterval(mrTick,1000);mrRender();
 }
-function mrTick(){const e=document.getElementById('mrTimer');if(!e||!MR){clearInterval(_mrTimer);return;}const s=Math.floor((Date.now()-MR.t0)/1000);e.textContent=`⏱ ${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;e.classList.toggle('over',s>15*60);}
+function mrTick(){const e=document.getElementById('mrTimer');if(!e||!MR){clearInterval(_mrTimer);return;}const s=Math.floor((Date.now()-MR.t0)/1000);e.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;e.classList.toggle('over',s>15*60);}
 function mrClose(){if(MR&&!MR.saved&&MR.step>0&&!confirm('Закрити зустріч без збереження?'))return;clearInterval(_mrTimer);MR=null;document.getElementById('mrWrap')?.remove();render();}
 function mrKeep(){if(!MR)return;const v=id=>{const e=document.getElementById(id);return e?e.value:null;};
   [['mr-mood-note','moodNote'],['mr-nums','nums'],['mr-block','block'],['mr-agree','agree'],['mr-metric','metric'],['mr-target','target'],['mr-check','check']].forEach(([id,k])=>{const x=v(id);if(x!=null)MR[k]=x;});}
@@ -4370,15 +4428,15 @@ function mrRender(){
     else{const gl=last.goalId&&G_GOALS.find(g=>g.id===last.goalId),x=gl&&goalLine(gl,curMain(),accNow());
       body=`<div class="mr-box"><small>${new Date(last.date).toLocaleDateString('uk-UA',{day:'numeric',month:'long'})} домовились:</small><b>${esc(last.agree||last.discuss||'—')}</b>
         ${x?`<div class="mr-prog"><span>${esc(x.metric.label)}</span><span>${gl.start==null?'—':goalFmt(gl.metric,gl.start)} → <b>${x.cur==null?'—':goalFmt(gl.metric,x.cur)}</b> з ${goalFmt(gl.metric,gl.target)}</span></div><div class="goal-bar"><i style="width:${Math.round(Math.min(1,x.progress||0)*100)}%"></i></div>`:''}</div>
-        <div class="mr-res">${[['yes','✅ Виконано'],['part','🟡 Частково'],['no','❌ Ні']].map(([k,l])=>`<button class="pill${MR.prev===k?' on':''}" onclick="mrSet('prev','${k}')">${l}</button>`).join('')}</div>`;}
+        <div class="mr-res">${[['yes','Виконано'],['part','Частково'],['no','Ні']].map(([k,l])=>`<button class="pill${MR.prev===k?' on':''}" onclick="mrSet('prev','${k}')">${l}</button>`).join('')}</div>`;}
   }else if(MR.step===2){
     const ph=phraseForSeller(n);
-    body=`${a.good.length?`<div class="mr-lbl">👍 Що виходить</div>${chips(a.good,'ok')}`:''}
-      ${MR.act&&!MR.act.good?`<div class="mr-lbl">🎯 Головне</div><span class="mr-chip lo">${MR.act.ico} ${esc(MR.act.text)} — ${esc(MR.act.sub)}</span>`:''}
+    body=`${a.good.length?`<div class="mr-lbl">${ic('up')} Що виходить</div>${chips(a.good,'ok')}`:''}
+      ${MR.act&&!MR.act.good?`<div class="mr-lbl">${ic('target')} Головне</div><span class="mr-chip lo">${MR.act.ico} ${esc(MR.act.text)} — ${esc(MR.act.sub)}</span>`:''}
       ${a.weak.length?`<div class="mr-lbl">Над чим працюємо</div>${chips(a.weak.slice(0,3),'avg')}`:''}
       ${a.plan.length?`<div class="mr-lbl">${ic('cal')} План</div>${chips(a.plan.slice(0,2),'avg')}`:''}
-      ${a.qs[0]?`<div class="mr-q">❓ ${esc(a.qs[0])}</div>`:''}
-      ${ph?`<div class="mr-ph"><b>💬 Фраза для клієнта:</b> «${esc(ph.say)}»<small>✅ Коли: ${esc(ph.when)} · 🎭 Тренування: ${esc(ph.drill)}</small></div>`:''}
+      ${a.qs[0]?`<div class="mr-q">${ic('ask')} ${esc(a.qs[0])}</div>`:''}
+      ${ph?`<div class="mr-ph"><b>${ic('chat')} Фраза для клієнта:</b> «${esc(ph.say)}»<small>Коли: ${esc(ph.when)} · Тренування: ${esc(ph.drill)}</small></div>`:''}
       <div class="mr-acts"><button class="pill" onclick="fbCardOpen(${js(n)})">${ic('image')} Показати картку продавцю</button></div>
       <textarea id="mr-nums" class="m-textarea" placeholder="Що сказав продавець про свої цифри">${esc(MR.nums)}</textarea>`;
   }else if(MR.step===3){
@@ -4386,8 +4444,8 @@ function mrRender(){
       <textarea id="mr-block" class="m-textarea" style="min-height:130px" placeholder="Його словами: що заважає, чого бракує, чим допомогти">${esc(MR.block)}</textarea>`;
   }else{
     const ms=goalMetricsFor(accNow());
-    body=`<label class="m-form-label">🤝 Одна дія до наступної зустрічі</label><textarea id="mr-agree" class="m-textarea" placeholder="Напр.: питати «чим заряджаєте зараз?» кожного покупця смартфона">${esc(MR.agree)}</textarea>
-      <label class="m-form-label">📏 Як перевіримо (показник зі звіту, необов’язково)</label>
+    body=`<label class="m-form-label">Одна дія до наступної зустрічі</label><textarea id="mr-agree" class="m-textarea" placeholder="Напр.: питати «чим заряджаєте зараз?» кожного покупця смартфона">${esc(MR.agree)}</textarea>
+      <label class="m-form-label">Як перевіримо (показник зі звіту, необов’язково)</label>
       <div class="mr-row"><select id="mr-metric" class="m-select"><option value="">— без показника —</option>${ms.map(m=>`<option value="${m.k}"${m.k===MR.metric?' selected':''}>${esc(m.label)}</option>`).join('')}</select>
         <input id="mr-target" class="m-input" inputmode="decimal" placeholder="ціль, %" value="${esc(MR.target)}" style="max-width:110px"></div>
       <label class="m-form-label">${ic('cal')} Дата перевірки</label><input id="mr-check" type="date" class="m-input" value="${esc(MR.check)}">`;
@@ -4396,9 +4454,9 @@ function mrRender(){
   w.innerHTML=`<div class="mr-box-w">
     <div class="mr-top"><div class="sched-avatar" style="background:${sellerColor(n)}">${mSellerInitials(n)}</div>
       <div class="mr-who"><select class="mr-sel" onchange="mrSeller(this.value)">${teamNames().map(t=>`<option${t===n?' selected':''}>${esc(t)}</option>`).join('')}</select><small>${a.count?`${a.count+1}-а зустріч · минула ${new Date(last.date).toLocaleDateString('uk-UA',{day:'numeric',month:'short'})}`:'перша зустріч'}</small></div>
-      <div class="mr-timer" id="mrTimer">⏱ 00:00</div><button class="x-btn" onclick="mrClose()" aria-label="Закрити">✕</button></div>
+      <div class="mr-timer" id="mrTimer">00:00</div><button class="x-btn" onclick="mrClose()" aria-label="Закрити">✕</button></div>
     ${MR.saved?'':`<div class="mr-steps">${MR_STEPS.map((t,i)=>`<button class="${i<s?'done':i===s?'now':''}" onclick="mrGo(${i})" title="${t}"><i>${i<s?'✓':i+1}</i><span>${t}</span></button>`).join('')}</div>
-    <h3 class="mr-h">${s+1}. ${MR_STEPS[s]}</h3><div class="mr-tip">💡 ${MR_TIPS[s]}</div>`}
+    <h3 class="mr-h">${s+1}. ${MR_STEPS[s]}</h3><div class="mr-tip">${ic('bulb')} ${MR_TIPS[s]}</div>`}
     <div class="mr-body">${body}</div>
     ${MR.saved?'':`<div class="m-btn-row">${s?`<button class="m-btn m-btn-cancel" onclick="mrGo(${s-1})">← Назад</button>`:'<span></span>'}${s<MR_STEPS.length-1?`<button class="m-btn m-btn-primary" onclick="mrGo(${s+1})">Далі →</button>`:`<button class="m-btn m-btn-primary" onclick="mrSave()">Зберегти зустріч</button>`}</div>`}
   </div>`;
@@ -4480,7 +4538,7 @@ function renderKpi(){
   const head2=`<tr>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?'<th class="kp-q">шт</th>':'')+`<th>${d.kind==='pace'?'Вик. плану':d.k==='credit'?'Частка в кредит':(d.k==='acc_pct'||d.k==='dpt_pct')?'Частка в виторгу':d.k==='chem_core'?'% ПХ до контуру':d.k==='vpt_basket'?'Проникн. ПХ':'Проникн. АСС'}</th>`).join('')).join('')}</tr>`;
   const bench=(lbl,V)=>`<tr class="bench"><td>${lbl}</td><td></td><td class="kp-rkc"></td>${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${V[d.base]!=null?fmt(V[d.base]):''}</td>`:'')+`<td>${d.kind==='pace'?(V===K.store?kpiVal(d,V[d.k]):''):kpiVal(d,V[d.k])}</td>`).join('')).join('')}</tr>`;
   const sc=s=>s==null?'':s>=3.8?'pc-hi':s>=3.3?'pc-ok':s>=2.8?'pc-avg':s>=2.3?'pc-lo':'pc-vlo';
-  const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller=${js(r.name)};go('sellers');return false">${r.rank?`<span class="kp-rk-m">${r.rank}.</span>`:''}${esc(_sh(r.full))}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk kp-rkc">${r.rank||'—'}</td>
+  const body=K.rows.map(r=>`<tr><td><a href="#" class="kp-nm" onclick="S.selSeller=${js(r.name)};go('sellers');return false">${r.rank?`<span class="kp-rk-m">${r.rank}.</span>`:''}${nmRs(_sh(r.full),r.name)}</a></td><td class="${sc(r.score)}">${kpiScoreT(r.score)}</td><td class="kp-rk kp-rkc">${r.rank||'—'}</td>
     ${G.map(g=>g.items.map(d=>(d.base&&d.base!=='core_qty'?`<td class="qty">${r.v[d.base]!=null?r.v[d.base]:''}</td>`:'')+(r.v[d.k]==null?'<td class="pc-zero">·</td>':`<td class="${KPI_TD[r.t[d.k]]}" title="${esc(d.label)}">${kpiVal(d,r.v[d.k])}</td>`)).join('')).join('')}</tr>`).join('');
   return`<section class="card"><div class="card-h"><span class="card-t">Мій магазин проти середнього магазину А</span><span class="panel-note">${esc((accNow()||{}).period||'')}</span></div><div class="kp-tiles">${tiles}</div></section>
     <section class="card"><div class="card-h"><span class="card-t">KPI продавців</span><button class="pill" onclick="kpiImgOpen()">${ic('image')} Картинка для чату</button></div>
@@ -4742,10 +4800,12 @@ const yrPct=v=>v==null?'—':(Math.round(v*1000)/10).toString().replace('.',',')
 const yrPp=v=>v==null?'—':(v>0?'+':'')+(Math.round(v*10)/10).toString().replace('.',',');
 const yrMln=v=>v==null?'—':(Math.round(v/1e5)/10).toString().replace('.',',');
 const yrExecCol=v=>v==null?'var(--t3)':v>=1?'var(--green)':v>=.95?'var(--amber)':'var(--red)';
+// На телефоні малюємо графік у справжню ширину екрана, щоб підписи не стискались
+const yrW=(n,step)=>isMobile()?Math.max(300,Math.min(420,window.innerWidth-46)):Math.max(340,n*step);
 function yrSvg(W,Hh,inner,label){return`<div class="yr-chart"><svg viewBox="0 0 ${W} ${Hh}" width="100%" role="img" aria-label="${esc(label)}" style="max-height:260px">${inner}</svg></div>`;}
 // Лінії по місяцях: series=[{vals,color,label,dash,width}], vals — числа або null (розрив лінії)
 function yrLines(ms,series,{fmtV,min,max,label,breakAt}){
-  const W=Math.max(340,ms.length*58),Hh=210,pl=44,pr=18,pt=18,pb=26;
+  const W=yrW(ms.length,58),Hh=210,pl=44,pr=18,pt=18,pb=26;
   const all=series.flatMap(s=>s.vals).filter(v=>v!=null);
   let lo=min!=null?min:Math.min(...all),hi=max!=null?max:Math.max(...all);if(hi-lo<1){hi+=.5;lo-=.5;}
   const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
@@ -4757,38 +4817,38 @@ function yrLines(ms,series,{fmtV,min,max,label,breakAt}){
     let d='',pen=false,bridge='';
     s.vals.forEach((v,i)=>{if(v==null||(breakAt!=null&&i===breakAt)){pen=false;}if(v==null)return;d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true;});
     if(breakAt>0&&s.vals[breakAt-1]!=null&&s.vals[breakAt]!=null)bridge=`<line x1="${X(breakAt-1)}" y1="${Y(s.vals[breakAt-1])}" x2="${X(breakAt)}" y2="${Y(s.vals[breakAt])}" stroke="${s.color}" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"/>`;
-    const vals=s.labels?s.vals.map((v,i)=>v==null||i===s.vals.length-1&&s.tag?'':`<text x="${X(i)}" y="${Y(v)+(s.below?16:-9)}" text-anchor="middle" class="yr-ax" style="fill:${s.color};font-weight:700">${fmtV(v)}</text>`).join(''):'';
-    const dots=s.vals.map((v,i)=>v==null?'':`<g><title>${esc(s.label)} · ${YR_MON[+ms[i].slice(5)-1]}: ${fmtV(v)}</title><circle cx="${X(i)}" cy="${Y(v)}" r="${s.width>2?4:3}" fill="${s.color}" stroke="var(--bg2)" stroke-width="1.5"/></g>`).join('');
     const lastI=s.vals.map((v,i)=>v==null?-1:i).filter(i=>i>=0).pop();
+    const vals=s.labels?s.vals.map((v,i)=>v==null||i===s.vals.length-1&&s.tag||(isMobile()&&ms.length>8&&i!==lastI)?'':`<text x="${X(i)}" y="${Y(v)+(s.below?16:-9)}" text-anchor="middle" class="yr-ax" style="fill:${s.color};font-weight:700">${fmtV(v)}</text>`).join(''):'';
+    const dots=s.vals.map((v,i)=>v==null?'':`<g><title>${esc(s.label)} · ${YR_MON[+ms[i].slice(5)-1]}: ${fmtV(v)}</title><circle cx="${X(i)}" cy="${Y(v)}" r="${s.width>2?4:3}" fill="${s.color}" stroke="var(--bg2)" stroke-width="1.5"/></g>`).join('');
     const tag=s.tag&&lastI!=null?`<text x="${X(lastI)}" y="${Y(s.vals[lastI])-9}" text-anchor="middle" class="yr-val" fill="${s.color}">${fmtV(s.vals[lastI])}</text>`:'';
     return`${bridge}<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.width||2}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>${dots}${tag}${vals}`;}).join('');
   return yrSvg(W,Hh,grid+brk+lines+xl,label);
 }
 // Оборот: стовпчики факту + риска плану (+ тонка лінія минулого року)
 function yrTurnover(ms,D,prev,prevY){
-  const W=Math.max(340,ms.length*58),Hh=230,pl=34,pr=10,pt=26,pb=26,step=(W-pl-pr)/ms.length,bw=Math.min(34,step*.56);
-  const hi=Math.max(...ms.map(m=>Math.max(D[m].ttl||0,D[m].ttlP||0,(prev[m]||{}).ttl||0)),1)*1.08;
+  const W=yrW(ms.length,58),Hh=230,pl=34,pr=10,pt=26,pb=26,step=(W-pl-pr)/ms.length,bw=Math.min(34,step*.56);
+  const ov=Math.min(5,step*.12),hi=Math.max(...ms.map(m=>Math.max(D[m].ttl||0,D[m].ttlP||0,(prev[m]||{}).ttl||0)),1)*1.08;
   const Y=v=>pt+(1-v/hi)*(Hh-pt-pb),cx=i=>pl+step*i+step/2;
   const grid=[0,.5,1].map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(hi*t)}" y2="${Y(hi*t)}" stroke="var(--bd)"/><text x="${pl-6}" y="${Y(hi*t)+3}" text-anchor="end" class="yr-ax">${Math.round(hi*t/1e6)}</text>`).join('');
   const bars=ms.map((m,i)=>{const r=D[m],ex=r.ttlP?r.ttl/r.ttlP:null,x=cx(i)-bw/2,y=Y(r.ttl||0);
     const col=r.partial?'var(--bd3)':ex==null?'var(--blue-bd)':ex>=1?'var(--blue-bd)':'var(--amber-bd)';
     const tip=`${YR_MON[+m.slice(5)-1]} ${m.slice(0,4)}${r.partial?` (на ${r.asOf})`:''}\nФакт: ${yrMln(r.ttl)} млн\nПлан: ${yrMln(r.ttlP)} млн\nВиконання: ${yrPct(ex)}`;
-    return`<g><title>${esc(tip)}</title><rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2,Hh-pb-y)}" rx="4" fill="${col}"/>
-      ${r.ttlP?`<line x1="${x-5}" x2="${x+bw+5}" y1="${Y(r.ttlP)}" y2="${Y(r.ttlP)}" stroke="var(--t1)" stroke-width="2.5" stroke-linecap="round"/>`:''}
-      <text x="${cx(i)}" y="${Math.min(y,Y(r.ttlP||0))-7}" text-anchor="middle" class="yr-val" fill="${r.partial?'var(--t3)':yrExecCol(ex)}">${r.partial?'…':ex!=null?Math.round(ex*100)+'%':''}</text>
+    return`<g><title>${esc(tip)}</title><rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2,Hh-pb-y)}" rx="${Math.min(4,bw/4)}" fill="${col}"/>
+      ${r.ttlP?`<line x1="${x-ov}" x2="${x+bw+ov}" y1="${Y(r.ttlP)}" y2="${Y(r.ttlP)}" stroke="var(--t1)" stroke-width="2.5" stroke-linecap="round"/>`:''}
+      <text x="${cx(i)}" y="${Math.min(y,Y(r.ttlP||0))-7}" text-anchor="middle" class="yr-val" fill="${r.partial?'var(--t3)':yrExecCol(ex)}">${r.partial?'…':ex!=null?Math.round(ex*100)+(isMobile()?'':'%'):''}</text>
       <text x="${cx(i)}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text></g>`;}).join('');
   const pv=ms.map((m,i)=>(prev[m]||{}).ttl!=null?[cx(i),Y(prev[m].ttl)]:null);
   const pl2=pv.some(Boolean)?`<path d="${pv.map((p,i)=>p?(i&&pv[i-1]?'L':'M')+p[0]+','+p[1]:'').join('')}" fill="none" stroke="var(--t3)" stroke-width="1.5" stroke-dasharray="4 3"/>${pv.map((p,i)=>p?`<g><title>${prevY} · ${YR_MON[+ms[i].slice(5)-1]}: ${yrMln(prev[ms[i]].ttl)} млн</title><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="var(--t3)"/></g>`:'').join('')}`:'';
   return yrSvg(W,Hh,grid+bars+pl2,'Оборот магазину проти плану по місяцях');
 }
 function yrDiverge(ms,vals,label){
-  const W=Math.max(340,ms.length*58),Hh=190,pl=34,pr=10,pt=20,pb=26,step=(W-pl-pr)/ms.length,bw=Math.min(30,step*.5);
+  const W=yrW(ms.length,58),Hh=190,pl=34,pr=10,pt=20,pb=26,step=(W-pl-pr)/ms.length,bw=Math.min(30,step*.5);
   const vs=vals.filter(v=>v!=null),hi=Math.max(3,...vs)*1.15,lo=Math.min(-3,...vs)*1.3;
   const Y=v=>pt+(1-(v-lo)/(hi-lo))*(Hh-pt-pb),z=Y(0);
   const bars=ms.map((m,i)=>{const v=vals[i],cx=pl+step*i+step/2;if(v==null)return`<text x="${cx}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text>`;
     const y=Y(v),col=v>=0?'var(--blue-bd)':'var(--red)';
     return`<g><title>${YR_MON[+m.slice(5)-1]}: ${yrPp(v)}% до середнього магазину</title><rect x="${cx-bw/2}" y="${Math.min(y,z)}" width="${bw}" height="${Math.max(2,Math.abs(z-y))}" rx="3" fill="${col}" opacity=".9"/>
-      <text x="${cx}" y="${v>=0?y-6:y+13}" text-anchor="middle" class="yr-val" fill="${v>=0?'var(--green)':'var(--red)'}">${yrPp(v)}</text>
+      <text x="${cx}" y="${v>=0?y-6:y+13}" text-anchor="middle" class="yr-val" fill="${v>=0?'var(--green)':'var(--red)'}">${isMobile()&&ms.length>8?(v>0?'+':v<0?'−':'')+Math.abs(Math.round(v)):yrPp(v)}</text>
       <text x="${cx}" y="${Hh-8}" text-anchor="middle" class="yr-ax">${YR_MON[+m.slice(5)-1]}</text></g>`;}).join('');
   return yrSvg(W,Hh,`<line x1="${pl}" x2="${W-pr}" y1="${z}" y2="${z}" stroke="var(--bd3)"/><text x="${pl-6}" y="${z+3}" text-anchor="end" class="yr-ax">0</text>`+bars,label);
 }
@@ -4819,13 +4879,14 @@ function renderYear(){
   const gfkMs=ms.filter(m=>D[m].gfk!=null),g0=gfkMs.length?D[gfkMs[0]].gfk:null,g1=gfkMs.length?D[gfkMs[gfkMs.length-1]].gfk:null;
   const dpaMs=done.filter(m=>D[m].dpa&&D[m].dpaAvg),dpa=yrSum(dpaMs,D,'dpa'),dpaAvg=yrSum(dpaMs,D,'dpaAvg');
   const dpaVs=dpa&&dpaAvg?dpa/dpaAvg-1:null,dpaUp=dpaMs.filter(m=>D[m].dpa>D[m].dpaAvg).length;
+  const partMs=ms.filter(m=>D[m].partial),doneLbl=yrRange(done);
   const lastM=ms[ms.length-1],partNote=lastM&&D[lastM].partial?`${YR_MON[+lastM.slice(5)-1]} — на ${D[lastM].asOf}, у виконання плану не входить`:'';
   const tile=(t,v,sub,col)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v"${col?` style="color:${col}"`:''}>${v}</div><div class="yr-tile-s">${sub}</div></div>`;
   const grpTile=(k,l)=>{const f=yrSum(done,D,k),p=yrSum(done,D,k+'P');if(!f||!p)return'';const e=f/p;
     const gm=done.filter(m=>D[m][k+'S']&&D[m][k+'A']),vs=gm.length?yrSum(gm,D,k+'S')/yrSum(gm,D,k+'A')-1:null;
     return tile(l,yrPct(e).replace('%','<small>% плану</small>'),`${yrMln(f)} млн з ${yrMln(p)} млн · частка в обороті ${ttlD?yrPct(f/ttlD):'—'}${vs!=null?`<br>до середнього магазину: <b style="color:${vs>=0?'var(--green)':'var(--red)'}">${vs>=0?'+':''}${yrPct(vs)}</b>${gm.length<done.length?` (${gm.length} з ${done.length} міс.)`:''}`:''}`,yrExecCol(e));};
   const tiles=`<div class="yr-tiles">
-    ${tile('Оборот',`${yrMln(ttl)} <small>млн ₴</small>`,`план виконано на <b style="color:${yrExecCol(exec)}">${yrPct(exec)}</b>${yoy!=null?` · до ${prevY}: <b style="color:${yoy>=0?'var(--green)':'var(--red)'}">${yoy>=0?'+':''}${yrPct(yoy)}</b>`:''}${best?`<br>кращий місяць: ${YR_MON[+best.slice(5)-1].toLowerCase()}, ${yrMln(D[best].ttl)} млн`:''}`)}
+    ${tile('Оборот',`${yrMln(ttl)} <small>млн ₴</small>`,`${partMs.length&&done.length?`з них ${partMs.map(m=>YR_MON[+m.slice(5)-1].toLowerCase()).join(', ')}: ${yrMln(yrSum(partMs,D,'ttl'))} млн<br>план за ${doneLbl}`:'план'} виконано на <b style="color:${yrExecCol(exec)}">${yrPct(exec)}</b>${yoy!=null?` · до ${prevY}: <b style="color:${yoy>=0?'var(--green)':'var(--red)'}">${yoy>=0?'+':''}${yrPct(yoy)}</b>`:''}${best?`<br>кращий місяць: ${YR_MON[+best.slice(5)-1].toLowerCase()}, ${yrMln(D[best].ttl)} млн`:''}`)}
     ${grpTile('dpt','ДП техніка')}${grpTile('acc','АСС + Home')}
     ${tile('Частка GFK',g1!=null?String(g1).replace('.',',')+'%':'—',g1!=null&&gfkMs.length>1?`${YR_MON[+gfkMs[0].slice(5)-1].toLowerCase()} ${String(g0).replace('.',',')}% → ${YR_MON[+gfkMs[gfkMs.length-1].slice(5)-1].toLowerCase()} ${String(g1).replace('.',',')}% · <b style="color:${g1>=g0?'var(--green)':'var(--red)'}">${yrPp(g1-g0)} п.п.</b>`:gfkMs.length===1?`дані лише за ${monthLabel(gfkMs[0]).toLowerCase()}`:'GFK за період ще немає',g1!=null?'var(--t1)':'var(--t3)')}
     ${tile('ДП + АСС проти середнього',dpaVs!=null?`${dpaVs>=0?'+':''}${yrPct(dpaVs)}`:'—',dpaVs!=null?`${yrMln(dpa)} млн проти ${yrMln(dpaAvg)} млн · вище середнього ${dpaUp} з ${dpaMs.length} міс.`:'немає звітів за повні місяці',dpaVs==null?'var(--t3)':dpaVs>=0?'var(--green)':'var(--red)')}
@@ -4863,7 +4924,7 @@ function renderYear(){
   return`<div class="yr-wrap">${head}${S.yrEdit?yrEditForm(D):''}
     <div class="yr-title"><h2>Підсумки: ${perLbl}</h2><span>ДМ2 (Мост-2)${partNote?' · '+partNote:''}</span></div>
     ${tiles}
-    ${(()=>{const L=yrHighlights(ms,D,perLbl);S._yrCopy={title:`Підсумки ДМ2: ${perLbl}`,lines:L};return L.length?`<div class="card yr-card wk-focus"><div class="card-h"><span class="card-t">Головне: ${perLbl}</span><button class="pill yr-noprint" onclick="copyLines(S._yrCopy.title,S._yrCopy.lines)">📋 Копіювати текст</button></div><ul>${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';})()}
+    ${(()=>{const L=yrHighlights(ms,D,perLbl);S._yrCopy={title:`Підсумки ДМ2: ${perLbl}`,lines:L};return L.length?`<div class="card yr-card wk-focus"><div class="card-h"><span class="card-t">Головне: ${perLbl}</span><button class="pill yr-noprint" onclick="copyLines(S._yrCopy.title,S._yrCopy.lines)">${ic('copy')} Копіювати текст</button></div><ul>${L.map(l=>`<li>${esc(l)}</li>`).join('')}</ul></div>`:'';})()}
     <div class="card yr-card"><div class="card-h"><span class="card-t">Оборот і план по місяцях, млн ₴</span><span class="yr-legend"><i style="background:var(--blue-bd)"></i>план виконано <i style="background:var(--amber-bd)"></i>не виконано <i class="yr-plan"></i>план${hasPrev?` <i class="yr-prev"></i>${prevY}`:''}</span></div>${yrTurnover(ms,D,prev,prevY)}</div>
     <div class="card yr-card"><div class="card-h"><span class="card-t">Виконання плану по напрямках</span><span class="yr-legend">${D[lastM]&&D[lastM].partial?'* місяць ще йде':''}</span></div>${heat}</div>
     ${yrBizCards(ms,D)}
@@ -4903,11 +4964,13 @@ function yrSaveForm(){
 }
 
 // ── Головне за період (рік або квартал) — текстом, щоб скопіювати в захист чи чат
+// «січ–лис» — які повні місяці враховано
+const yrRange=ms=>{const a=ms.map(m=>YR_MON[+m.slice(5)-1].toLowerCase());return a.length>1?a[0]+'–'+a[a.length-1]:a[0]||'';};
 function yrHighlights(ms,D,perLbl){
   const done=ms.filter(m=>!D[m].partial),L=[];
   const f=yrSum(done,D,'ttl'),p=yrSum(done,D,'ttlP');
   if(f&&p){const b=done.reduce((x,m)=>!x||D[m].ttl>D[x].ttl?m:x,null);
-    L.push(`Оборот ${yrMln(f)} млн ₴, план виконано на ${yrPct(f/p)}${b?`; кращий місяць — ${monthLabel(b).split(' ')[0]} (${yrMln(D[b].ttl)} млн)`:''}.`);}
+    L.push(`Оборот${done.length<ms.length?` за ${yrRange(done)} (повні місяці)`:''} ${yrMln(f)} млн ₴, план виконано на ${yrPct(f/p)}${b?`; кращий місяць — ${monthLabel(b).split(' ')[0]} (${yrMln(D[b].ttl)} млн)`:''}.`);}
   const dirs=[['dpt','ДП техніка'],['acc','АСС + Home'],['srv','Сервіси']].map(([k,l])=>{const a=yrSum(done,D,k),b=yrSum(done,D,k+'P');return a&&b?[l,a/b]:null;}).filter(Boolean);
   const tD=yrSum(done,D,'ttl');
   [['dpt','ДП техніка'],['acc','АСС + Home']].forEach(([k,l])=>{const a=yrSum(done,D,k),b=yrSum(done,D,k+'P');if(!a||!b)return;
@@ -4955,7 +5018,7 @@ function renderWeek(){
   const tiles=`<div class="yr-tiles">
     ${tile('Виторг ДП + АСС',`${yrMln(rev)} <small>млн ₴</small>`,`${fmt(rev/days)} ₴ на день${dRev!=null?` · до минулого: <b style="color:${col(dRev)}">${sg(dRev)}</b>`:''}`)}
     ${tile('Проти середнього магазину',vs!=null?sg(vs):'—',dVs!=null?`було ${sg(prev.totals.vs)} · <b style="color:${col(dVs)}">${yrPp(dVs)} п.п.</b>`:'у тих самих категоріях',col(vs))}
-    ${tile('Середня ціна покупки',`${fmt(asp)} <small>₴</small>`,dAsp!=null?`до минулого: <b style="color:${col(dAsp)}">${sg(dAsp)}</b>`:'',null)}
+    ${tile('Середній чек',`${fmt(asp)} <small>₴</small>`,dAsp!=null?`до минулого: <b style="color:${col(dAsp)}">${sg(dAsp)}</b>`:'',null)}
   </div>`;
   // Категорії: що виросло і що просіло
   let catCard='',catUp=[],catDown=[];
@@ -4975,7 +5038,7 @@ function renderWeek(){
   const pv=n=>prev&&(prev.sellers.find(x=>x.name===n)||{}).revVs;
   const chg=ss.map(s=>({s,d:pv(s.name)!=null?(s.revVs-pv(s.name))*100:null}));
   const up=chg.filter(x=>x.d!=null).sort((a,b)=>b.d-a.d).slice(0,3).filter(x=>x.d>0),down=chg.filter(x=>x.d!=null).sort((a,b)=>a.d-b.d).slice(0,3).filter(x=>x.d<0);
-  const sRow=s=>{const d=chg.find(x=>x.s===s).d;return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${esc(s.full||s.name)}</td><td class="yr-c" style="color:${col(s.revVs)}">${sg(s.revVs)}</td><td class="yr-c" style="color:${d==null?'var(--t3)':col(d)}">${d==null?'—':yrPp(d)+' п.п.'}</td><td class="yr-c">${fmtK(s.revenue)} ₴</td></tr>`;};
+  const sRow=s=>{const d=chg.find(x=>x.s===s).d;return`<tr onclick="sellerClick(${js(s.name)})" style="cursor:pointer"><td>${nmRs(s.full,s.name)}</td><td class="yr-c" style="color:${col(s.revVs)}">${sg(s.revVs)}</td><td class="yr-c" style="color:${d==null?'var(--t3)':col(d)}">${d==null?'—':yrPp(d)+' п.п.'}</td><td class="yr-c">${fmtK(s.revenue)} ₴</td></tr>`;};
   const sellerCard=`<div class="card yr-card"><div class="card-h"><span class="card-t">Продавці проти середнього продавця</span><span class="yr-legend">натисни — картка продавця</span></div>
     <div class="yr-scroll"><table class="yr-heat wk-t"><thead><tr><th style="text-align:left">Продавець</th><th>vs середній</th><th>Зміна</th><th>Виторг</th></tr></thead><tbody>${ss.map(sRow).join('')}</tbody></table></div></div>`;
   // АСС (останній звіт АСС)
@@ -5005,10 +5068,10 @@ function renderWeek(){
   const opts=pool.slice(-10).reverse().map(e=>`<option value="${esc(e.period)}"${e===cur?' selected':''}>${esc(e.period)}</option>`).join('');
   return`<div class="yr-wrap">
     <div class="yr-top yr-noprint"><label class="wk-sel">Період <select onchange="S.wkPeriod=this.value;render()">${opts}</select></label>
-      <div class="pills" style="margin:0"><button class="pill" onclick="copyLines(S._wkCopy.title,S._wkCopy.lines)">📋 Копіювати текст</button></div></div>
+      <div class="pills" style="margin:0"><button class="pill" onclick="copyLines(S._wkCopy.title,S._wkCopy.lines)">${ic('copy')} Копіювати текст</button></div></div>
     <div class="yr-title"><h2>Огляд тижня: ${esc(cur.period)}</h2><span>${prev?`порівняння з ${esc(prev.period)}`:'попереднього звіту такого ж періоду ще немає'}${!weeks.length?' · тижневих звітів немає, показано останній звіт':''}</span></div>
     ${tiles}
-    ${planLine||accLine?`<div class="card yr-card"><div class="wk-info">${planLine?`<p>🎯 ${planLine}</p>`:''}${accLine?`<p>🧩 ${accLine}</p>`:''}</div></div>`:''}
+    ${planLine||accLine?`<div class="card yr-card"><div class="wk-info">${planLine?`<p>${ic('target')} ${planLine}</p>`:''}${accLine?`<p>${ic('pie')} ${accLine}</p>`:''}</div></div>`:''}
     ${focus.length?`<div class="card yr-card wk-focus"><div class="card-h"><span class="card-t">Фокус на наступний тиждень</span></div><ol>${focus.map(f=>`<li>${esc(f)}</li>`).join('')}</ol></div>`:''}
     ${catCard}${sellerCard}
     <p class="yr-note">Цифри зі звітів «Продажі за категоріями» і «Щоденний звіт АСС», які вже завантажені на сайт. Фокус складено автоматично: перед планеркою переглянь і поправ.</p>
@@ -5075,7 +5138,7 @@ function yrBizCards(ms,D){
   const biz=YR_BIZ.filter(b=>bm.some(m=>D[m].bizT[b]!=null));
   const mon=m=>YR_MON[+m.slice(5)-1]+(D[m].partial?'*':'');
   // Стовпчики з накопиченням: оборот М2 по бізнесах
-  const W=Math.max(340,bm.length*62),Hh=240,pl=34,pr=10,pt=18,pb=26,step=(W-pl-pr)/bm.length,bw=Math.min(36,step*.6);
+  const W=yrW(bm.length,62),Hh=240,pl=34,pr=10,pt=18,pb=26,step=(W-pl-pr)/bm.length,bw=Math.min(36,step*.6);
   const tot=m=>biz.reduce((a,b)=>a+(D[m].bizT[b]||0),0),hi=Math.max(...bm.map(tot),1)*1.06;
   const Y=v=>pt+(1-v/hi)*(Hh-pt-pb);
   const grid=[0,.5,1].map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(hi*t)}" y2="${Y(hi*t)}" stroke="var(--bd)"/><text x="${pl-6}" y="${Y(hi*t)+3}" text-anchor="end" class="yr-ax">${Math.round(hi*t/1e6)}</text>`).join('');
@@ -6404,12 +6467,12 @@ function accSummaryMatrix(v,opts={}){
     ${list.map(x=>row(esc(x.name),x,'',false)).join('')}
     ${opts.only?row('Магазин',v.store,'bench',true):''}</tbody></table></div>`;
 }
+function qJump(id){const e=document.getElementById(id);if(e)e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
 function renderQuality(){
   const Q=S.accData&&S.accData.kind==='acc2'&&S.accData.groups?S.accData:null;
   const TOP=S.accTop&&S.accTop.kind==='acc2'?S.accTop:null;
   const P=n=>n==null?'—':Math.round(n*100)+'%';
   const pp=d=>{if(d==null)return'';const r=Math.round(d*100);return r===0?'0 п.п.':`${r>0?'+':'−'}${Math.abs(r)} п.п.`;};
-  const arrow=(a,b)=>a==null||b==null?'':a-b>.005?'<span class="up">▲</span>':a-b<-.005?'<span class="down">▼</span>':'';
   const cell=(val,ref)=>{
     if(val==null)return'<td class="pc-zero">—</td>';
     let cls='pc-avg';
@@ -6472,29 +6535,30 @@ function renderQuality(){
   const raw=Q;
   const v=S.accPeriod&&raw.periods.some(p=>p.key===S.accPeriod)?accSelect(raw,S.accPeriod):raw;
   const months=raw.periods.length>1?`<div class="pills">${raw.periods.map(p=>`<button class="pill${p.key===v.key?' on':''}" onclick="S.accPeriod=${js(p.key)};render()">${esc(p.label)}</button>`).join('')}</div>`:'';
-  const meta=`<p class="q-meta">Звіт від ${esc(raw.reportDate||'—')}, період: <b>${esc(v.period)}</b>${v.prevLabel?`. Стрілки — зміна до періоду «${esc(v.prevLabel)}»`:''}.${raw.warnings&&raw.warnings.length?` Пропущено ${raw.warnings.length} підозрілих значень.`:''}</p>`;
+  const meta=`<p class="q-meta">Звіт від ${esc(raw.reportDate||'—')}, період: <b>${esc(v.period)}</b>${v.prevLabel?`. Менша цифра під часткою магазину — «${esc(v.prevLabel)}»`:''}.${raw.warnings&&raw.warnings.length?` Пропущено ${raw.warnings.length} підозрілих значень.`:''}</p>`;
   const gap=accStoreGap(v);
   const res=accReserve(v);
   const totalMissed=res.reduce((a,r)=>a+r.missed,0);
   const groups=accGroups(v);
+  const pk=v.prevKey?accPeriodInfo(v.prevKey):null,prevM=pk&&pk.end&&pk.end>0?UK_MONTHS[new Date(pk.end).getMonth()].slice(0,3):'було';
   const storeRows=groups.map(g=>{
     const items=gap.filter(x=>x.g.id===g.id);
     if(!items.length||!(v.store[g.base]>0))return'';
     return`<section class="q-card"><div class="q-card-h"><b>${g.title}</b><span>${fmt(v.store[g.base])} шт${v.avg[g.base]?` · сер. маг. ${fmt(v.avg[g.base])}`:''}</span></div><table class="rank-table q-store"><thead><tr><th>Допродаж</th><th class="r">Магазин</th><th class="r">Сер. маг.</th><th class="r">Різниця</th><th class="r">Резерв</th></tr></thead><tbody>`+items.map(x=>{
       const d=x.sp-x.ap,cls=d>=.005?'up':d<=-.02?'down':'flat';
-      return`<tr><td>${x.label}</td><td class="r num" style="font-weight:600">${P(x.sp)} ${arrow(x.sp,x.prev)}</td><td class="r num" style="color:var(--t3)">${P(x.ap)}</td>
+      return`<tr><td>${x.label}</td><td class="r num" style="font-weight:600">${P(x.sp)}${x.prev!=null?`<small class="q-prev" title="${esc(v.prevLabel||'')}">${esc(prevM)} ${P(x.prev)}</small>`:''}</td><td class="r num" style="color:var(--t3)">${P(x.ap)}</td>
         <td class="r"><span class="dv ${cls}">${pp(d)}</span></td><td class="r num">${x.missed>=1?'−'+Math.round(x.missed)+' шт':''}</td></tr>`;}).join('')+'</tbody></table></section>';
   }).join('');
   const top=res.slice(0,6).map(r=>`<button class="w-row" onclick="openGoalModal({seller:${js(r.s.name)},metric:${js(r.k)},target:${r.tp.toFixed(3)}})">
       <span class="w-name">${esc(r.s.full)}</span>
       <span class="w-why">${r.label} ${r.g.to}: ${P(r.sp)} при ${P(r.tp)} у магазині, продав ${r.base} шт</span>
       <span class="w-side"><span class="dv down">−${Math.round(r.missed)} шт</span></span></button>`).join('');
-  const lead=`<section class="panel" style="margin-bottom:20px"><div class="panel-h"><div class="panel-t"><span class="flag"></span>Де продавці недодають найбільше</div><span class="panel-note">натисни, щоб поставити ціль</span></div>
+  const lead=`<section class="panel" id="q-lead" style="margin-bottom:20px"><div class="panel-h"><div class="panel-t"><span class="flag"></span>Де продавці недодають найбільше</div><span class="panel-note">натисни, щоб поставити ціль</span></div>
       <div class="q-res">${top||'<div class="w-empty">Усі тримають рівень магазину.</div>'}</div>
       <div class="w-empty">Резерв = скільки аксесуарів було б продано, якби продавець тримав рівень магазину. Разом: ${Math.round(totalMissed)} шт за період.</div>
     </section>
     <div class="pen-section-title" style="margin:0 0 12px">Магазин проти середнього магазину А</div>
-    <div class="q-grid">${storeRows}</div>`;
+    <div class="q-grid" id="q-store">${storeRows}</div>`;
   const sections=groups.map(g=>{
     const sel=v.sellers.filter(s=>(s[g.base]||0)>0).sort((a,b)=>(b[g.base]||0)-(a[g.base]||0));
     if(!sel.length&&!(v.store[g.base]>0))return'';
@@ -6507,9 +6571,10 @@ function renderQuality(){
     return`<div class="pen-section" id="grp-${g.id}"><div class="pen-section-title">${g.title}<span style="font-weight:400;color:var(--t3);font-size:13px">${asp}</span></div>
       <div style="overflow-x:auto"><table class="pen-table"><thead>${head}</thead><tbody>${bench('Магазин',v.store)}${bench('Середній маг. А',v.avg)}${body}</tbody></table></div></div>`;
   }).join('');
-  const matrix=`<div class="pen-section"><div class="pen-section-title">Якість по продавцях: головні пари</div>
+  const matrix=`<div class="pen-section" id="q-main"><div class="pen-section-title">Якість по продавцях: головні пари</div>
     <p class="q-meta" style="margin-top:-4px">Проникнення: скільки аксесуарів продано на 1 шт техніки. «·» — продавець не продавав цю техніку. Детально по кожному блоку — нижче.</p>${accSummaryMatrix(v)}</div>`;
-  return`${months}${tabs}${meta}${matrix}${lead}${sections}
+  const jump=`<nav class="q-jump" aria-label="Перейти до блоку">${[['q-main','Головне'],['q-lead','Недодають'],['q-store','Магазин'],...groups.filter(g=>sections.includes(`id="grp-${g.id}"`)).map(g=>['grp-'+g.id,g.title])].map(([id,l])=>`<button class="pill" onclick="qJump('${id}')">${esc(l)}</button>`).join('')}</nav>`;
+  return`${months}${tabs}${meta}${jump}${matrix}${lead}${sections}
     <p class="q-meta">«Кошик АСС» — скільки аксесуарів у середньому на одну одиницю техніки (може бути більше 100%). Колір клітинки — порівняння з рівнем магазину: зелений вище на 5%+, червоний нижче на 25%+.</p>`;
 }
 
@@ -6632,9 +6697,9 @@ function mRenderLogEntry(log){
       <span class="log-date-badge">${d}</span>
       <button class="log-del" onclick="mDeleteLog(${js(log.id)})" title="Видалити">✕</button>
     </div>
-    ${log.discuss?`<div class="log-section">💬 Обговорили</div><div class="log-text">${esc(log.discuss)}</div>`:''}
-    ${log.agree?`<div class="log-section">🤝 Домовились</div><div class="log-text">${esc(log.agree)}</div>`:''}
-    ${log.deadline?`<div><span class="log-deadline">${ic('cal')} ${log.check?'':'Дедлайн: '}${esc(log.deadline)}</span>${log.result?` <span class="log-deadline">${{yes:'✅ виконано',part:'🟡 частково',no:'❌ не виконано'}[log.result]||''}</span>`:''}</div>`:''}
+    ${log.discuss?`<div class="log-section">${ic('chat')} Обговорили</div><div class="log-text">${esc(log.discuss)}</div>`:''}
+    ${log.agree?`<div class="log-section">${ic('users')} Домовились</div><div class="log-text">${esc(log.agree)}</div>`:''}
+    ${log.deadline?`<div><span class="log-deadline">${ic('cal')} ${log.check?'':'Дедлайн: '}${esc(log.deadline)}</span>${log.result?` <span class="log-deadline">${{yes:'виконано',part:'частково',no:'не виконано'}[log.result]||''}</span>`:''}</div>`:''}
     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${log.agree?`<button class="pill" onclick="agreeCardOpen(${js(log.id)})">${ic('image')} Картка домовленості</button>`:''}<button class="pill" onclick="openGoalModal({seller:${js(log.seller)},note:${js(log.agree||'')}})">+ Ціль із цієї зустрічі</button></div>
   </div>`;
 }
@@ -6642,8 +6707,8 @@ function mRenderLogEntry(log){
 function renderMeetings(){
   const tabs=`<div class="m-tabs">
     <button class="m-tab${S.meetingsTab==='schedule'?' on':''}" onclick="S.meetingsTab='schedule';render()">${ic('cal')} Графік</button>
-    <button class="m-tab${S.meetingsTab==='history'?' on':''}" onclick="S.meetingsTab='history';render()">📋 Журнал</button>
-    <button class="m-tab${S.meetingsTab==='goals'?' on':''}" onclick="S.meetingsTab='goals';render()">🎯 Цілі${G_GOALS.filter(g=>g.status==='active').length?` (${G_GOALS.filter(g=>g.status==='active').length})`:''}</button>
+    <button class="m-tab${S.meetingsTab==='history'?' on':''}" onclick="S.meetingsTab='history';render()">${ic('list')} Журнал</button>
+    <button class="m-tab${S.meetingsTab==='goals'?' on':''}" onclick="S.meetingsTab='goals';render()">${ic('target')} Цілі${G_GOALS.filter(g=>g.status==='active').length?` (${G_GOALS.filter(g=>g.status==='active').length})`:''}</button>
   </div>
   ${S.meetingsTab==='goals'?renderGoalsList():''}`;
   if(S.meetingsTab==='goals')return tabs;
@@ -6652,7 +6717,7 @@ function renderMeetings(){
   if(S.meetingsTab==='schedule'){
     let schedHtml='';
     ['A','B'].forEach(week=>{
-      schedHtml+=`<div class="week-group"><div class="week-lbl">🔄 Тиждень ${week==='A'?'А':'Б'}${week===mWeekNow()?' <span class="wk-now">зараз</span> <a href="#" onclick="mWeekSwap();return false" style="font-weight:500">змінити</a>':''}</div>`;
+      schedHtml+=`<div class="week-group"><div class="week-lbl">${ic('swap')} Тиждень ${week==='A'?'А':'Б'}${week===mWeekNow()?' <span class="wk-now">зараз</span> <a href="#" onclick="mWeekSwap();return false" style="font-weight:500">змінити</a>':''}</div>`;
       Object.entries(mSched()[week]).forEach(([day,sellers])=>{
         const isOff=M_OFF_DAYS.includes(day);
         if(isOff){
@@ -6966,9 +7031,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     <div id="m-agenda"></div>
     <label class="m-form-label">Дата зустрічі</label>
     <input type="date" id="m-f-date" class="m-input">
-    <label class="m-form-label">💬 Що обговорили</label>
+    <label class="m-form-label">Що обговорили</label>
     <textarea id="m-f-discuss" class="m-textarea" placeholder="Теми, ситуації, що аналізували..."></textarea>
-    <label class="m-form-label">🤝 Про що домовились</label>
+    <label class="m-form-label">Про що домовились</label>
     <textarea id="m-f-agree" class="m-textarea" placeholder="Конкретні кроки, задачі, зобов'язання..."></textarea>
     <label class="m-form-label"><svg class="ui-ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg> Дедлайн / наступний крок (необов'язково)</label>
     <input type="text" id="m-f-deadline" class="m-input" placeholder="напр. До п'ятниці провести тренінг">
@@ -7014,7 +7079,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     </div>
     <div style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:6px">Без синхронізації дані (звіти, записи 1:1, галочки) живуть тільки в цьому браузері. З синхронізацією — однакові на всіх пристроях і доступні Telegram-боту. Копія у файл — запасний варіант на всяк випадок.</div>
     <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:var(--r2);padding:14px;margin:10px 0 14px">
-      <div style="font-size:12px;font-weight:700;letter-spacing:0;color:var(--t2);margin-bottom:8px">☁️ Синхронізація між пристроями</div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:0;color:var(--t2);margin-bottom:8px">Синхронізація між пристроями</div>
       <div id="sync-box"></div>
     </div>
     <div id="backupHint" style="font-size:12px;margin-bottom:14px"></div>
