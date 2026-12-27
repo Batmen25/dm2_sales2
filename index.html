@@ -1295,6 +1295,26 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 @media print{.yr-noprint,.hub-tabs{display:none!important}.yr-card,.yr-tile{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.yr-chart svg{max-height:none!important}.yr-tiles{grid-template-columns:repeat(3,1fr)}}
 .yr-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle;flex:none}
 
+/* ═══ v5.38 — «Динаміка»: порівняння двох періодів ═══ */
+.cmp-pick{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end;padding:16px 20px 12px}
+.cmp-pick label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--t2);min-width:0}
+.cmp-pick select{font:inherit;font-size:15px;font-weight:600;width:100%;min-height:44px;padding:9px 10px;border:1px solid var(--bd2);border-radius:var(--r);background:var(--bg1);color:var(--t1)}
+.cmp-pick select:focus-visible,.cmp-swap:focus-visible{outline:2px solid var(--tag-deep);outline-offset:1px}
+.cmp-swap{width:44px;height:44px;border:1px solid var(--bd2);border-radius:var(--r);background:var(--bg2);color:var(--t1);font:inherit;font-size:18px;cursor:pointer}
+.cmp-swap:hover{background:var(--bg3)}
+.cmp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:0 20px 14px;font-size:13px;color:var(--t2)}
+.cmp-t td,.cmp-t th{white-space:nowrap}
+.cmp-t td:nth-child(2){color:var(--t3);font-weight:500}
+.cmp-tiles .yr-tile-v,.cmp-tiles .yr-tile-s span{white-space:nowrap}.cmp-tiles .yr-tile-s{display:flex;flex-wrap:wrap;gap:0 8px}
+@media(min-width:1000px){.cmp-y{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:768px){.cmp-tiles .yr-tile{padding:14px 14px}.cmp-tiles .yr-tile-v small{font-size:12px}}
+.cmp-all{padding:0 14px 14px}.cmp-all summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--t2);padding:12px 6px}
+.cmp-all .wk-t{margin-top:4px}
+.drv{padding:14px 18px;font-size:14px;color:var(--t1);line-height:1.55}
+.drv ol{margin:0;padding-left:20px}.drv li{margin:0 0 14px}.drv li:last-child{margin-bottom:0}
+.drv .m-input{margin-top:6px}.drv .btn{margin-top:8px}.drv a{color:var(--t1);text-decoration-color:var(--tag-deep)}
+.drv-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;border-bottom:1px solid var(--bd)}.drv-row span:first-child{overflow-wrap:anywhere}.drv-row span:last-child{color:var(--t2);white-space:nowrap}
+@media(max-width:768px){.cmp-pick{grid-template-columns:minmax(0,1fr) 44px;padding:14px 14px 10px}.cmp-pick label:first-child{grid-column:1/-1}.cmp-pick .cmp-swap{grid-column:2;grid-row:2}.cmp-pick label:last-child{grid-column:1;grid-row:2}.cmp-foot{padding:0 14px 14px}.cmp-t td:first-child{white-space:normal;min-width:104px}}
 /* ═══ v5.37 — графіки й таблиці на телефоні, «Фокус дня», «Якість» ═══ */
 .nm-s{display:none}
 .nm-th{min-width:150px}
@@ -1341,7 +1361,7 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-name" id="sbName">ДМ2 Мост-2</div>
-    <div class="sb-tag">Sales OS · версія 5.37</div>
+    <div class="sb-tag">Sales OS · версія 5.38</div>
   </div>
   <nav class="nav" aria-label="Розділи">
     <div class="nav-group">Щодня</div>
@@ -2074,18 +2094,18 @@ function loadLocal(){
   updateBackupHint();
   try{snapCapture();}catch(e){console.error(e);}
   render();
-  if(syncCfg())pullCloud();
+  (syncCfg()?pullCloud():Promise.resolve()).then(()=>driveSync());
 }
 // Повернувся у вкладку / на телефоні відкрив сайт знову — підтягуємо свіжі дані
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullCloud(true);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Promise.resolve(pullCloud(true)).then(()=>driveSync());});
 window.addEventListener('online',()=>pullCloud(true));
 window.addEventListener('pageshow',e=>{if(e.persisted)pullCloud(true);});
 // Сайт просто відкритий — раз на 2 хвилини перевіряємо, чи немає нового звіту. Коли щось пишеш або відкрите вікно — не заважаємо
 setInterval(()=>{
-  if(document.visibilityState!=='visible'||!syncCfg())return;
+  if(document.visibilityState!=='visible')return;
   const a=document.activeElement;
   if(MR||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||document.querySelector('.m-modal:not(.hidden)'))return;
-  pullCloud(true);
+  Promise.resolve(syncCfg()&&pullCloud(true)).then(()=>driveSync());
 },120000);
 
 // ── Резервна копія: один .json файл з усім ──
@@ -2862,6 +2882,156 @@ function renderTrends(){
   if(accs.length>=2)html+=accTable(accs,CORE_ATTACH,'Допродажі магазину по місяцях');
   if(tops.length>=2)html+=accTable(tops,['acc_pct','credit',...ACC_TOP_SHARES],'Структура АСС+Home по місяцях');
   return html+hint;
+}
+
+// ═══ ДИНАМІКА: ПОРІВНЯННЯ ДВОХ ПЕРІОДІВ ═══
+// Усі звіти продажів, які пам'ятає сайт: історія + знімки місяців, по одному на період, від старих до нових
+function cmpEntries(){
+  const by={},put=e=>{const r=periodRange(e.period);if(r)by[r.from+'-'+r.to]=e;};
+  Object.values(M_SNAP).forEach(o=>{const m=o&&o.main;if(m&&m.sellers&&m.sellers.length)put(mainHistoryEntry(m,m.at));});
+  (S.history||[]).forEach(e=>{if(e.type==='main'&&e.sellers&&e.sellers.length)put(e);});
+  // Місяці з «Підсумків року», за які звіту продажів немає (для незакритого місяця — якщо немає жодного звіту)
+  const reps=Object.values(by);
+  Object.entries(yrAll()).forEach(([mk,y])=>{if(!y.ttl)return;
+    const period=cmpYearPeriod(mk,y),r=periodRange(period);
+    if(!r||by[r.from+'-'+r.to]||(y.partial&&reps.some(e=>periodMonth(e.period)===mk)))return;
+    put({type:'year',ym:true,period});});
+  return Object.values(by).sort((a,b)=>{const x=periodRange(a.period),y=periodRange(b.period);return x.to-y.to||y.from-x.from;});
+}
+// Дати, за які є цифри місяця в «Підсумках року»: увесь місяць або з 1 числа до дати звіту
+function cmpYearPeriod(mk,y){
+  const[Y,M]=mk.split('-'),last=new Date(+Y,+M,0).getDate();
+  const d=y.partial?parseInt(y.asOf,10)||last:last;
+  return`01.${M}.${Y} – ${String(d).padStart(2,'0')}.${M}.${Y}`;
+}
+// Цифри місяця з «Підсумків року» — лише якщо період і є цей місяць (цілий або з 1 числа, поки місяць іде)
+function cmpYear(e){
+  const r=periodRange(e.period),mk=monthKeyOf(r.to),y=yrAll()[mk];
+  if(!y||!y.ttl||!(r.kind==='month'||(r.kind==='mtd'&&y.partial)))return null;
+  const period=cmpYearPeriod(mk,y);return{y,mk,period,days:periodRange(period).days};
+}
+const cmpName=p=>{const r=periodRange(p);if(!r||r.kind!=='month')return p;const l=monthLabel(monthKeyOf(r.to));return l[0].toUpperCase()+l.slice(1);};
+// З чим порівняти за замовчуванням: такий самий період раніше, інакше — найближчий попередній звіт
+function cmpBase(list,cur){
+  const same=comparablePrev(list,'main',cur.period);if(same)return same;
+  const r=periodRange(cur.period),before=list.filter(e=>periodRange(e.period).to<r.from);
+  return before[before.length-1]||list.filter(e=>e!==cur).pop();
+}
+function cmpSwap(a,b){S.cmpA=b;S.cmpB=a;render();}
+function cmpAccEntry(mk){
+  const es=(S.history||[]).filter(e=>(e.type==='acc'||e.type==='acctop')&&e.store&&histMonthKey(e.period)===mk);
+  const q=es.filter(e=>e.type==='acc').pop(),t=es.filter(e=>e.type==='acctop').pop();
+  return q||t?{q,t,label:(t||q).label||(t||q).period}:null;
+}
+function renderCompare(){
+  const list=cmpEntries();
+  if(list.length<2)return`<div class="empty" style="padding:40px 20px"><div style="font-size:15px;font-weight:600;color:var(--t1);margin-bottom:6px">Для порівняння потрібно хоча б 2 звіти продажів</div><div>Зараз на сайті: ${list.length}. Завантаж звіт за інший період (можна старий) — він піде в архів і з'явиться тут.</div></div>`;
+  const find=p=>list.find(e=>e.period===p);
+  const B=find(S.cmpB)||list.filter(e=>e.period!==S.cmpA).pop();
+  const A=(S.cmpA!==B.period&&find(S.cmpA))||cmpBase(list,B);
+  const rA=periodRange(A.period),rB=periodRange(B.period),nA=cmpName(A.period),nB=cmpName(B.period);
+  const uneven=rA.days!==rB.days,months=rA.kind==='month'&&rB.kind==='month';   // повні місяці за замовчуванням порівнюємо сумами
+  const perDay=uneven&&(S.cmpMode?S.cmpMode==='day':!months);
+  const kA=perDay?1/rA.days:1,kB=perDay?1/rB.days:1,u=perDay?' ₴/день':' ₴';
+  const col=v=>v==null?'var(--t3)':v>=.005?'var(--green)':v<=-.005?'var(--red)':'var(--t3)';
+  const rel=(x,y)=>x>0&&y!=null?y/x-1:null;
+  const sg=v=>v==null?'—':(v>=.005?'▲ +':v<=-.005?'▼ −':'')+Math.abs(Math.round(v*100))+'%';
+  const pp=v=>v==null?'—':(v>=.005?'▲ +':v<=-.005?'▼ −':'')+Math.abs(Math.round(v*100))+' п.п.';
+  const plain=s=>s.replace(/[▲▼] /,'');
+  const num=v=>v==null?'—':v>0&&v<10?(Math.round(v*10)/10).toString().replace('.',','):fmt(v);
+  // ── Вибір періодів
+  const kinds=['month','mtd','week','custom'];
+  const opts=(sel,other)=>kinds.map(k=>{const es=list.filter(e=>periodRange(e.period).kind===k).reverse();
+    return es.length?`<optgroup label="${PERIOD_KIND[k][0].toUpperCase()+PERIOD_KIND[k].slice(1)}">${es.map(e=>`<option value="${esc(e.period)}"${e===sel?' selected':''}${e===other?' disabled':''}>${esc(cmpName(e.period))}</option>`).join('')}</optgroup>`:'';}).join('');
+  const overlap=rA.from<=rB.to&&rB.from<=rA.to;
+  const note=[uneven?`${rA.days} і ${rB.days} дн. — ${perDay?'порівнюємо в середньому за день':months?'порівнюємо суми за місяць':'дні різні, суми напряму не порівнянні'}`:`По ${rA.days} дн.`,overlap?'періоди перетинаються':''].filter(Boolean).join(' · ');
+  const pick=`<div class="card yr-card yr-noprint"><div class="cmp-pick">
+      <label>Було<select onchange="S.cmpB=${js(B.period)};S.cmpA=this.value;render()">${opts(A,B)}</select></label>
+      <button class="cmp-swap" onclick="cmpSwap(${js(A.period)},${js(B.period)})" aria-label="Поміняти періоди місцями" title="Поміняти місцями">⇄</button>
+      <label>Стало<select onchange="S.cmpA=${js(A.period)};S.cmpB=this.value;render()">${opts(B,A)}</select></label></div>
+    <div class="cmp-foot"><span>${note}</span>${uneven?`<div class="seg"><button class="${perDay?'on':''}" onclick="S.cmpMode='day';render()">За день</button><button class="${perDay?'':'on'}" onclick="S.cmpMode='sum';render()">Усього</button></div>`:''}</div></div>`;
+  const tile=(t,v,was,d,c)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v">${v}</div><div class="yr-tile-s"><b style="color:${col(c)}">${d}</b><span>було ${was}</span></div></div>`;
+  const big=v=>{const s=fmtM(v);return s.endsWith(' млн')?`${s.slice(0,-4)}<small> млн${u}</small>`:`${s}<small>${u}</small>`;};
+  const barRow=(r,mx)=>`<div class="wk-row"><span class="wk-n">${esc(r.c)}</span><span class="wk-bar"><i style="width:${Math.max(4,Math.abs(r.d)/mx*100)}%;background:${r.d>=0?'var(--blue-bd)':'var(--red)'}"></i></span><b style="color:${r.d>=0?'var(--green)':'var(--red)'}">${r.d>=0?'+':'−'}${fmtM(Math.abs(r.d))} ₴</b><small>${plain(catP(r))}</small></div>`;
+  const catP=r=>r.x>0?sg(r.p):'нова';
+  const none='<p class="yr-note" style="margin:0">—</p>';
+  const upDown=(up,down)=>{const mx=Math.max(1,...[...up,...down].map(r=>Math.abs(r.d)));return`<div class="wk-cols"><div><div class="yr-sub-t" style="padding:0 0 6px">▲ Виросли</div>${up.map(r=>barRow(r,mx)).join('')||none}</div><div><div class="yr-sub-t" style="padding:0 0 6px">▼ Просіли</div>${down.map(r=>barRow(r,mx)).join('')||none}</div></div>`;};
+  const title=`<div class="yr-top" style="margin-top:16px"><div class="yr-title" style="margin:0"><h2>${esc(nA)} → ${esc(nB)}</h2></div>
+    <button class="pill yr-noprint" onclick="copyLines(S._cmpCopy.title,S._cmpCopy.lines)">${ic('copy')} Копіювати текст</button></div>`;
+  // ── Магазин загалом: місяці з «Підсумків року»
+  const det=!A.ym&&!B.ym,yA=cmpYear(A),yB=cmpYear(B);
+  let yearCard='';const yearLines=[];
+  if(yA&&yB&&yA.mk!==yB.mk){
+    const a=yA.y,b=yB.y,qA=perDay?1/yA.days:1,qB=perDay?1/yB.days:1;
+    const sum=(t,k)=>{if(!a[k]||!b[k])return'';const x=a[k]*qA,y=b[k]*qB,d=rel(x,y);yearLines.push(`${t}: ${fmtM(x)} → ${fmtM(y)}${u} (${plain(sg(d))}).`);return tile(t,big(y),fmtM(x),sg(d),d);};
+    const shr=(t,x,y,same=true)=>{if(x==null||y==null)return'';const d=same?(y-x)/100:null,f=v=>yrPct(v/100);yearLines.push(`${t}: ${f(x)} → ${f(y)}.`);
+      return tile(t,f(y),f(x),same?`${d>=.0005?'▲ ':d<=-.0005?'▼ ':''}${yrPp(y-x)} п.п.`:'інша база',same&&Math.abs(d)>=.0005?Math.sign(d):null);};
+    const locSame=!!a.locFox===!!b.locFox;
+    const tl=`<div class="yr-tiles cmp-tiles cmp-y">${sum('Оборот магазину','ttl')}${a.ttlP&&b.ttlP&&!a.partial&&!b.partial?shr('Виконання плану',a.ttl/a.ttlP*100,b.ttl/b.ttlP*100):''}${sum('ДП техніка','dpt')}${sum('АСС+Home','acc')}${sum('Сервіси','srv')}${sum('Інтернет Pick-Up','onl')}${shr('Частка GFK',a.gfk,b.gfk)}${shr('Частка в локації',a.loc,b.loc,locSame)}</div>`;
+    // Оборот по бізнесах — лише коли таблиця «локація центр» покриває майже весь оборот місяця
+    const full=y=>y.bizT&&Object.values(y.bizT).reduce((s,v)=>s+v,0)>=y.ttl*.9;
+    let biz='';
+    if(full(a)&&full(b)){
+      const br=YR_BIZ.filter(k=>a.bizT[k]!=null&&b.bizT[k]!=null).map(k=>{const x=a.bizT[k]*qA,y=b.bizT[k]*qB;return{c:k,x,y,d:y-x,p:rel(x,y)};}).sort((p,q)=>q.d-p.d);
+      biz=`<div class="card yr-card"><div class="card-h"><span class="card-t">Бізнеси: що виросло і що просіло</span><span class="yr-legend">${perDay?'₴ на день':'₴ за місяць'}</span></div>${upDown(br.filter(r=>r.d>0),br.filter(r=>r.d<0).reverse())}</div>`;
+    }
+    const nt=[...[yA,yB].filter(z=>z.y.partial).map(z=>`${monthLabel(z.mk)} — дані до ${z.y.asOf||'сьогодні'}`),...(!locSame&&a.loc!=null&&b.loc!=null?['частка в локації з вересня 2026 рахується лише проти Foxtrot, тому зміну не показуємо']:[]),...(biz||!a.bizT||!b.bizT?[]:['оборот по бізнесах за один із місяців неповний, тому не порівнюємо'])];
+    yearCard=`${det?'<div class="pen-section-title" style="margin-top:22px;margin-bottom:12px">Магазин загалом за місяць</div>':''}${tl}${biz}<p class="yr-note" style="margin:4px 2px 14px">Цифри з «Підсумків року»${nt.length?': '+nt.join('; '):''}.</p>`;
+  }
+  if(!det){
+    S._cmpCopy={title:`Динаміка ДМ2: ${nA} → ${nB}`,lines:yearLines};
+    const miss=[A,B].filter(e=>e.ym).map(e=>cmpName(e.period)).join(' і ');
+    return`${pick}${yearCard?title+yearCard:'<div class="empty" style="padding:28px 20px">Ці два періоди порівняти не можна: за один є лише підсумок місяця, а другий — не цілий місяць. Обери місяць.</div>'}
+      <div class="card yr-card yr-noprint"><div class="wk-info"><p><b>Продавці й категорії тут поки не показані.</b> Немає звіту «Продажі за категоріями»: ${esc(miss)}. Завантаж його один раз (можна кілька файлів одразу) — порівняння стане повним, поточні дані не зміняться.${driveCfg().url?'':` Або <a href="#" onclick="go('settings');return false">підключи Google Диск</a>, і сайт братиме звіти сам.`}</p></div></div>`;
+  }
+  // ── Магазин
+  const T=A.totals,U=B.totals,dpt=[_tot(A.storeDpt),_tot(B.storeDpt)],acc=A.accFull&&B.accFull?[_tot(A.storeAcc),_tot(B.storeAcc)]:null;
+  const money=(t,x,y)=>{const a=x*kA,b=y*kB,d=rel(a,b);return tile(t,big(b),fmtM(a),sg(d),d);};
+  const dVs=T.vs!=null&&U.vs!=null?U.vs-T.vs:null,dRev=rel(T.rev*kA,U.rev*kB),dAsp=rel(T.asp,U.asp),dUn=rel(T.units*kA,U.units*kB);
+  const tiles=`<div class="yr-tiles cmp-tiles">${money('Виторг магазину',T.rev,U.rev)}${dpt[0]&&dpt[1]?money('ДПТ',...dpt):''}${acc&&acc[0]&&acc[1]?money('АСС+Home',...acc):''}
+    ${tile('Середній чек',`${fmt(U.asp)}<small> ₴</small>`,fmt(T.asp),sg(dAsp),dAsp)}
+    ${tile('Продано штук',`${num(U.units*kB)}<small>${perDay?' на день':' шт'}</small>`,num(T.units*kA),sg(dUn),dUn)}
+    ${tile('До бенчмарку',pct(U.vs),pct(T.vs),pp(dVs),dVs)}</div>`;
+  // ── Категорії. АСС — лише коли обидва звіти містять усі категорії аксесуарів
+  const cats=e=>{const o={};[e.storeDpt,acc?e.storeAcc:null].forEach(g=>Object.entries(g||{}).forEach(([c,v])=>{o[c]=(o[c]||0)+(v[0]||0);}));return o;};
+  const ca=cats(A),cb=cats(B);
+  const cr=Object.keys({...ca,...cb}).map(c=>{const x=(ca[c]||0)*kA,y=(cb[c]||0)*kB;return{c,x,y,d:y-x,p:rel(x,y)};}).filter(r=>r.x>0||r.y>0).sort((p,q)=>q.d-p.d);
+  const up=cr.filter(r=>r.d>0).slice(0,5),down=cr.filter(r=>r.d<0).reverse().slice(0,5);
+  const head=(f)=>`<thead><tr><th class="nm-th" style="text-align:left">${f}</th><th title="${esc(A.period)}">Було</th><th title="${esc(B.period)}">Стало</th><th>Зміна</th></tr></thead>`;
+  const catCard=cr.length?`<div class="card yr-card"><div class="card-h"><span class="card-t">Категорії: що виросло і що просіло</span><span class="yr-legend">${perDay?'₴ на день':'₴ за період'}</span></div>
+    ${upDown(up,down)}
+    <details class="cmp-all"${S.cmpAll?' open':''} ontoggle="S.cmpAll=this.open"><summary>Усі категорії (${cr.length})</summary><div style="overflow-x:auto"><table class="pen-table trend-table cmp-t">${head('Категорія')}<tbody>${[...cr].sort((p,q)=>q.y-p.y).map(r=>`<tr><td>${esc(r.c)}</td><td>${fmtK(r.x)}</td><td>${fmtK(r.y)}</td><td style="color:${r.p==null?'var(--t3)':col(r.p)}">${catP(r)}</td></tr>`).join('')}</tbody></table></div></details></div>`:'';
+  // ── Продавці
+  const SM=[['revenue','Виторг',v=>fmtK(v),1],['revVs','До бенчмарку',v=>pct(v),0],['asp','Середній чек',v=>fmt(v),0],['units','Штуки',v=>num(v),1]];
+  const m=SM.find(x=>x[0]===S.cmpM)||SM[0],[mk,,mf,scale]=m,share=mk==='revVs';
+  const names=new Map();[...A.sellers,...B.sellers].forEach(s=>{if(!isHidden(s.name))names.set(s.name,s);});
+  const val=(e,n,k)=>{const s=e.sellers.find(x=>x.name===n);return s&&s[mk]!=null?s[mk]*(scale?k:1):null;};
+  const sr=[...names.values()].map(s=>{const x=val(A,s.name,kA),y=val(B,s.name,kB);return{s,x,y,d:x==null||y==null?null:share?y-x:rel(x,y)};})
+    .sort((p,q)=>(q.d==null?-1e9:q.d)-(p.d==null?-1e9:p.d));
+  const sellerCard=`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title" style="flex-wrap:wrap"><span>Продавці</span><div class="pills yr-noprint" style="margin:0">${SM.map(([k,l])=>`<button class="pill${k===mk?' on':''}" onclick="S.cmpM=${js(k)};render()">${l}</button>`).join('')}</div></div>
+    <div style="overflow-x:auto"><table class="pen-table trend-table cmp-t">${head('Продавець')}<tbody>${sr.map(r=>`<tr onclick="sellerClick(${js(r.s.name)})" style="cursor:pointer"><td>${nmRs(r.s.full,r.s.name)}</td><td>${r.x==null?'—':mf(r.x)}</td><td>${r.y==null?'—':mf(r.y)}</td><td style="color:${col(r.d)}">${share?pp(r.d):sg(r.d)}</td></tr>`).join('')}</tbody></table></div>
+    <div style="font-size:12px;color:var(--t3);margin-top:8px">${m[1]}${scale&&perDay?' у середньому за календарний день (зміни продавця не враховані)':''}. Згори — хто найбільше додав. «—» — продавця немає в одному зі звітів.</div></div>`;
+  // ── Аксесуари: частки зі звітів АСС за ці місяці
+  const mA=monthKeyOf(rA.to),mB=monthKeyOf(rB.to),eA=mA!==mB&&cmpAccEntry(mA),eB=mA!==mB&&cmpAccEntry(mB);
+  let accCard='';
+  if(eA&&eB){
+    const g=(e,k)=>{const s=[e.t,e.q].find(x=>x&&x.store[k]!=null);return s?s.store[k]:null;};
+    const rows=[...new Set(['acc_pct','credit',...CORE_ATTACH])].map(k=>({k,x:g(eA,k),y:g(eB,k)})).filter(r=>r.x!=null&&r.y!=null);
+    if(rows.length)accCard=`<div class="pen-section" style="margin-top:18px"><div class="pen-section-title">Допродажі й аксесуари</div>
+      <div style="overflow-x:auto"><table class="pen-table trend-table cmp-t">${head('Показник')}<tbody>${rows.map(r=>`<tr><td>${esc(goalMetric(r.k).label)}</td><td>${_p0(r.x)}</td><td>${_p0(r.y)}</td><td style="color:${col(r.y-r.x)}">${pp(r.y-r.x)}</td></tr>`).join('')}</tbody></table></div>
+      <div style="font-size:12px;color:var(--t3);margin-top:8px">Зі звітів АСС за місяць: було — ${esc(monthLabel(mA))} (${esc(eA.label)}), стало — ${esc(monthLabel(mB))} (${esc(eB.label)}).</div></div>`;
+  }
+  // ── Текст для чату
+  const sUp=sr.filter(r=>r.d!=null&&r.d>=.005).slice(0,3),sDn=sr.filter(r=>r.d!=null&&r.d<=-.005).reverse().slice(0,3);
+  const sTxt=r=>`${r.s.name} ${plain(share?pp(r.d):sg(r.d))}`,cTxt=r=>`${r.c} ${r.d>0?'+':'−'}${fmtM(Math.abs(r.d))}${u}`;
+  S._cmpCopy={title:`Динаміка ДМ2: ${nA} → ${nB}`,lines:[
+    `Виторг${perDay?' за день':''}: ${fmtM(T.rev*kA)} → ${fmtM(U.rev*kB)} ₴ (${plain(sg(dRev))}).`,
+    `Середній чек: ${fmt(T.asp)} → ${fmt(U.asp)} ₴ (${plain(sg(dAsp))}).`,
+    ...(up.length?[`Виросли: ${up.slice(0,3).map(cTxt).join(', ')}.`]:[]),...(down.length?[`Просіли: ${down.slice(0,3).map(cTxt).join(', ')}.`]:[]),
+    ...(sUp.length?[`Продавці, ${m[1].toLowerCase()} — додали: ${sUp.map(sTxt).join(', ')}.`]:[]),...(sDn.length?[`Продавці, ${m[1].toLowerCase()} — просіли: ${sDn.map(sTxt).join(', ')}.`]:[])]};
+  return`${pick}${title}
+    ${tiles}${catCard}${sellerCard}${accCard}${yearCard}
+    <p class="yr-note" style="margin:4px 2px 20px">У списку — всі звіти продажів, які є на сайті, і місяці з «Підсумків року». Потрібного періоду немає? Завантаж звіт за нього: він піде в архів, поточні дані не зміняться. За місяці, старші за два останні, зберігається один, найповніший звіт.</p>`;
 }
 
 function renderInsights(){
@@ -4652,7 +4822,206 @@ function renderSettings(){
     <div class="cfg-add"><input id="cfg-cat-new" class="m-input" placeholder="Категорія товару як у звіті" onkeydown="if(event.key==='Enter')cfgAddCat()"><button class="btn" onclick="cfgAddCat()">Додати</button></div>
     <p class="cfg-note">Потрібні, лише коли у звіті немає колонки «Бізнес»: тоді ці категорії рахуються як Аксесуари, решта — як ДП техніка.</p></section>`;
   const sync=syncCfg()?'Налаштування синхронізуються між пристроями разом з іншими даними.':'Налаштування збережено на цьому пристрої. Підключи синхронізацію (☁️ угорі), щоб бачити їх і на телефоні.';
-  return`<div class="cfg-wrap">${sellersCard}${renderPhrasesCard()}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
+  return`<div class="cfg-wrap">${driveCardHTML()}${sellersCard}${renderPhrasesCard()}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
+}
+
+// ═══ GOOGLE ДИСК: сайт сам забирає нові й змінені звіти з папки ═══
+// Файли віддає маленький скрипт (Google Apps Script) у власному акаунті Danya; доступ — за секретним ключем у адресі.
+// Підключення (CFG.drive={key,src,url}) синхронізується з іншими налаштуваннями; що вже взято — пам'ятає кожен пристрій окремо.
+const LS_DRIVE='dm2_drive_v1',DRIVE_EVERY=30*60e3;
+let _yrGuard=null,_drvBusy=false,_drvMsg='';
+const driveCfg=()=>(CFG&&CFG.drive)||{};
+const driveIds=s=>[...new Set((String(s||'').match(/[-\w]{25,}/g)||[]))];
+// Цифри року, які змінили на сайті пізніше за файл на Диску, файл не перезаписує
+function yrGuardFields(mk,f){
+  const b=_yrGuard.base[mk]||{},cur=YR.months[mk]||{},o={...f};
+  if((b.at||0)>_yrGuard.mod){
+    if(b.ttl!=null){delete o.partial;delete o.asOf;}
+    Object.keys(o).forEach(k=>{if(b[k]!=null)delete o[k];});
+  }
+  const ks=Object.keys(o).filter(k=>JSON.stringify(o[k])!==JSON.stringify(cur[k]));
+  return ks.length?o:null;
+}
+function driveScript(key,ids){return`// Sales OS: віддає сайту файли Excel лише з указаних папок і таблиць. Нічого не змінює і не видаляє.
+const KEY = '${key}';
+const SOURCES = ${JSON.stringify(ids)};
+const SHEET = 'application/vnd.google-apps.spreadsheet';
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.key !== KEY) return out({ error: 'key' });
+  const files = list();
+  if (!p.id) return out({ files: files });
+  const f = files.filter(function (x) { return x.id === p.id; })[0];
+  if (!f) return out({ error: 'file' });
+  return out({ id: f.id, data: Utilities.base64Encode(bytes(f)) });
+}
+function list() {
+  const res = {};
+  const add = function (f) {
+    const sheet = f.getMimeType() === SHEET;
+    if (sheet || /\\.xls[xm]?$/i.test(f.getName()) || /excel|spreadsheetml/i.test(f.getMimeType()))
+      res[f.getId()] = { id: f.getId(), name: f.getName(), mod: f.getLastUpdated().getTime(), sheet: sheet };
+  };
+  const walk = function (d, depth) {
+    const fs = d.getFiles(); while (fs.hasNext()) add(fs.next());
+    if (depth < 3) { const ds = d.getFolders(); while (ds.hasNext()) walk(ds.next(), depth + 1); }
+  };
+  SOURCES.forEach(function (id) {
+    let folder = null;
+    try { folder = DriveApp.getFolderById(id); } catch (err) {}
+    if (folder) walk(folder, 0); else add(DriveApp.getFileById(id));
+  });
+  return Object.keys(res).map(function (k) { return res[k]; });
+}
+function bytes(f) {
+  if (!f.sheet) return DriveApp.getFileById(f.id).getBlob().getBytes();
+  return UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + f.id + '/export?format=xlsx',
+    { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } }).getContent();
+}
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+`;}
+async function driveReq(c,id){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),90000);
+  let j;
+  try{
+    const u=new URL(c.url);u.searchParams.set('key',c.key);if(id)u.searchParams.set('id',id);
+    const r=await fetch(u,{signal:ac.signal,cache:'no-store'});
+    j=JSON.parse(await r.text());
+  }catch(e){throw new Error('Диск не відповідає. Перевір, що у скрипті доступ «Усі» (Anyone), і що є інтернет');}
+  finally{clearTimeout(tm);}
+  if(j.error==='key')throw new Error('ключ не збігається: скопіюй код ще раз і створи нову версію розгортання');
+  if(j.error)throw new Error('скрипт не знайшов файл');
+  return j;
+}
+// Один файл з Диска → у дані сайту. mod — коли файл змінили. Повертає, що це за звіт, або null
+function driveImport(buf,mod){
+  const y=yrFromFile(buf);
+  if(y)return`${y.type==='gfk'?'GFK':y.type==='loc'?'Локація':'План'}: ${y.months.length>1?y.months.length+' міс.':monthLabel(y.months[0])}`;
+  let acc=null;try{acc=parseAccFile(buf);if(!acc.periods.length||!Object.keys(acc.store).length)acc=null;}catch(e){acc=null;}
+  const lm=liveMonthAll();
+  if(acc){
+    const last=accLatestMonth(acc),end=accMonthEnd(acc,last);
+    [['acc','accData',acc.hasQual],['acctop','accTop',acc.hasTop]].forEach(([t,k,has])=>{
+      if(!has||(lm&&last<lm))return;
+      const c=S[k],cl=c&&accLatestMonth(c),ce=cl?accMonthEnd(c,cl):-Infinity;
+      if(end<ce||(end===ce&&new Date((c&&c.at)||0).getTime()>=mod))return;   // на сайті вже свіжіший звіт
+      S[k]=t==='acc'?acc:{...acc};if(t==='acc')S.accPeriod=null;afterReport(t);
+    });
+    // Минулі місяці — в архів, якщо там немає повнішого звіту
+    [...new Set(acc.periods.map(accPMonth).filter(Boolean))].sort().forEach(mk=>{
+      if(mk>=(liveMonthAll()||''))return;
+      const o=M_SNAP[mk]||{},e=accMonthEnd(acc,mk);
+      if([acc.hasQual&&o.acc,acc.hasTop&&o.acctop].some(x=>x&&accMonthEnd(x,mk)>e))return;
+      const tr=accTrim(acc,mk);if(tr)importOldAcc(tr);
+    });
+    return`АСС: ${acc.period}`;
+  }
+  const m=parseFile(buf);
+  if(m.error||!m.sellers.length)return null;
+  const all=[];(m.periods||[]).forEach((p,k)=>{if(k!==m.pi)all.push(parseFile(buf,k));});all.push(m);
+  const ok=all.filter(x=>x.sellers.length&&periodRange(x.period)).sort((a,b)=>mainScore(a.period)-mainScore(b.period));
+  if(!ok.length)return null;
+  ok.forEach(x=>{try{yrFromMain(x);}catch(e){}});
+  const best=ok[ok.length-1],bm=periodMonth(best.period),br=periodRange(best.period),cr=S.sellers.length?periodRange(S.period):null,cm=cr?monthKeyOf(cr.to):null;
+  const same=cr&&cr.from===br.from&&cr.to===br.to;
+  const live=!(lm&&bm<lm)&&(!cr||bm>cm||(bm===cm&&(same?mod>new Date(S.fileAt||0).getTime():br.kind!=='custom'&&br.kind!=='week'&&br.to>cr.to)));
+  ok.forEach(x=>{
+    if(x===best&&live)return;
+    const q=periodRange(x.period),ex=(S.history||[]).find(e=>{const h=e.type==='main'&&periodRange(e.period);return h&&h.from===q.from&&h.to===q.to;});
+    if(ex&&new Date(ex.at).getTime()>mod)return;   // той самий період уже завантажено вручну пізніше
+    if(ex)S.history=S.history.filter(e=>e!==ex);
+    importOldMain(x);
+  });
+  if(live){
+    S.sellers=best.sellers;S.cats=best.cats;S.storeCats=best.storeCats||[];S.store=best.store||null;S.period=best.period;
+    applyPeriod(S.period);cfgNoteSkipped(best.skippedBiz);afterReport('main');
+  }
+  return`Продажі: ${ok.map(x=>shortP(x.period)).join(', ')}`;
+}
+const driveIdle=()=>!S.viewMonth&&!MR&&!document.querySelector('.m-modal:not(.hidden)')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+async function driveSync(force){
+  const c=driveCfg();if(!c.url||_drvBusy)return;
+  const st=lsGet(LS_DRIVE)||{};st.done=st.done||{};
+  if(st.url!==c.url){st.url=c.url;st.done={};st.at=0;}
+  if(!force&&(Date.now()-(st.at||0)<DRIVE_EVERY||!driveIdle()))return;
+  if(force&&S.viewMonth)monthOff(true);
+  _drvBusy=true;
+  const say=s=>{_drvMsg=s;const e=document.getElementById('drv-msg');if(e)e.textContent=s;};
+  let n=0;const touched=()=>{try{snapCapture();snapStore();}catch(e){console.error(e);}archRefresh();saveFileData();saveState(false);};
+  try{
+    say('Дивлюсь, що нового на Диску…');
+    const files=((await driveReq(c)).files||[]).sort((a,b)=>a.mod-b.mod);
+    st.total=files.length;
+    const ids=new Set(files.map(f=>f.id));Object.keys(st.done).forEach(k=>{if(!ids.has(k))delete st.done[k];});
+    const todo=files.filter(f=>!st.done[f.id]||st.done[f.id].mod!==f.mod);
+    if(todo.length){
+      // спершу беремо найсвіжіше з хмари, щоб старіший файл з Диска його не перекрив
+      if(syncCfg()&&await pullCloud(true)!==true)throw new Error('спершу потрібна синхронізація з хмарою, спробую пізніше');
+      await needXLSX();
+      try{snapCapture();}catch(e){}
+      const base=JSON.parse(JSON.stringify(YR.months||{}));
+      for(const f of todo){
+        say(`Беру файл ${++n} з ${todo.length}: ${f.name}`);
+        const d=await driveReq(c,f.id),buf=Uint8Array.from(atob(d.data),x=>x.charCodeAt(0));
+        if(S.viewMonth)monthOff(true);
+        let what=null;_yrGuard={mod:f.mod,base};
+        try{what=driveImport(buf,f.mod);}catch(e){console.error(f.name,e);}finally{_yrGuard=null;}
+        st.done[f.id]={mod:f.mod,name:f.name,what};
+        touched();lsSet(LS_DRIVE,st);
+        await new Promise(r=>setTimeout(r,30));
+      }
+    }
+    st.at=Date.now();st.err=null;
+    if(n){const good=todo.filter(f=>st.done[f.id].what).length;toast(good?`З Google Диска оновлено звітів: ${good}`:'Нові файли на Диску не схожі на звіти','ok',6000);}
+    else if(force)toast('На Диску нічого нового','ok');
+  }catch(e){st.at=Date.now()-DRIVE_EVERY+5*60e3;st.err=e.message;if(force)toast('Google Диск: '+e.message,'err',8000);}   // помилка — повтор за 5 хвилин
+  finally{lsSet(LS_DRIVE,st);_drvBusy=false;_drvMsg='';if(n||force||(S.view==='settings'&&driveIdle()))render();}
+  return!st.err;
+}
+async function driveCopy(){
+  const src=document.getElementById('drv-src').value.trim(),ids=driveIds(src);
+  if(!ids.length){toast('Встав посилання на папку з Google Диска','err');return;}
+  const key=driveCfg().key||[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  let ok=true;try{await navigator.clipboard.writeText(driveScript(key,ids));}catch(e){ok=false;}
+  cfgEdit(c=>{c.drive={...(c.drive||{}),key,src};});
+  if(ok)toast('Код скопійовано. Встав його у script.google.com','ok',5000);
+  else{const a=document.getElementById('drv-code');if(a){a.value=driveScript(key,ids);a.hidden=false;a.select();}toast('Скопіюй код із поля нижче','err',5000);}
+}
+async function driveConnect(){
+  const url=document.getElementById('drv-url').value.trim(),c=driveCfg();
+  if(!c.key){toast('Спершу скопіюй код (крок 1)','err');return;}
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){toast('Потрібна адреса вебзастосунку: починається з script.google.com і закінчується на /exec','err',6000);return;}
+  try{await driveReq({...c,url});}catch(e){toast('Google Диск: '+e.message,'err',8000);return;}
+  cfgEdit(x=>{x.drive={...x.drive,url};});
+  driveSync(true);
+}
+function driveOff(){
+  if(!confirm('Відключити Google Диск? Уже завантажені дані залишаться.'))return;
+  cfgEdit(c=>{if(c.drive)delete c.drive.url;});localStorage.removeItem(LS_DRIVE);render();
+}
+function driveCardHTML(){
+  const c=driveCfg(),st=lsGet(LS_DRIVE)||{},head=n=>`<section class="card" id="drv-card"><div class="card-h"><span class="card-t">Google Диск</span><span class="panel-note">${n}</span></div>`;
+  if(c.url){
+    const fs=Object.values(st.done||{}).sort((a,b)=>b.mod-a.mod);
+    return`${head('сайт сам забирає нові звіти')}<div class="drv">
+      <p style="margin:0 0 8px;font-weight:600;color:var(--${st.err?'red':'green'})">${st.err?esc(st.err[0].toUpperCase()+st.err.slice(1)):'Підключено'}</p>
+      <p id="drv-msg" style="margin:0 0 8px;font-size:13px;color:var(--t2)">${esc(_drvMsg||(st.err?'':st.at?`Перевірено ${new Date(st.at).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}, файлів: ${st.total||0}`:'Ще не перевірялось'))}</p>
+      ${fs.length?`<details${fs.some(f=>!f.what)?' open':''}><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--t2)">Файли (${fs.length})</summary>${fs.map(f=>`<div class="drv-row"><span>${esc(f.name)}</span><span${f.what?'':' style="color:var(--red)"'}>${esc(f.what||'не впізнав звіт')}</span></div>`).join('')}</details>`:''}
+      <button class="btn" onclick="driveSync(true)">Перевірити зараз</button> <button class="btn" onclick="driveOff()">Відключити</button></div>
+      <p class="cfg-note">Перевіряє, коли відкриваєш сайт, і раз на 30 хвилин. Свіжіші дані на сайті старішим файлом не замінюються.</p></section>`;
+  }
+  return`${head('щоб не завантажувати звіти вручну')}<div class="drv"><ol>
+    <li>Встав посилання на папку зі звітами (можна кілька, і на окремі таблиці теж) і скопіюй код.
+      <input id="drv-src" class="m-input" placeholder="https://drive.google.com/drive/folders/…" value="${esc(c.src||'')}" autocomplete="off"><button class="btn" onclick="driveCopy()">Скопіювати код</button>
+      <textarea id="drv-code" class="m-textarea" rows="4" readonly hidden style="margin-top:8px"></textarea></li>
+    <li>Відкрий <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>, видали все в полі, встав код і збережи (Ctrl+S).</li>
+    <li>Натисни «Почати розгортання» (Deploy) → «Нове розгортання» → тип «Вебзастосунок». Виконувати як: <b>я</b>. Хто має доступ: <b>усі</b> (Anyone). Дозволь доступ до Диска. Якщо Google попередить, що застосунок не перевірено, це про твій власний скрипт: «Додатково» (Advanced) → перейти до проєкту.</li>
+    <li>Скопіюй адресу вебзастосунку (закінчується на /exec) і встав сюди.
+      <input id="drv-url" class="m-input" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button class="btn" onclick="driveConnect()">Підключити</button></li></ol></div>
+    <p class="cfg-note">Скрипт працює у твоєму акаунті Google, лише читає ці папки й віддає файли тільки з секретним ключем. Адресу й код нікому не надсилай.</p></section>`;
 }
 
 // ═══ ПІДСУМКИ РОКУ: цифри магазину по місяцях (оборот і план, GFK, локація, ДП+АСС проти середнього) ═══
@@ -4703,6 +5072,7 @@ function yrAll(){
 }
 function yrPut(mk,fields){
   if(!/^\d{4}-\d{2}$/.test(mk))return;
+  if(_yrGuard){fields=yrGuardFields(mk,fields);if(!fields)return;}
   const cur=(YR.months[mk])||{};
   YR.months[mk]={...cur,...fields,at:Date.now()};
   YR.updatedAt=Date.now();saveState();
@@ -4742,7 +5112,7 @@ function parseStorePlanFile(buf){
     if(dpt){f.dpt=dpt[0];f.dptP=dpt[1];}
     if(acc){f.acc=acc[0];f.accP=acc[1];}
     if(srv){f.srv=srv[0];f.srvP=srv[1];}
-    const today=new Date(),y=+pm[3],m=+pm[2];
+    const today=_yrGuard?new Date(_yrGuard.mod):new Date(),y=+pm[3],m=+pm[2];   // файл з Диска: дата файлу, а не сьогодні
     if(today.getFullYear()===y&&today.getMonth()+1===m&&today.getDate()<last){f.partial=true;f.asOf=today.toLocaleDateString('uk-UA');}
     else{f.partial=false;f.asOf=null;}
     return{type:'plan',months:{[mk]:f},store};
@@ -5182,7 +5552,7 @@ const HUBS=[
   {id:'overview',label:'Огляд',tabs:[['overview','Пульт'],['focus','Фокус дня'],['insights','Інсайти']]},
   {id:'sellers',label:'Продавці',tabs:[['sellers','Продавці']]},
   {id:'kpi',label:'KPI і якість',tabs:[['kpi','KPI'],['quality','Якість допродажів'],['structure','Структура'],['categories','Категорії'],['matrix','Матриця']]},
-  {id:'trends',label:'Динаміка',tabs:[['trends','Динаміка']]},
+  {id:'trends',label:'Динаміка',tabs:[['trends','По звітах'],['compare','Порівняти періоди']]},
   {id:'year',label:'Підсумки року',tabs:[['year','Рік і квартали'],['week','Огляд тижня']]},
   {id:'targets',label:'Плани продажу',tabs:[['targets','Плани']]},
   {id:'feedback',label:'Фідбек',tabs:[['feedback','Фідбек']]},
@@ -6936,11 +7306,12 @@ window.addEventListener('error',e=>{if(e&&e.target&&e.target!==window)return;err
 window.addEventListener('unhandledrejection',e=>errToast(e));
 function renderInner(){
   renderKPI();
-  const titles={year:'Підсумки року',week:'Огляд тижня',overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка по тижнях',settings:'Налаштування'};
+  const titles={year:'Підсумки року',week:'Огляд тижня',overview:'Огляд',sellers:'Продавці',categories:'Категорії',structure:'Структура продажів',kpi:'KPI продавців',plan:'План дій',rhythm:'Ритм тижня',focus:'Фокус дня',matrix:'Матриця продавців',insights:'Автоінсайти',quality:'Якість продажів',meetings:'Зустрічі 1:1',feedback:'Зворотний зв\'язок',targets:'Плани продажу',trends:'Динаміка',compare:'Динаміка',settings:'Налаштування'};
   document.getElementById('pageTitle').textContent=titles[S.view]||'';
   const n=S.sellers.filter(x=>x.revenue>0).length;
   const sub=document.getElementById('pageSub');
   if(sub)sub.innerHTML=S.view==='year'?'Оборот і план, GFK, локація — по місяцях, з динамікою'
+    :S.view==='compare'?'Обери два періоди — сайт покаже, що змінилось між ними'
     :S.view==='week'?'Що змінилось за тиждень і на чому фокус — одним екраном'
     :S.view==='settings'?'Продавці, бізнеси й категорії — змінюються тут, без правки коду'
     :S.view==='meetings'||S.view==='rhythm'?'Записи й галочки синхронізуються між пристроями'
@@ -6964,6 +7335,7 @@ function renderInner(){
   else if(S.view==='quality')el.innerHTML=renderQuality();
   else if(S.view==='meetings')el.innerHTML=renderMeetings();
   else if(S.view==='trends')el.innerHTML=renderTrends();
+  else if(S.view==='compare')el.innerHTML=renderCompare();
   else if(S.view==='year')el.innerHTML=renderYear();
   else if(S.view==='week')el.innerHTML=renderWeek();
   else if(S.view==='feedback')el.innerHTML=renderFeedback();
