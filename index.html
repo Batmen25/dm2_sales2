@@ -1305,6 +1305,9 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 .cmp-foot{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:0 20px 14px;font-size:13px;color:var(--t2)}
 .cmp-t td,.cmp-t th{white-space:nowrap}
 .cmp-t td:nth-child(2){color:var(--t3);font-weight:500}
+.cmp-tiles .yr-tile-v,.cmp-tiles .yr-tile-s span{white-space:nowrap}.cmp-tiles .yr-tile-s{display:flex;flex-wrap:wrap;gap:0 8px}
+@media(min-width:1000px){.cmp-y{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:768px){.cmp-tiles .yr-tile{padding:14px 14px}.cmp-tiles .yr-tile-v small{font-size:12px}}
 .cmp-all{padding:0 14px 14px}.cmp-all summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--t2);padding:12px 6px}
 .cmp-all .wk-t{margin-top:4px}
 @media(max-width:768px){.cmp-pick{grid-template-columns:minmax(0,1fr) 44px;padding:14px 14px 10px}.cmp-pick label:first-child{grid-column:1/-1}.cmp-pick .cmp-swap{grid-column:2;grid-row:2}.cmp-pick label:last-child{grid-column:1;grid-row:2}.cmp-foot{padding:0 14px 14px}.cmp-t td:first-child{white-space:normal;min-width:104px}}
@@ -2880,10 +2883,28 @@ function renderTrends(){
 // ═══ ДИНАМІКА: ПОРІВНЯННЯ ДВОХ ПЕРІОДІВ ═══
 // Усі звіти продажів, які пам'ятає сайт: історія + знімки місяців, по одному на період, від старих до нових
 function cmpEntries(){
-  const by={};
-  Object.values(M_SNAP).forEach(o=>{const m=o&&o.main;if(m&&m.sellers&&m.sellers.length&&periodRange(m.period))by[m.period]=mainHistoryEntry(m,m.at);});
-  (S.history||[]).forEach(e=>{if(e.type==='main'&&e.sellers&&e.sellers.length&&periodRange(e.period))by[e.period]=e;});
+  const by={},put=e=>{const r=periodRange(e.period);if(r)by[r.from+'-'+r.to]=e;};
+  Object.values(M_SNAP).forEach(o=>{const m=o&&o.main;if(m&&m.sellers&&m.sellers.length)put(mainHistoryEntry(m,m.at));});
+  (S.history||[]).forEach(e=>{if(e.type==='main'&&e.sellers&&e.sellers.length)put(e);});
+  // Місяці з «Підсумків року», за які звіту продажів немає (для незакритого місяця — якщо немає жодного звіту)
+  const reps=Object.values(by);
+  Object.entries(yrAll()).forEach(([mk,y])=>{if(!y.ttl)return;
+    const period=cmpYearPeriod(mk,y),r=periodRange(period);
+    if(!r||by[r.from+'-'+r.to]||(y.partial&&reps.some(e=>periodMonth(e.period)===mk)))return;
+    put({type:'year',ym:true,period});});
   return Object.values(by).sort((a,b)=>{const x=periodRange(a.period),y=periodRange(b.period);return x.to-y.to||y.from-x.from;});
+}
+// Дати, за які є цифри місяця в «Підсумках року»: увесь місяць або з 1 числа до дати звіту
+function cmpYearPeriod(mk,y){
+  const[Y,M]=mk.split('-'),last=new Date(+Y,+M,0).getDate();
+  const d=y.partial?parseInt(y.asOf,10)||last:last;
+  return`01.${M}.${Y} – ${String(d).padStart(2,'0')}.${M}.${Y}`;
+}
+// Цифри місяця з «Підсумків року» — лише якщо період і є цей місяць (цілий або з 1 числа, поки місяць іде)
+function cmpYear(e){
+  const r=periodRange(e.period),mk=monthKeyOf(r.to),y=yrAll()[mk];
+  if(!y||!y.ttl||!(r.kind==='month'||(r.kind==='mtd'&&y.partial)))return null;
+  const period=cmpYearPeriod(mk,y);return{y,mk,period,days:periodRange(period).days};
 }
 const cmpName=p=>{const r=periodRange(p);if(!r||r.kind!=='month')return p;const l=monthLabel(monthKeyOf(r.to));return l[0].toUpperCase()+l.slice(1);};
 // З чим порівняти за замовчуванням: такий самий період раніше, інакше — найближчий попередній звіт
@@ -2905,7 +2926,8 @@ function renderCompare(){
   const B=find(S.cmpB)||list.filter(e=>e.period!==S.cmpA).pop();
   const A=(S.cmpA!==B.period&&find(S.cmpA))||cmpBase(list,B);
   const rA=periodRange(A.period),rB=periodRange(B.period),nA=cmpName(A.period),nB=cmpName(B.period);
-  const uneven=rA.days!==rB.days,perDay=uneven&&S.cmpMode!=='sum';
+  const uneven=rA.days!==rB.days,months=rA.kind==='month'&&rB.kind==='month';   // повні місяці за замовчуванням порівнюємо сумами
+  const perDay=uneven&&(S.cmpMode?S.cmpMode==='day':!months);
   const kA=perDay?1/rA.days:1,kB=perDay?1/rB.days:1,u=perDay?' ₴/день':' ₴';
   const col=v=>v==null?'var(--t3)':v>=.005?'var(--green)':v<=-.005?'var(--red)':'var(--t3)';
   const rel=(x,y)=>x>0&&y!=null?y/x-1:null;
@@ -2918,18 +2940,51 @@ function renderCompare(){
   const opts=(sel,other)=>kinds.map(k=>{const es=list.filter(e=>periodRange(e.period).kind===k).reverse();
     return es.length?`<optgroup label="${PERIOD_KIND[k][0].toUpperCase()+PERIOD_KIND[k].slice(1)}">${es.map(e=>`<option value="${esc(e.period)}"${e===sel?' selected':''}${e===other?' disabled':''}>${esc(cmpName(e.period))}</option>`).join('')}</optgroup>`:'';}).join('');
   const overlap=rA.from<=rB.to&&rB.from<=rA.to;
-  const note=[uneven?`${rA.days} і ${rB.days} дн. — ${perDay?'порівнюємо в середньому за день':'дні різні, суми напряму не порівнянні'}`:`По ${rA.days} дн.`,overlap?'періоди перетинаються':''].filter(Boolean).join(' · ');
+  const note=[uneven?`${rA.days} і ${rB.days} дн. — ${perDay?'порівнюємо в середньому за день':months?'порівнюємо суми за місяць':'дні різні, суми напряму не порівнянні'}`:`По ${rA.days} дн.`,overlap?'періоди перетинаються':''].filter(Boolean).join(' · ');
   const pick=`<div class="card yr-card yr-noprint"><div class="cmp-pick">
       <label>Було<select onchange="S.cmpB=${js(B.period)};S.cmpA=this.value;render()">${opts(A,B)}</select></label>
       <button class="cmp-swap" onclick="cmpSwap(${js(A.period)},${js(B.period)})" aria-label="Поміняти періоди місцями" title="Поміняти місцями">⇄</button>
       <label>Стало<select onchange="S.cmpA=${js(A.period)};S.cmpB=this.value;render()">${opts(B,A)}</select></label></div>
     <div class="cmp-foot"><span>${note}</span>${uneven?`<div class="seg"><button class="${perDay?'on':''}" onclick="S.cmpMode='day';render()">За день</button><button class="${perDay?'':'on'}" onclick="S.cmpMode='sum';render()">Усього</button></div>`:''}</div></div>`;
+  const tile=(t,v,was,d,c)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v">${v}</div><div class="yr-tile-s"><b style="color:${col(c)}">${d}</b><span>було ${was}</span></div></div>`;
+  const big=v=>{const s=fmtM(v);return s.endsWith(' млн')?`${s.slice(0,-4)}<small> млн${u}</small>`:`${s}<small>${u}</small>`;};
+  const barRow=(r,mx)=>`<div class="wk-row"><span class="wk-n">${esc(r.c)}</span><span class="wk-bar"><i style="width:${Math.max(4,Math.abs(r.d)/mx*100)}%;background:${r.d>=0?'var(--blue-bd)':'var(--red)'}"></i></span><b style="color:${r.d>=0?'var(--green)':'var(--red)'}">${r.d>=0?'+':'−'}${fmtM(Math.abs(r.d))} ₴</b><small>${plain(catP(r))}</small></div>`;
+  const catP=r=>r.x>0?sg(r.p):'нова';
+  const none='<p class="yr-note" style="margin:0">—</p>';
+  const upDown=(up,down)=>{const mx=Math.max(1,...[...up,...down].map(r=>Math.abs(r.d)));return`<div class="wk-cols"><div><div class="yr-sub-t" style="padding:0 0 6px">▲ Виросли</div>${up.map(r=>barRow(r,mx)).join('')||none}</div><div><div class="yr-sub-t" style="padding:0 0 6px">▼ Просіли</div>${down.map(r=>barRow(r,mx)).join('')||none}</div></div>`;};
+  const title=`<div class="yr-top" style="margin-top:16px"><div class="yr-title" style="margin:0"><h2>${esc(nA)} → ${esc(nB)}</h2></div>
+    <button class="pill yr-noprint" onclick="copyLines(S._cmpCopy.title,S._cmpCopy.lines)">${ic('copy')} Копіювати текст</button></div>`;
+  // ── Магазин загалом: місяці з «Підсумків року»
+  const det=!A.ym&&!B.ym,yA=cmpYear(A),yB=cmpYear(B);
+  let yearCard='';const yearLines=[];
+  if(yA&&yB&&yA.mk!==yB.mk){
+    const a=yA.y,b=yB.y,qA=perDay?1/yA.days:1,qB=perDay?1/yB.days:1;
+    const sum=(t,k)=>{if(!a[k]||!b[k])return'';const x=a[k]*qA,y=b[k]*qB,d=rel(x,y);yearLines.push(`${t}: ${fmtM(x)} → ${fmtM(y)}${u} (${plain(sg(d))}).`);return tile(t,big(y),fmtM(x),sg(d),d);};
+    const shr=(t,x,y,same=true)=>{if(x==null||y==null)return'';const d=same?(y-x)/100:null,f=v=>yrPct(v/100);yearLines.push(`${t}: ${f(x)} → ${f(y)}.`);
+      return tile(t,f(y),f(x),same?`${d>=.0005?'▲ ':d<=-.0005?'▼ ':''}${yrPp(y-x)} п.п.`:'інша база',same&&Math.abs(d)>=.0005?Math.sign(d):null);};
+    const locSame=!!a.locFox===!!b.locFox;
+    const tl=`<div class="yr-tiles cmp-tiles cmp-y">${sum('Оборот магазину','ttl')}${a.ttlP&&b.ttlP&&!a.partial&&!b.partial?shr('Виконання плану',a.ttl/a.ttlP*100,b.ttl/b.ttlP*100):''}${sum('ДП техніка','dpt')}${sum('АСС+Home','acc')}${sum('Сервіси','srv')}${sum('Інтернет Pick-Up','onl')}${shr('Частка GFK',a.gfk,b.gfk)}${shr('Частка в локації',a.loc,b.loc,locSame)}</div>`;
+    // Оборот по бізнесах — лише коли таблиця «локація центр» покриває майже весь оборот місяця
+    const full=y=>y.bizT&&Object.values(y.bizT).reduce((s,v)=>s+v,0)>=y.ttl*.9;
+    let biz='';
+    if(full(a)&&full(b)){
+      const br=YR_BIZ.filter(k=>a.bizT[k]!=null&&b.bizT[k]!=null).map(k=>{const x=a.bizT[k]*qA,y=b.bizT[k]*qB;return{c:k,x,y,d:y-x,p:rel(x,y)};}).sort((p,q)=>q.d-p.d);
+      biz=`<div class="card yr-card"><div class="card-h"><span class="card-t">Бізнеси: що виросло і що просіло</span><span class="yr-legend">${perDay?'₴ на день':'₴ за місяць'}</span></div>${upDown(br.filter(r=>r.d>0),br.filter(r=>r.d<0).reverse())}</div>`;
+    }
+    const nt=[...[yA,yB].filter(z=>z.y.partial).map(z=>`${monthLabel(z.mk)} — дані до ${z.y.asOf||'сьогодні'}`),...(!locSame&&a.loc!=null&&b.loc!=null?['частка в локації з вересня 2026 рахується лише проти Foxtrot, тому зміну не показуємо']:[]),...(biz||!a.bizT||!b.bizT?[]:['оборот по бізнесах за один із місяців неповний, тому не порівнюємо'])];
+    yearCard=`${det?'<div class="pen-section-title" style="margin-top:22px;margin-bottom:12px">Магазин загалом за місяць</div>':''}${tl}${biz}<p class="yr-note" style="margin:4px 2px 14px">Цифри з «Підсумків року»${nt.length?': '+nt.join('; '):''}.</p>`;
+  }
+  if(!det){
+    S._cmpCopy={title:`Динаміка ДМ2: ${nA} → ${nB}`,lines:yearLines};
+    const miss=[A,B].filter(e=>e.ym).map(e=>cmpName(e.period)).join(' і ');
+    return`${pick}${yearCard?title+yearCard:'<div class="empty" style="padding:28px 20px">Ці два періоди порівняти не можна: за один є лише підсумок місяця, а другий — не цілий місяць. Обери місяць.</div>'}
+      <div class="card yr-card yr-noprint"><div class="wk-info"><p><b>Продавці й категорії тут поки не показані.</b> Немає звіту «Продажі за категоріями»: ${esc(miss)}. Завантаж його один раз (можна кілька файлів одразу) — порівняння стане повним, поточні дані не зміняться.</p></div></div>`;
+  }
   // ── Магазин
   const T=A.totals,U=B.totals,dpt=[_tot(A.storeDpt),_tot(B.storeDpt)],acc=A.accFull&&B.accFull?[_tot(A.storeAcc),_tot(B.storeAcc)]:null;
-  const tile=(t,v,was,d,c)=>`<div class="yr-tile"><div class="yr-tile-t">${t}</div><div class="yr-tile-v">${v}</div><div class="yr-tile-s"><b style="color:${col(c)}">${d}</b> · було ${was}</div></div>`;
-  const money=(t,x,y)=>{const a=x*kA,b=y*kB,d=rel(a,b);return tile(t,`${fmtM(b)}<small>${u}</small>`,fmtM(a),sg(d),d);};
+  const money=(t,x,y)=>{const a=x*kA,b=y*kB,d=rel(a,b);return tile(t,big(b),fmtM(a),sg(d),d);};
   const dVs=T.vs!=null&&U.vs!=null?U.vs-T.vs:null,dRev=rel(T.rev*kA,U.rev*kB),dAsp=rel(T.asp,U.asp),dUn=rel(T.units*kA,U.units*kB);
-  const tiles=`<div class="yr-tiles">${money('Виторг магазину',T.rev,U.rev)}${dpt[0]&&dpt[1]?money('ДПТ',...dpt):''}${acc&&acc[0]&&acc[1]?money('АСС+Home',...acc):''}
+  const tiles=`<div class="yr-tiles cmp-tiles">${money('Виторг магазину',T.rev,U.rev)}${dpt[0]&&dpt[1]?money('ДПТ',...dpt):''}${acc&&acc[0]&&acc[1]?money('АСС+Home',...acc):''}
     ${tile('Середній чек',`${fmt(U.asp)}<small> ₴</small>`,fmt(T.asp),sg(dAsp),dAsp)}
     ${tile('Продано штук',`${num(U.units*kB)}<small>${perDay?' на день':' шт'}</small>`,num(T.units*kA),sg(dUn),dUn)}
     ${tile('До бенчмарку',pct(U.vs),pct(T.vs),pp(dVs),dVs)}</div>`;
@@ -2938,13 +2993,9 @@ function renderCompare(){
   const ca=cats(A),cb=cats(B);
   const cr=Object.keys({...ca,...cb}).map(c=>{const x=(ca[c]||0)*kA,y=(cb[c]||0)*kB;return{c,x,y,d:y-x,p:rel(x,y)};}).filter(r=>r.x>0||r.y>0).sort((p,q)=>q.d-p.d);
   const up=cr.filter(r=>r.d>0).slice(0,5),down=cr.filter(r=>r.d<0).reverse().slice(0,5);
-  const mx=Math.max(1,...[...up,...down].map(r=>Math.abs(r.d)));
-  const catP=r=>r.x>0?sg(r.p):'нова';
-  const bar=r=>`<div class="wk-row"><span class="wk-n">${esc(r.c)}</span><span class="wk-bar"><i style="width:${Math.max(4,Math.abs(r.d)/mx*100)}%;background:${r.d>=0?'var(--blue-bd)':'var(--red)'}"></i></span><b style="color:${r.d>=0?'var(--green)':'var(--red)'}">${r.d>=0?'+':'−'}${fmtK(Math.abs(r.d))} ₴</b><small>${plain(catP(r))}</small></div>`;
-  const none='<p class="yr-note" style="margin:0">—</p>';
   const head=(f)=>`<thead><tr><th class="nm-th" style="text-align:left">${f}</th><th title="${esc(A.period)}">Було</th><th title="${esc(B.period)}">Стало</th><th>Зміна</th></tr></thead>`;
   const catCard=cr.length?`<div class="card yr-card"><div class="card-h"><span class="card-t">Категорії: що виросло і що просіло</span><span class="yr-legend">${perDay?'₴ на день':'₴ за період'}</span></div>
-    <div class="wk-cols"><div><div class="yr-sub-t" style="padding:0 0 6px">▲ Виросли</div>${up.map(bar).join('')||none}</div><div><div class="yr-sub-t" style="padding:0 0 6px">▼ Просіли</div>${down.map(bar).join('')||none}</div></div>
+    ${upDown(up,down)}
     <details class="cmp-all"${S.cmpAll?' open':''} ontoggle="S.cmpAll=this.open"><summary>Усі категорії (${cr.length})</summary><div style="overflow-x:auto"><table class="pen-table trend-table cmp-t">${head('Категорія')}<tbody>${[...cr].sort((p,q)=>q.y-p.y).map(r=>`<tr><td>${esc(r.c)}</td><td>${fmtK(r.x)}</td><td>${fmtK(r.y)}</td><td style="color:${r.p==null?'var(--t3)':col(r.p)}">${catP(r)}</td></tr>`).join('')}</tbody></table></div></details></div>`:'';
   // ── Продавці
   const SM=[['revenue','Виторг',v=>fmtK(v),1],['revVs','До бенчмарку',v=>pct(v),0],['asp','Середній чек',v=>fmt(v),0],['units','Штуки',v=>num(v),1]];
@@ -2968,16 +3019,15 @@ function renderCompare(){
   }
   // ── Текст для чату
   const sUp=sr.filter(r=>r.d!=null&&r.d>=.005).slice(0,3),sDn=sr.filter(r=>r.d!=null&&r.d<=-.005).reverse().slice(0,3);
-  const sTxt=r=>`${r.s.name} ${plain(share?pp(r.d):sg(r.d))}`,cTxt=r=>`${r.c} ${r.d>0?'+':'−'}${fmtK(Math.abs(r.d))}${u}`;
+  const sTxt=r=>`${r.s.name} ${plain(share?pp(r.d):sg(r.d))}`,cTxt=r=>`${r.c} ${r.d>0?'+':'−'}${fmtM(Math.abs(r.d))}${u}`;
   S._cmpCopy={title:`Динаміка ДМ2: ${nA} → ${nB}`,lines:[
     `Виторг${perDay?' за день':''}: ${fmtM(T.rev*kA)} → ${fmtM(U.rev*kB)} ₴ (${plain(sg(dRev))}).`,
     `Середній чек: ${fmt(T.asp)} → ${fmt(U.asp)} ₴ (${plain(sg(dAsp))}).`,
     ...(up.length?[`Виросли: ${up.slice(0,3).map(cTxt).join(', ')}.`]:[]),...(down.length?[`Просіли: ${down.slice(0,3).map(cTxt).join(', ')}.`]:[]),
     ...(sUp.length?[`Продавці, ${m[1].toLowerCase()} — додали: ${sUp.map(sTxt).join(', ')}.`]:[]),...(sDn.length?[`Продавці, ${m[1].toLowerCase()} — просіли: ${sDn.map(sTxt).join(', ')}.`]:[])]};
-  return`${pick}<div class="yr-top" style="margin-top:16px"><div class="yr-title" style="margin:0"><h2>${esc(nA)} → ${esc(nB)}</h2></div>
-    <button class="pill yr-noprint" onclick="copyLines(S._cmpCopy.title,S._cmpCopy.lines)">${ic('copy')} Копіювати текст</button></div>
-    ${tiles}${catCard}${sellerCard}${accCard}
-    <p class="yr-note" style="margin:4px 2px 20px">У списку — всі звіти продажів, які є на сайті. Потрібного періоду немає? Завантаж звіт за нього: він піде в архів, поточні дані не зміняться. За місяці, старші за два останні, зберігається один, найповніший звіт.</p>`;
+  return`${pick}${title}
+    ${tiles}${catCard}${sellerCard}${accCard}${yearCard}
+    <p class="yr-note" style="margin:4px 2px 20px">У списку — всі звіти продажів, які є на сайті, і місяці з «Підсумків року». Потрібного періоду немає? Завантаж звіт за нього: він піде в архів, поточні дані не зміняться. За місяці, старші за два останні, зберігається один, найповніший звіт.</p>`;
 }
 
 function renderInsights(){
