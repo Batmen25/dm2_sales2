@@ -1310,6 +1310,10 @@ body.arch-mode .mob-logo-s{color:var(--amber);font-weight:700}
 @media(max-width:768px){.cmp-tiles .yr-tile{padding:14px 14px}.cmp-tiles .yr-tile-v small{font-size:12px}}
 .cmp-all{padding:0 14px 14px}.cmp-all summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--t2);padding:12px 6px}
 .cmp-all .wk-t{margin-top:4px}
+.drv{padding:14px 18px;font-size:14px;color:var(--t1);line-height:1.55}
+.drv ol{margin:0;padding-left:20px}.drv li{margin:0 0 14px}.drv li:last-child{margin-bottom:0}
+.drv .m-input{margin-top:6px}.drv .btn{margin-top:8px}.drv a{color:var(--t1);text-decoration-color:var(--tag-deep)}
+.drv-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;border-bottom:1px solid var(--bd)}.drv-row span:first-child{overflow-wrap:anywhere}.drv-row span:last-child{color:var(--t2);white-space:nowrap}
 @media(max-width:768px){.cmp-pick{grid-template-columns:minmax(0,1fr) 44px;padding:14px 14px 10px}.cmp-pick label:first-child{grid-column:1/-1}.cmp-pick .cmp-swap{grid-column:2;grid-row:2}.cmp-pick label:last-child{grid-column:1;grid-row:2}.cmp-foot{padding:0 14px 14px}.cmp-t td:first-child{white-space:normal;min-width:104px}}
 /* ═══ v5.37 — графіки й таблиці на телефоні, «Фокус дня», «Якість» ═══ */
 .nm-s{display:none}
@@ -2090,18 +2094,18 @@ function loadLocal(){
   updateBackupHint();
   try{snapCapture();}catch(e){console.error(e);}
   render();
-  if(syncCfg())pullCloud();
+  (syncCfg()?pullCloud():Promise.resolve()).then(()=>driveSync());
 }
 // Повернувся у вкладку / на телефоні відкрив сайт знову — підтягуємо свіжі дані
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pullCloud(true);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Promise.resolve(pullCloud(true)).then(()=>driveSync());});
 window.addEventListener('online',()=>pullCloud(true));
 window.addEventListener('pageshow',e=>{if(e.persisted)pullCloud(true);});
 // Сайт просто відкритий — раз на 2 хвилини перевіряємо, чи немає нового звіту. Коли щось пишеш або відкрите вікно — не заважаємо
 setInterval(()=>{
-  if(document.visibilityState!=='visible'||!syncCfg())return;
+  if(document.visibilityState!=='visible')return;
   const a=document.activeElement;
   if(MR||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||document.querySelector('.m-modal:not(.hidden)'))return;
-  pullCloud(true);
+  Promise.resolve(syncCfg()&&pullCloud(true)).then(()=>driveSync());
 },120000);
 
 // ── Резервна копія: один .json файл з усім ──
@@ -2978,7 +2982,7 @@ function renderCompare(){
     S._cmpCopy={title:`Динаміка ДМ2: ${nA} → ${nB}`,lines:yearLines};
     const miss=[A,B].filter(e=>e.ym).map(e=>cmpName(e.period)).join(' і ');
     return`${pick}${yearCard?title+yearCard:'<div class="empty" style="padding:28px 20px">Ці два періоди порівняти не можна: за один є лише підсумок місяця, а другий — не цілий місяць. Обери місяць.</div>'}
-      <div class="card yr-card yr-noprint"><div class="wk-info"><p><b>Продавці й категорії тут поки не показані.</b> Немає звіту «Продажі за категоріями»: ${esc(miss)}. Завантаж його один раз (можна кілька файлів одразу) — порівняння стане повним, поточні дані не зміняться.</p></div></div>`;
+      <div class="card yr-card yr-noprint"><div class="wk-info"><p><b>Продавці й категорії тут поки не показані.</b> Немає звіту «Продажі за категоріями»: ${esc(miss)}. Завантаж його один раз (можна кілька файлів одразу) — порівняння стане повним, поточні дані не зміняться.${driveCfg().url?'':` Або <a href="#" onclick="go('settings');return false">підключи Google Диск</a>, і сайт братиме звіти сам.`}</p></div></div>`;
   }
   // ── Магазин
   const T=A.totals,U=B.totals,dpt=[_tot(A.storeDpt),_tot(B.storeDpt)],acc=A.accFull&&B.accFull?[_tot(A.storeAcc),_tot(B.storeAcc)]:null;
@@ -4818,7 +4822,206 @@ function renderSettings(){
     <div class="cfg-add"><input id="cfg-cat-new" class="m-input" placeholder="Категорія товару як у звіті" onkeydown="if(event.key==='Enter')cfgAddCat()"><button class="btn" onclick="cfgAddCat()">Додати</button></div>
     <p class="cfg-note">Потрібні, лише коли у звіті немає колонки «Бізнес»: тоді ці категорії рахуються як Аксесуари, решта — як ДП техніка.</p></section>`;
   const sync=syncCfg()?'Налаштування синхронізуються між пристроями разом з іншими даними.':'Налаштування збережено на цьому пристрої. Підключи синхронізацію (☁️ угорі), щоб бачити їх і на телефоні.';
-  return`<div class="cfg-wrap">${sellersCard}${renderPhrasesCard()}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
+  return`<div class="cfg-wrap">${driveCardHTML()}${sellersCard}${renderPhrasesCard()}${bizCard}${catCard}<p class="cfg-note" style="margin:0 2px">${sync}</p></div>`;
+}
+
+// ═══ GOOGLE ДИСК: сайт сам забирає нові й змінені звіти з папки ═══
+// Файли віддає маленький скрипт (Google Apps Script) у власному акаунті Danya; доступ — за секретним ключем у адресі.
+// Підключення (CFG.drive={key,src,url}) синхронізується з іншими налаштуваннями; що вже взято — пам'ятає кожен пристрій окремо.
+const LS_DRIVE='dm2_drive_v1',DRIVE_EVERY=30*60e3;
+let _yrGuard=null,_drvBusy=false,_drvMsg='';
+const driveCfg=()=>(CFG&&CFG.drive)||{};
+const driveIds=s=>[...new Set((String(s||'').match(/[-\w]{25,}/g)||[]))];
+// Цифри року, які змінили на сайті пізніше за файл на Диску, файл не перезаписує
+function yrGuardFields(mk,f){
+  const b=_yrGuard.base[mk]||{},cur=YR.months[mk]||{},o={...f};
+  if((b.at||0)>_yrGuard.mod){
+    if(b.ttl!=null){delete o.partial;delete o.asOf;}
+    Object.keys(o).forEach(k=>{if(b[k]!=null)delete o[k];});
+  }
+  const ks=Object.keys(o).filter(k=>JSON.stringify(o[k])!==JSON.stringify(cur[k]));
+  return ks.length?o:null;
+}
+function driveScript(key,ids){return`// Sales OS: віддає сайту файли Excel лише з указаних папок і таблиць. Нічого не змінює і не видаляє.
+const KEY = '${key}';
+const SOURCES = ${JSON.stringify(ids)};
+const SHEET = 'application/vnd.google-apps.spreadsheet';
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.key !== KEY) return out({ error: 'key' });
+  const files = list();
+  if (!p.id) return out({ files: files });
+  const f = files.filter(function (x) { return x.id === p.id; })[0];
+  if (!f) return out({ error: 'file' });
+  return out({ id: f.id, data: Utilities.base64Encode(bytes(f)) });
+}
+function list() {
+  const res = {};
+  const add = function (f) {
+    const sheet = f.getMimeType() === SHEET;
+    if (sheet || /\\.xls[xm]?$/i.test(f.getName()) || /excel|spreadsheetml/i.test(f.getMimeType()))
+      res[f.getId()] = { id: f.getId(), name: f.getName(), mod: f.getLastUpdated().getTime(), sheet: sheet };
+  };
+  const walk = function (d, depth) {
+    const fs = d.getFiles(); while (fs.hasNext()) add(fs.next());
+    if (depth < 3) { const ds = d.getFolders(); while (ds.hasNext()) walk(ds.next(), depth + 1); }
+  };
+  SOURCES.forEach(function (id) {
+    let folder = null;
+    try { folder = DriveApp.getFolderById(id); } catch (err) {}
+    if (folder) walk(folder, 0); else add(DriveApp.getFileById(id));
+  });
+  return Object.keys(res).map(function (k) { return res[k]; });
+}
+function bytes(f) {
+  if (!f.sheet) return DriveApp.getFileById(f.id).getBlob().getBytes();
+  return UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + f.id + '/export?format=xlsx',
+    { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } }).getContent();
+}
+function out(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+`;}
+async function driveReq(c,id){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),90000);
+  let j;
+  try{
+    const u=new URL(c.url);u.searchParams.set('key',c.key);if(id)u.searchParams.set('id',id);
+    const r=await fetch(u,{signal:ac.signal,cache:'no-store'});
+    j=JSON.parse(await r.text());
+  }catch(e){throw new Error('Диск не відповідає. Перевір, що у скрипті доступ «Усі» (Anyone), і що є інтернет');}
+  finally{clearTimeout(tm);}
+  if(j.error==='key')throw new Error('ключ не збігається: скопіюй код ще раз і створи нову версію розгортання');
+  if(j.error)throw new Error('скрипт не знайшов файл');
+  return j;
+}
+// Один файл з Диска → у дані сайту. mod — коли файл змінили. Повертає, що це за звіт, або null
+function driveImport(buf,mod){
+  const y=yrFromFile(buf);
+  if(y)return`${y.type==='gfk'?'GFK':y.type==='loc'?'Локація':'План'}: ${y.months.length>1?y.months.length+' міс.':monthLabel(y.months[0])}`;
+  let acc=null;try{acc=parseAccFile(buf);if(!acc.periods.length||!Object.keys(acc.store).length)acc=null;}catch(e){acc=null;}
+  const lm=liveMonthAll();
+  if(acc){
+    const last=accLatestMonth(acc),end=accMonthEnd(acc,last);
+    [['acc','accData',acc.hasQual],['acctop','accTop',acc.hasTop]].forEach(([t,k,has])=>{
+      if(!has||(lm&&last<lm))return;
+      const c=S[k],cl=c&&accLatestMonth(c),ce=cl?accMonthEnd(c,cl):-Infinity;
+      if(end<ce||(end===ce&&new Date((c&&c.at)||0).getTime()>=mod))return;   // на сайті вже свіжіший звіт
+      S[k]=t==='acc'?acc:{...acc};if(t==='acc')S.accPeriod=null;afterReport(t);
+    });
+    // Минулі місяці — в архів, якщо там немає повнішого звіту
+    [...new Set(acc.periods.map(accPMonth).filter(Boolean))].sort().forEach(mk=>{
+      if(mk>=(liveMonthAll()||''))return;
+      const o=M_SNAP[mk]||{},e=accMonthEnd(acc,mk);
+      if([acc.hasQual&&o.acc,acc.hasTop&&o.acctop].some(x=>x&&accMonthEnd(x,mk)>e))return;
+      const tr=accTrim(acc,mk);if(tr)importOldAcc(tr);
+    });
+    return`АСС: ${acc.period}`;
+  }
+  const m=parseFile(buf);
+  if(m.error||!m.sellers.length)return null;
+  const all=[];(m.periods||[]).forEach((p,k)=>{if(k!==m.pi)all.push(parseFile(buf,k));});all.push(m);
+  const ok=all.filter(x=>x.sellers.length&&periodRange(x.period)).sort((a,b)=>mainScore(a.period)-mainScore(b.period));
+  if(!ok.length)return null;
+  ok.forEach(x=>{try{yrFromMain(x);}catch(e){}});
+  const best=ok[ok.length-1],bm=periodMonth(best.period),br=periodRange(best.period),cr=S.sellers.length?periodRange(S.period):null,cm=cr?monthKeyOf(cr.to):null;
+  const same=cr&&cr.from===br.from&&cr.to===br.to;
+  const live=!(lm&&bm<lm)&&(!cr||bm>cm||(bm===cm&&(same?mod>new Date(S.fileAt||0).getTime():br.kind!=='custom'&&br.kind!=='week'&&br.to>cr.to)));
+  ok.forEach(x=>{
+    if(x===best&&live)return;
+    const q=periodRange(x.period),ex=(S.history||[]).find(e=>{const h=e.type==='main'&&periodRange(e.period);return h&&h.from===q.from&&h.to===q.to;});
+    if(ex&&new Date(ex.at).getTime()>mod)return;   // той самий період уже завантажено вручну пізніше
+    if(ex)S.history=S.history.filter(e=>e!==ex);
+    importOldMain(x);
+  });
+  if(live){
+    S.sellers=best.sellers;S.cats=best.cats;S.storeCats=best.storeCats||[];S.store=best.store||null;S.period=best.period;
+    applyPeriod(S.period);cfgNoteSkipped(best.skippedBiz);afterReport('main');
+  }
+  return`Продажі: ${ok.map(x=>shortP(x.period)).join(', ')}`;
+}
+const driveIdle=()=>!S.viewMonth&&!MR&&!document.querySelector('.m-modal:not(.hidden)')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+async function driveSync(force){
+  const c=driveCfg();if(!c.url||_drvBusy)return;
+  const st=lsGet(LS_DRIVE)||{};st.done=st.done||{};
+  if(st.url!==c.url){st.url=c.url;st.done={};st.at=0;}
+  if(!force&&(Date.now()-(st.at||0)<DRIVE_EVERY||!driveIdle()))return;
+  if(force&&S.viewMonth)monthOff(true);
+  _drvBusy=true;
+  const say=s=>{_drvMsg=s;const e=document.getElementById('drv-msg');if(e)e.textContent=s;};
+  let n=0;const touched=()=>{try{snapCapture();snapStore();}catch(e){console.error(e);}archRefresh();saveFileData();saveState(false);};
+  try{
+    say('Дивлюсь, що нового на Диску…');
+    const files=((await driveReq(c)).files||[]).sort((a,b)=>a.mod-b.mod);
+    st.total=files.length;
+    const ids=new Set(files.map(f=>f.id));Object.keys(st.done).forEach(k=>{if(!ids.has(k))delete st.done[k];});
+    const todo=files.filter(f=>!st.done[f.id]||st.done[f.id].mod!==f.mod);
+    if(todo.length){
+      // спершу беремо найсвіжіше з хмари, щоб старіший файл з Диска його не перекрив
+      if(syncCfg()&&await pullCloud(true)!==true)throw new Error('спершу потрібна синхронізація з хмарою, спробую пізніше');
+      await needXLSX();
+      try{snapCapture();}catch(e){}
+      const base=JSON.parse(JSON.stringify(YR.months||{}));
+      for(const f of todo){
+        say(`Беру файл ${++n} з ${todo.length}: ${f.name}`);
+        const d=await driveReq(c,f.id),buf=Uint8Array.from(atob(d.data),x=>x.charCodeAt(0));
+        if(S.viewMonth)monthOff(true);
+        let what=null;_yrGuard={mod:f.mod,base};
+        try{what=driveImport(buf,f.mod);}catch(e){console.error(f.name,e);}finally{_yrGuard=null;}
+        st.done[f.id]={mod:f.mod,name:f.name,what};
+        touched();lsSet(LS_DRIVE,st);
+        await new Promise(r=>setTimeout(r,30));
+      }
+    }
+    st.at=Date.now();st.err=null;
+    if(n){const good=todo.filter(f=>st.done[f.id].what).length;toast(good?`З Google Диска оновлено звітів: ${good}`:'Нові файли на Диску не схожі на звіти','ok',6000);}
+    else if(force)toast('На Диску нічого нового','ok');
+  }catch(e){st.at=Date.now()-DRIVE_EVERY+5*60e3;st.err=e.message;if(force)toast('Google Диск: '+e.message,'err',8000);}   // помилка — повтор за 5 хвилин
+  finally{lsSet(LS_DRIVE,st);_drvBusy=false;_drvMsg='';if(n||force||(S.view==='settings'&&driveIdle()))render();}
+  return!st.err;
+}
+async function driveCopy(){
+  const src=document.getElementById('drv-src').value.trim(),ids=driveIds(src);
+  if(!ids.length){toast('Встав посилання на папку з Google Диска','err');return;}
+  const key=driveCfg().key||[...crypto.getRandomValues(new Uint8Array(18))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  let ok=true;try{await navigator.clipboard.writeText(driveScript(key,ids));}catch(e){ok=false;}
+  cfgEdit(c=>{c.drive={...(c.drive||{}),key,src};});
+  if(ok)toast('Код скопійовано. Встав його у script.google.com','ok',5000);
+  else{const a=document.getElementById('drv-code');if(a){a.value=driveScript(key,ids);a.hidden=false;a.select();}toast('Скопіюй код із поля нижче','err',5000);}
+}
+async function driveConnect(){
+  const url=document.getElementById('drv-url').value.trim(),c=driveCfg();
+  if(!c.key){toast('Спершу скопіюй код (крок 1)','err');return;}
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){toast('Потрібна адреса вебзастосунку: починається з script.google.com і закінчується на /exec','err',6000);return;}
+  try{await driveReq({...c,url});}catch(e){toast('Google Диск: '+e.message,'err',8000);return;}
+  cfgEdit(x=>{x.drive={...x.drive,url};});
+  driveSync(true);
+}
+function driveOff(){
+  if(!confirm('Відключити Google Диск? Уже завантажені дані залишаться.'))return;
+  cfgEdit(c=>{if(c.drive)delete c.drive.url;});localStorage.removeItem(LS_DRIVE);render();
+}
+function driveCardHTML(){
+  const c=driveCfg(),st=lsGet(LS_DRIVE)||{},head=n=>`<section class="card" id="drv-card"><div class="card-h"><span class="card-t">Google Диск</span><span class="panel-note">${n}</span></div>`;
+  if(c.url){
+    const fs=Object.values(st.done||{}).sort((a,b)=>b.mod-a.mod);
+    return`${head('сайт сам забирає нові звіти')}<div class="drv">
+      <p style="margin:0 0 8px;font-weight:600;color:var(--${st.err?'red':'green'})">${st.err?esc(st.err[0].toUpperCase()+st.err.slice(1)):'Підключено'}</p>
+      <p id="drv-msg" style="margin:0 0 8px;font-size:13px;color:var(--t2)">${esc(_drvMsg||(st.err?'':st.at?`Перевірено ${new Date(st.at).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}, файлів: ${st.total||0}`:'Ще не перевірялось'))}</p>
+      ${fs.length?`<details${fs.some(f=>!f.what)?' open':''}><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--t2)">Файли (${fs.length})</summary>${fs.map(f=>`<div class="drv-row"><span>${esc(f.name)}</span><span${f.what?'':' style="color:var(--red)"'}>${esc(f.what||'не впізнав звіт')}</span></div>`).join('')}</details>`:''}
+      <button class="btn" onclick="driveSync(true)">Перевірити зараз</button> <button class="btn" onclick="driveOff()">Відключити</button></div>
+      <p class="cfg-note">Перевіряє, коли відкриваєш сайт, і раз на 30 хвилин. Свіжіші дані на сайті старішим файлом не замінюються.</p></section>`;
+  }
+  return`${head('щоб не завантажувати звіти вручну')}<div class="drv"><ol>
+    <li>Встав посилання на папку зі звітами (можна кілька, і на окремі таблиці теж) і скопіюй код.
+      <input id="drv-src" class="m-input" placeholder="https://drive.google.com/drive/folders/…" value="${esc(c.src||'')}" autocomplete="off"><button class="btn" onclick="driveCopy()">Скопіювати код</button>
+      <textarea id="drv-code" class="m-textarea" rows="4" readonly hidden style="margin-top:8px"></textarea></li>
+    <li>Відкрий <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>, видали все в полі, встав код і збережи (Ctrl+S).</li>
+    <li>Натисни «Почати розгортання» (Deploy) → «Нове розгортання» → тип «Вебзастосунок». Виконувати як: <b>я</b>. Хто має доступ: <b>усі</b> (Anyone). Дозволь доступ до Диска. Якщо Google попередить, що застосунок не перевірено, це про твій власний скрипт: «Додатково» (Advanced) → перейти до проєкту.</li>
+    <li>Скопіюй адресу вебзастосунку (закінчується на /exec) і встав сюди.
+      <input id="drv-url" class="m-input" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button class="btn" onclick="driveConnect()">Підключити</button></li></ol></div>
+    <p class="cfg-note">Скрипт працює у твоєму акаунті Google, лише читає ці папки й віддає файли тільки з секретним ключем. Адресу й код нікому не надсилай.</p></section>`;
 }
 
 // ═══ ПІДСУМКИ РОКУ: цифри магазину по місяцях (оборот і план, GFK, локація, ДП+АСС проти середнього) ═══
@@ -4869,6 +5072,7 @@ function yrAll(){
 }
 function yrPut(mk,fields){
   if(!/^\d{4}-\d{2}$/.test(mk))return;
+  if(_yrGuard){fields=yrGuardFields(mk,fields);if(!fields)return;}
   const cur=(YR.months[mk])||{};
   YR.months[mk]={...cur,...fields,at:Date.now()};
   YR.updatedAt=Date.now();saveState();
@@ -4908,7 +5112,7 @@ function parseStorePlanFile(buf){
     if(dpt){f.dpt=dpt[0];f.dptP=dpt[1];}
     if(acc){f.acc=acc[0];f.accP=acc[1];}
     if(srv){f.srv=srv[0];f.srvP=srv[1];}
-    const today=new Date(),y=+pm[3],m=+pm[2];
+    const today=_yrGuard?new Date(_yrGuard.mod):new Date(),y=+pm[3],m=+pm[2];   // файл з Диска: дата файлу, а не сьогодні
     if(today.getFullYear()===y&&today.getMonth()+1===m&&today.getDate()<last){f.partial=true;f.asOf=today.toLocaleDateString('uk-UA');}
     else{f.partial=false;f.asOf=null;}
     return{type:'plan',months:{[mk]:f},store};
